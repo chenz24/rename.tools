@@ -5,7 +5,7 @@ import sharp from "sharp";
 
 const output = new URL("../public/screenshots/optimized/", import.meta.url);
 const manifestPath = new URL("../src/components/home/product-screenshots.json", import.meta.url);
-const widths = [384, 640, 960, 1440, 1920];
+const widths = [384, 640, 960, 1440, 1920, 2560];
 const manifest = {};
 const generated = new Set();
 await mkdir(output, { recursive: true });
@@ -21,8 +21,8 @@ for (const theme of ["light", "dark"]) {
 	for (const width of widths) {
 		const { data, info } = await image
 			.clone()
-			.resize({ width, withoutEnlargement: true })
-			.webp({ quality: 85, effort: 6 })
+			.resize({ width, withoutEnlargement: true, kernel: sharp.kernel.lanczos3 })
+			.webp({ quality: 94, effort: 6, smartSubsample: false })
 			.toBuffer({ resolveWithObject: true });
 		const hash = createHash("sha256").update(data).digest("hex").slice(0, 12);
 		const filename = `product-${theme}-${info.width}-${hash}.webp`;

@@ -33,14 +33,14 @@ export default function manifest(): MetadataRoute.Manifest {
 		screenshots: [
 			{
 				src: "/screenshots/product_screenshot.png",
-				sizes: "3348x1844",
+				sizes: "3200x1760",
 				type: "image/png",
 				form_factor: "wide",
 				label: "Rename.Tools - Bulk File Renaming",
 			},
 			{
 				src: "/screenshots/product_screenshot_dark.png",
-				sizes: "3354x1852",
+				sizes: "3200x1760",
 				type: "image/png",
 				form_factor: "wide",
 				label: "Rename.Tools - Dark Mode",

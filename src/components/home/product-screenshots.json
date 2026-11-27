@@ -1,53 +1,61 @@
 {
 	"light": {
-		"width": 3348,
-		"height": 1844,
+		"width": 3200,
+		"height": 1760,
 		"variants": [
 			{
-				"src": "/screenshots/optimized/product-light-384-173c876a5878.webp",
+				"src": "/screenshots/optimized/product-light-384-6866ad8168f3.webp",
 				"width": 384
 			},
 			{
-				"src": "/screenshots/optimized/product-light-640-6326de625471.webp",
+				"src": "/screenshots/optimized/product-light-640-d89abcf0535e.webp",
 				"width": 640
 			},
 			{
-				"src": "/screenshots/optimized/product-light-960-d644b6e46731.webp",
+				"src": "/screenshots/optimized/product-light-960-bf2038194503.webp",
 				"width": 960
 			},
 			{
-				"src": "/screenshots/optimized/product-light-1440-48a8b4821fb4.webp",
+				"src": "/screenshots/optimized/product-light-1440-c93903c3b754.webp",
 				"width": 1440
 			},
 			{
-				"src": "/screenshots/optimized/product-light-1920-70329b3cd9b8.webp",
+				"src": "/screenshots/optimized/product-light-1920-159e82facc4b.webp",
 				"width": 1920
+			},
+			{
+				"src": "/screenshots/optimized/product-light-2560-283cc3b22f42.webp",
+				"width": 2560
 			}
 		]
 	},
 	"dark": {
-		"width": 3354,
-		"height": 1852,
+		"width": 3200,
+		"height": 1760,
 		"variants": [
 			{
-				"src": "/screenshots/optimized/product-dark-384-7b4bb3f0ca0b.webp",
+				"src": "/screenshots/optimized/product-dark-384-a2b73cd895ae.webp",
 				"width": 384
 			},
 			{
-				"src": "/screenshots/optimized/product-dark-640-9a8f5b46f066.webp",
+				"src": "/screenshots/optimized/product-dark-640-713f39494b2f.webp",
 				"width": 640
 			},
 			{
-				"src": "/screenshots/optimized/product-dark-960-eb33105498b7.webp",
+				"src": "/screenshots/optimized/product-dark-960-e8533534e80d.webp",
 				"width": 960
 			},
 			{
-				"src": "/screenshots/optimized/product-dark-1440-85b22f0a2770.webp",
+				"src": "/screenshots/optimized/product-dark-1440-a4e3c2855582.webp",
 				"width": 1440
 			},
 			{
-				"src": "/screenshots/optimized/product-dark-1920-0fa62345e108.webp",
+				"src": "/screenshots/optimized/product-dark-1920-bc9306b2049c.webp",
 				"width": 1920
+			},
+			{
+				"src": "/screenshots/optimized/product-dark-2560-249dae9a1a0c.webp",
+				"width": 2560
 			}
 		]
 	}

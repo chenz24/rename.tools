@@ -65,8 +65,6 @@ export default async function LocaleLayout({ children, params }: Props) {
 						dangerouslySetInnerHTML={{ __html: developmentServiceWorkerCleanup }}
 					/>
 				)}
-				<link rel="icon" href="/logo.svg" type="image/svg+xml" />
-				<link rel="apple-touch-icon" href="/logo.svg" />
 			</head>
 			<body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
 				<GoogleAnalytics />
