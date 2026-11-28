@@ -4,6 +4,7 @@ import { getAllGuides, getGuideBySlug, guides } from "@/lib/guides/content";
 import { guideIndexCopy } from "@/lib/guides/copy";
 import { GUIDE_LOCALES, getGuideLanguages } from "@/lib/guides/locales";
 import { guideRecipes } from "@/lib/guides/recipes";
+import { LANDING_SLUGS, getLandingPage } from "@/lib/landing";
 import { SITE_URL } from "@/lib/site";
 
 const entries = sitemap();
@@ -86,11 +87,39 @@ describe.each(GUIDE_LOCALES)("%s guide publishing", (locale) => {
 			}
 		}
 	});
+	it("publishes localized landing pages with complete copy and sitemap alternates", () => {
+		for (const slug of LANDING_SLUGS) {
+			const page = getLandingPage(slug, locale);
+			const source = getLandingPage(slug, "en").copy;
+			expect(page.locale).toBe(locale);
+			expect(page.copy.quickMethods.length).toBeGreaterThanOrEqual(3);
+			expect(page.copy.benefits.length).toBeGreaterThanOrEqual(6);
+			expect(page.copy.workflows.length).toBeGreaterThanOrEqual(4);
+			expect(page.copy.faqs.length).toBeGreaterThanOrEqual(6);
+			if (locale !== "en") {
+				expect(page.copy.seoTitle).not.toBe(source.seoTitle);
+				expect(page.copy.h1).not.toBe(source.h1);
+				expect(page.copy.heroLead).not.toBe(source.heroLead);
+			}
+			const entry = entries.find((e) => e.url === `${SITE_URL}/${locale}/${slug}`);
+			expect(entry).toBeDefined();
+			for (const alternate of Object.values(entry!.alternates!.languages!)) {
+				expect(entries.some((e) => e.url === alternate)).toBe(true);
+			}
+		}
+	});
 });
 
-it("keeps canonical sitemap URLs unique and rejects unknown guides", () => {
-	expect(entries).toHaveLength(98);
-	expect(entries.some((e) => e.url.endsWith("/app"))).toBe(false);
+it("keeps canonical sitemap URLs unique and excludes legal/about utility pages", () => {
+	expect(entries).toHaveLength(91);
+	for (const excluded of ["/about", "/privacy", "/terms", "/disclaimer"]) {
+		expect(entries.some((e) => e.url.endsWith(excluded))).toBe(false);
+	}
+	expect(entries.some((e) => e.url.endsWith("/app"))).toBe(true);
 	expect(new Set(entries.map((e) => e.url)).size).toBe(entries.length);
-	for (const locale of GUIDE_LOCALES) expect(getGuideBySlug("missing-guide", locale)).toBeUndefined();
+	for (const locale of GUIDE_LOCALES) {
+		expect(getGuideBySlug("missing-guide", locale)).toBeUndefined();
+		const titles = getAllGuides(locale).map((g) => g.title);
+		expect(new Set(titles).size).toBe(titles.length);
+	}
 });

@@ -1,18 +1,18 @@
 {
 	"metadata": {
-		"title": "Bulk Rename Files Online, 100% Local — Rename.Tools",
-		"description": "Bulk rename local files with regex, sequences and live preview. No uploads. Rename directly in supported browsers or export a script.",
+		"title": "Online File Renamer — Local Batch Rename Tool | Rename.Tools",
+		"description": "Free online file renamer and batch rename tool. Bulk rename local files with regex and live preview — a private file name changer with zero uploads.",
 		"app": {
-			"title": "Workspace — Rename.Tools",
-			"description": "Browser workspace for previewing and executing local batch file renames with rule chains, undo/redo, metadata extraction, and script export."
+			"title": "File Renamer App — Rename.Tools",
+			"description": "Browser workbench for previewing and executing local batch file renames with rule chains, undo/redo, metadata extraction, and script export."
 		},
 		"about": {
 			"title": "About - Rename.Tools",
 			"description": "An open-source tool for previewing and applying bulk filename changes locally in your browser."
 		},
 		"features": {
-			"title": "Features & Rule Reference — Rename.Tools",
-			"description": "Complete reference of Rename.Tools capabilities: 7 rename rules, 16 template variables, live preview, conflict auto-fix, EXIF & audio tags, TMDb scraper, and Bash/PowerShell/JSON/CSV export."
+			"title": "File Renamer Features & Rule Reference — Rename.Tools",
+			"description": "Explore all Rename.Tools capabilities: 7 rename rules, 16 template variables, live preview, EXIF & audio tags, TMDb scraper, and Bash/PowerShell export."
 		},
 		"guides": {
 			"title": "File Renaming Guides & Tutorials | Rename.Tools",
@@ -46,18 +46,18 @@
 		"themeSystem": "System"
 	},
 	"home": {
-		"heroTitle": "Bulk rename files online.\nRight in your browser.",
+		"heroTitle": "Rename files online.\nFast, local batch rename tool.",
 		"heroFeature1": "7 Rule Types",
 		"heroFeature2": "Live Preview",
 		"heroFeature3": "Zero Uploads",
-		"heroDescription": "Rename local files directly with regex, sequences and live preview. No uploads or ZIP files to download again.",
+		"heroDescription": "A free file renamer online and browser-based file name changer that runs 100% locally. Apply regex, sequences, and live preview with zero uploads or ZIP downloads.",
 		"cta": "Start Renaming",
 		"viewOnGithub": "View on GitHub",
 		"githubStars": "Open Source",
 		"onGithub": "on GitHub",
 		"highlightBadge": "Why Rename.Tools",
 		"highlightTitle": "Everything you need,\nnothing in the way",
-		"highlightDesc": "Purpose-built for fast, predictable batch renaming right in your browser.",
+		"highlightDesc": "A fast batch rename tool and file name changer built for predictable renaming right in your browser.",
 		"hl1Title": "Rule Chains",
 		"hl1Desc": "Combine 7 composable rule types — find & replace, regex, sequences, case styles, insert, remove, and custom JS — in any order.",
 		"hl2Title": "Live Preview",
@@ -70,19 +70,19 @@
 		"hl5Desc": "Built-in undo/redo after execution, plus Bash, PowerShell, JSON, and CSV export for terminal or team workflows.",
 		"hl6Title": "Free & Open Source",
 		"hl6Desc": "Free forever with no sign-up, no file limits, and no paywalls. Full source code available on GitHub.",
-		"ctaTitle": "Bulk rename files in seconds, not hours.",
-		"ctaDesc": "Use Rename.Tools to bulk rename thousands of files locally in your browser. Free, fast, and private — no downloads or uploads.",
+		"ctaTitle": "Rename files in seconds, not hours.",
+		"ctaDesc": "Use this free file renamer online to bulk rename thousands of files locally in your browser. Fast, private, and free — no downloads or uploads.",
 		"ctaButton": "Start Renaming Now",
 		"ctaSubtext": "Free forever • No sign-up • Works offline",
-		"faqTitle": "Bulk file renaming FAQ",
-		"faqSubtitle": "Common questions about how to bulk rename files safely in your browser with Rename.Tools.",
-		"faq1Q": "Is this bulk file renamer really free?",
+		"faqTitle": "Online file renamer FAQ",
+		"faqSubtitle": "Common questions about how to rename files online safely with our local batch rename tool.",
+		"faq1Q": "Is this online file renamer really free?",
 		"faq1A": "Yes, completely free and open source. There are no premium tiers, no trials, and no hidden fees. The full source code is available on GitHub under the AGPL-3.0 license.",
 		"faq2Q": "Are my files uploaded when I rename files online?",
 		"faq2A": "File renaming and metadata extraction run locally in your browser without uploading your files. Optional TMDb lookups send search terms to TMDb. Website visit statistics are separate from file processing.",
-		"faq3Q": "Is it safe to bulk rename local files in the browser?",
+		"faq3Q": "Is it safe to use a browser-based file name changer on local files?",
 		"faq3A": "You choose which files the browser can access. Preview the proposed names and resolve conflicts before executing; use Undo if needed. File processing stays local. Website analytics are described separately in our privacy policy.",
-		"faq4Q": "Which browsers can bulk rename files directly?",
+		"faq4Q": "Which browsers work with this batch rename tool?",
 		"faq4A": "Rename.Tools works best in Chromium-based browsers (Chrome, Edge, Brave, Arc) which support the File System Access API for direct renaming. In other browsers, you can use sample test mode or export rename scripts.",
 		"faq5Q": "How many files can I bulk rename at once?",
 		"faq5A": "Rename.Tools can handle thousands of files in a single batch. The live preview updates in real time even with large file sets. Performance depends on your browser and device capabilities.",
@@ -133,7 +133,7 @@
 		"browserNote": "Direct renaming in supported desktop Chrome and Edge browsers. Other browsers can export rename scripts.",
 		"examplesTitle": "See the result. Try it with sample names.",
 		"examplesDescription": "Choose a task, review its rules and preview the changes. No files or sign-up needed.",
-		"heroBadge": "Local-first · Free & Open Source",
+		"heroBadge": "Free Online File Renamer · 100% Local & Open Source",
 		"exploreFeatures": "Explore all features",
 		"screenshotAlt": "Rename.Tools workspace showing file list, rule chain, and live rename preview",
 		"workbench": {
@@ -159,7 +159,9 @@
 				"prefix-suffix": "Prefix & Suffix",
 				"spaces-to-underscores": "Clean Spaces",
 				"regex-date": "Regex Reorder",
-				"sequence-preserve": "Pad Numbers"
+				"sequence-preserve": "Pad Numbers",
+				"pdf-scan-sequence": "Scanned PDFs",
+				"pdf-invoice-prefix": "Invoice Tags"
 			},
 			"reset": "Reset",
 			"filterAll": "All",
@@ -184,7 +186,7 @@
 		},
 		"howItWorks": {
 			"badge": "How It Works",
-			"title": "How to bulk rename files in three steps",
+			"title": "How to rename files online in three steps",
 			"step1Title": "Pick files or try samples",
 			"step1Desc": "Open a local folder in your browser or test with sample files to rename. Nothing is uploaded.",
 			"step2Title": "Stack rules & preview live",
@@ -194,7 +196,7 @@
 		},
 		"comparison": {
 			"badge": "Comparison",
-			"title": "Why bulk rename files locally in your browser?",
+			"title": "Why use a local online file renamer?",
 			"desc": "Compare Rename.Tools with cloud upload converters and traditional desktop file renamers before choosing your workflow.",
 			"colFeature": "Capability",
 			"colUs": "Rename.Tools",
@@ -233,7 +235,7 @@
 		"faq8A": "Every change appears in a real-time diff preview with automatic duplicate conflict detection before any file is modified. After renaming directly in the browser, you can click Undo to revert the batch or export a reverse Bash undo script (.sh) beforehand."
 	},
 	"features": {
-		"heroTitle": "Every feature,\nin full detail",
+		"heroTitle": "File renamer features,\nin full detail",
 		"heroDesc": "From 7 composable rule types and live diff previews to EXIF metadata, TMDb matching, and script export — a complete reference to what Rename.Tools can do.",
 		"cta": "Start Renaming — Free",
 		"category": {
@@ -1092,7 +1094,7 @@
 		"text": "Loading..."
 	},
 	"footer": {
-		"tagline": "Free, open-source bulk file renamer in your browser. Regex, rule chains, and live preview — 100% local with zero file uploads.",
+		"tagline": "Free, open-source online file renamer and batch rename tool. Regex, rule chains, and live preview — 100% local with zero uploads.",
 		"privacyBadge": "Local file processing · No file uploads",
 		"legalTitle": "Legal",
 		"resourcesTitle": "Resources",
@@ -1106,7 +1108,9 @@
 		"changelog": "Changelog",
 		"allRightsReserved": "All rights reserved.",
 		"madeWith": "Made with",
-		"madeIn": "by developers"
+		"madeIn": "by developers",
+		"renameFiles": "How to Rename Files",
+		"renamePdf": "Rename PDF Files"
 	},
 	"legal": {
 		"backToHome": "Back to Home",

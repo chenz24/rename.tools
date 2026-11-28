@@ -76,9 +76,9 @@ const baseGuides: BaseGuide[] = [
 		],
 		content: {
 			en: {
-				title: "Bulk file renaming basics: import, preview, execute",
+				title: "How to Use Rename.Tools: Step-by-Step Local Rename Tutorial",
 				description:
-					"Learn the safest bulk rename workflow: add files, build a rule chain, inspect the preview, resolve conflicts, and execute locally.",
+					"Learn the safest Rename.Tools workflow: test in sample mode, build a rule chain, check live diffs, resolve conflicts, and rename locally or export scripts.",
 				intro:
 					"Bulk renaming works best when you treat it like a reviewable change: import a small set, add one rule at a time, and only execute after the preview is clean.",
 				categoryLabel: "Getting started",
@@ -185,9 +185,9 @@ const baseGuides: BaseGuide[] = [
 				],
 			},
 			zh: {
-				title: "批量重命名入门：导入、预览、执行",
+				title: "Rename.Tools 新手教程：安全导入、预览与本地执行",
 				description:
-					"学习 Rename.Tools 最稳妥的工作流：添加文件、构建规则链、检查预览、处理冲突，并在本地执行重命名。",
+					"掌握 Rename.Tools 的标准操作流程：示例模式试跑、串联规则链、核对实时预览、化解冲突并本地执行或导出脚本。",
 				intro:
 					"批量重命名最好像代码变更一样先审查：先导入少量文件，一次添加一条规则，预览确认无误后再执行。",
 				categoryLabel: "入门",
@@ -304,9 +304,9 @@ const baseGuides: BaseGuide[] = [
 		relatedSlugs: ["batch-file-rename-basics", "sequence-file-numbering"],
 		content: {
 			en: {
-				title: "Batch Rename Photos by Date & Sequence",
+				title: "Rename Photos by EXIF Capture Date & Camera Metadata",
 				description:
-					"Rename camera photos with date prefixes and padded sequence numbers so albums stay sortable and easy to scan.",
+					"Organize camera and phone photos using real EXIF capture dates, event labels, and padded counters so albums sort chronologically everywhere.",
 				intro:
 					"Camera filenames are rarely meaningful. Choose a fixed event date or read each photo’s EXIF capture date, then add sequence numbers. The runnable example below uses a fixed date, not EXIF.",
 				categoryLabel: "Photos",
@@ -405,8 +405,9 @@ const baseGuides: BaseGuide[] = [
 				],
 			},
 			zh: {
-				title: "按日期和序号整理照片",
-				description: "用日期前缀和补零序号重命名相机照片，让相册保持可排序、易浏览、易查找。",
+				title: "按 EXIF 拍摄日期批量重命名照片（相机与相册整理）",
+				description:
+					"用照片真实的 EXIF 拍摄日期、活动标签与补零序号整理相机和手机相册，让文件在任何设备中都能按时间顺序排列。",
 				intro:
 					"相机文件名往往不够直观。先选择固定活动日期或每张照片的 EXIF 拍摄日期，再添加序号。下方可运行示例使用固定日期，不读取 EXIF。",
 				categoryLabel: "照片整理",
@@ -514,9 +515,9 @@ const baseGuides: BaseGuide[] = [
 		relatedSlugs: ["batch-file-rename-basics", "sequence-file-numbering"],
 		content: {
 			en: {
-				title: "Bulk Rename Files with Regex: Examples & Patterns",
+				title: "Regex File Renamer Guide: Capture Groups & Pattern Examples",
 				description:
-					"Learn practical regex bulk rename patterns for removing clutter, rearranging dates, and extracting useful filename parts.",
+					"Practical JavaScript regex patterns with capture groups ($1, $2) and flags for stripping brackets, reordering dates, and restructuring complex filenames.",
 				intro:
 					"Regex is the most powerful rename rule when filenames share a pattern. Use it when simple find and replace cannot describe the change precisely.",
 				categoryLabel: "Patterns",
@@ -614,9 +615,9 @@ const baseGuides: BaseGuide[] = [
 				],
 			},
 			zh: {
-				title: "用正则表达式批量重命名",
+				title: "正则表达式批量重命名文件名：捕获组与常用规则示例",
 				description:
-					"学习实用的正则重命名模式，用于清理杂乱字符、重排日期、提取文件名中的关键信息。",
+					"实用 JavaScript 正则重命名模式与捕获组 ($1, $2) 示例：清除括号备注、调整日期顺序、提取关键片段并重构复杂文件名。",
 				intro:
 					"当文件名具有共同模式时，正则是最强大的重命名规则。简单查找替换无法精确描述变更时，就适合使用正则。",
 				categoryLabel: "模式规则",
@@ -723,9 +724,9 @@ const baseGuides: BaseGuide[] = [
 		relatedSlugs: ["organize-photos-by-date-sequence", "batch-file-rename-basics"],
 		content: {
 			en: {
-				title: "Create stable filenames with sequence numbering",
+				title: "Add Sequential Numbers & Zero Padding to Filenames (001, 002)",
 				description:
-					"Use padded sequence numbers, sorting, and per-folder numbering to create filenames that stay organized everywhere.",
+					"Create sortable numbered filenames with zero padding, natural sorting, per-folder counters, and original number preservation.",
 				intro:
 					"Sequence numbers are simple, but the setup matters. Padding, sort order, and scope determine whether names stay stable after export, upload, or archive.",
 				categoryLabel: "Numbering",
@@ -823,8 +824,9 @@ const baseGuides: BaseGuide[] = [
 				],
 			},
 			zh: {
-				title: "用序号规则生成稳定文件名",
-				description: "使用补零序号、排序和按文件夹编号，生成在任何地方都能保持有序的文件名。",
+				title: "文件名批量加序号与补零编号（001、002 自然排序）",
+				description:
+					"通过补零位数、自然排序、按文件夹独立编号和保留原有序号，生成跨平台都不会乱序的稳定编号文件名。",
 				intro:
 					"序号看似简单，但设置很关键。补零、排序和作用域会决定文件导出、上传或归档后是否依然稳定。",
 				categoryLabel: "序号编号",
@@ -932,9 +934,9 @@ const baseGuides: BaseGuide[] = [
 		relatedSlugs: ["regex-batch-rename", "sequence-file-numbering"],
 		content: {
 			en: {
-				title: "Organize music libraries and video episode filenames",
+				title: "Rename TV Episodes (S01E01) & MP3 Music Files by Audio Tags",
 				description:
-					"Clean up music files and video episodes with metadata variables, sequence rules, regex patterns, and TMDb-assisted matching.",
+					"Format music libraries with audio metadata tags (artist, track, title) and standardize TV show episodes for media servers using regex or TMDb.",
 				intro:
 					"Media files often arrive with noisy release names. Rename.Tools can turn them into predictable names for players, media servers, and shared folders.",
 				categoryLabel: "Media",
@@ -1025,9 +1027,9 @@ const baseGuides: BaseGuide[] = [
 				],
 			},
 			zh: {
-				title: "整理音乐库与剧集文件名",
+				title: "影视剧集（S01E01）与音乐文件（MP3 标签）批量命名指南",
 				description:
-					"用元数据变量、序号规则、正则模式和 TMDb 辅助匹配，清理音乐文件和视频剧集文件名。",
+					"利用音频标签变量（歌手、曲目、标题）、正则表达式与 TMDb 刮削，批量规范音乐库和 Plex/Emby 剧集文件名。",
 				intro:
 					"媒体文件常常带着杂乱的发布信息。Rename.Tools 可以把它们整理成适合播放器、媒体服务器和共享文件夹的稳定名称。",
 				categoryLabel: "媒体整理",

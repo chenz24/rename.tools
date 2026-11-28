@@ -367,6 +367,7 @@ export function UseCaseDemo() {
 						<Link
 							href={active.recipeId ? `/app?recipe=${active.recipeId}&entry=home` : "/app"}
 							prefetch={false}
+							rel="nofollow"
 							className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:text-sm"
 						>
 							{t("tryWorkflow")}

@@ -27,6 +27,8 @@ import {
 } from "@/lib/guides/content";
 import { getGuideLanguages } from "@/lib/guides/locales";
 import { getRecipeForGuide } from "@/lib/guides/recipes";
+import { getLandingPage } from "@/lib/landing";
+import { OG_LOCALES } from "@/lib/metadata";
 import { charDiff } from "@/lib/rename/diff";
 import { SITE_URL } from "@/lib/site";
 
@@ -40,6 +42,26 @@ const CATEGORY_DOT: Record<GuideCategory, string> = {
 	patterns: "bg-rose-500",
 	numbering: "bg-blue-500",
 	media: "bg-violet-500",
+};
+
+const GUIDE_FEATURE_ANCHOR: Record<string, string> = {
+	"batch-file-rename-basics": "/features#rules",
+	"organize-photos-by-date-sequence": "/features#automation",
+	"regex-batch-rename": "/features#regex",
+	"sequence-file-numbering": "/features#sequence",
+	"organize-music-video-files": "/features#automation",
+	"add-prefix-suffix-to-filenames": "/features#insert",
+	"replace-spaces-in-filenames": "/features#findReplace",
+};
+
+const GUIDE_LANDING_LINK: Record<string, "rename-pdf" | "rename-files"> = {
+	"batch-file-rename-basics": "rename-files",
+	"organize-photos-by-date-sequence": "rename-files",
+	"regex-batch-rename": "rename-pdf",
+	"sequence-file-numbering": "rename-files",
+	"organize-music-video-files": "rename-files",
+	"add-prefix-suffix-to-filenames": "rename-pdf",
+	"replace-spaces-in-filenames": "rename-pdf",
 };
 
 // All guides ship with the build; unknown slugs must not trigger runtime rendering.
@@ -70,7 +92,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const openGraphImages = [{ url: imageUrl }];
 
 	return {
-		title: `${guide.title} - Rename.Tools`,
+		title:
+			guide.title.includes("Rename.Tools") || guide.title.length > 50
+				? guide.title
+				: `${guide.title} - Rename.Tools`,
 		description: guide.description,
 		metadataBase: new URL(SITE_URL),
 		alternates: {
@@ -82,7 +107,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			description: guide.description,
 			url: canonical,
 			siteName: "Rename.Tools",
-			locale: canonicalLocale,
+			locale: OG_LOCALES[canonicalLocale] ?? canonicalLocale,
 			type: "article",
 			publishedTime: guide.publishedAt,
 			modifiedTime: guide.updatedAt,
@@ -198,6 +223,8 @@ export default async function GuideDetailPage({ params }: Props) {
 	const recipe = getRecipeForGuide(slug);
 	const recipeLabel = copy.tryExample;
 	const relatedGuides = getRelatedGuides(guide, locale);
+	const landingSlug = GUIDE_LANDING_LINK[guide.slug] ?? "rename-files";
+	const relatedLanding = getLandingPage(landingSlug, locale);
 	const canonicalLocale = isIndexableGuideLocale(locale) ? locale : "en";
 	const url = `${SITE_URL}/${canonicalLocale}/guides/${guide.slug}`;
 	const primaryImage = getGuidePrimaryImage(guide);
@@ -478,11 +505,33 @@ export default async function GuideDetailPage({ params }: Props) {
 								<Link
 									href={recipe ? `/app?recipe=${recipe.id}&entry=guide` : "/app"}
 									prefetch={false}
+									rel="nofollow"
 									className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-foreground px-4 py-2 text-xs font-medium text-background transition-opacity hover:opacity-90"
 								>
 									{recipe ? recipeLabel : copy.startRenaming}
 									<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
 								</Link>
+								<div className="mt-3 flex flex-col gap-1.5 border-t border-border/50 pt-3 text-xs">
+									<Link
+										href="/"
+										className="font-medium text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+									>
+										{copy.pillarHomeLabel}
+									</Link>
+									<Link
+										href={`/${landingSlug}`}
+										prefetch={false}
+										className="text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+									>
+										{relatedLanding.copy.breadcrumbLabel}
+									</Link>
+									<Link
+										href={GUIDE_FEATURE_ANCHOR[guide.slug] ?? "/features"}
+										className="text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+									>
+										{copy.ruleReferenceLabel}
+									</Link>
+								</div>
 							</div>
 
 							{/* Related Guides */}
@@ -529,16 +578,23 @@ export default async function GuideDetailPage({ params }: Props) {
 								<p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
 									{copy.ctaDesc}
 								</p>
-								<div className="mt-7">
+								<div className="mt-7 flex flex-wrap items-center gap-4">
 									<Link
 										href={recipe ? `/app?recipe=${recipe.id}&entry=guide` : "/app"}
 										prefetch={false}
+										rel="nofollow"
 										className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-foreground px-7 py-3.5 text-sm font-medium text-background transition-opacity hover:opacity-90 sm:w-auto"
 									>
 										{recipe ? recipeLabel : copy.startRenaming}
 										<span className="flex h-5 w-5 items-center justify-center rounded-full bg-background/20">
 											<ArrowRight className="h-3 w-3 text-background" aria-hidden="true" />
 										</span>
+									</Link>
+									<Link
+										href="/"
+										className="text-sm font-medium text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+									>
+										{copy.pillarHomeLabel}
 									</Link>
 								</div>
 							</div>

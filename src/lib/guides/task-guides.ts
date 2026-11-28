@@ -16,7 +16,7 @@ export const taskGuides: BaseGuide[] = [
 			en: {
 				title: "Add a Prefix or Suffix to Multiple Filenames",
 				description:
-					"Batch add project names, client prefixes or version suffixes while keeping original filenames and extensions. Try the rules with sample names before applying them locally.",
+					"Batch add project prefixes or version suffixes while keeping original filenames and extensions. Preview rules safely with sample names before applying.",
 				intro:
 					"Keep the useful part of each filename and add a shared label around it. A project prefix groups related documents; a version suffix marks a review batch without replacing the original name.",
 				categoryLabel: "Everyday tasks",

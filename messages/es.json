@@ -3,8 +3,8 @@
 		"title": "Renombrar archivos por lotes, 100% local — Rename.Tools",
 		"description": "Renombra archivos por lotes con expresiones regulares, secuencias y vista previa. Gratis, en tu navegador y sin subir archivos.",
 		"app": {
-			"title": "Espacio de trabajo — Rename.Tools",
-			"description": "Espacio de trabajo en el navegador para previsualizar y ejecutar renombrados locales por lotes con cadenas de reglas, deshacer/rehacer y exportación de scripts."
+			"title": "Panel de trabajo — Rename.Tools",
+			"description": "Panel en el navegador para previsualizar y ejecutar renombrados locales por lotes con cadenas de reglas, deshacer/rehacer y exportación de scripts."
 		},
 		"about": {
 			"title": "Acerca de - Rename.Tools",
@@ -159,7 +159,9 @@
 				"prefix-suffix": "Prefijo / sufijo",
 				"spaces-to-underscores": "Espacios",
 				"regex-date": "Mover con Regex",
-				"sequence-preserve": "Rellenar ceros"
+				"sequence-preserve": "Rellenar ceros",
+				"pdf-scan-sequence": "PDF escaneados",
+				"pdf-invoice-prefix": "Etiquetas PDF"
 			},
 			"reset": "Restablecer",
 			"filterAll": "Todos",
@@ -1106,7 +1108,9 @@
 		"changelog": "Registro de Cambios",
 		"allRightsReserved": "Todos los derechos reservados.",
 		"madeWith": "Hecho con",
-		"madeIn": "por desarrolladores"
+		"madeIn": "por desarrolladores",
+		"renameFiles": "Cómo renombrar archivos",
+		"renamePdf": "Renombrar PDF"
 	},
 	"legal": {
 		"backToHome": "Volver al Inicio",

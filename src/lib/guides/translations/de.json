@@ -1,7 +1,7 @@
 {
 	"batch-file-rename-basics": {
-		"title": "Dateien stapelweise umbenennen: importieren, prüfen, ausführen",
-		"description": "Dateien hinzufügen, Regeln kombinieren, Vorschau prüfen, Konflikte lösen und lokal umbenennen: der sichere Einstieg in Rename.Tools.",
+		"title": "Rename.Tools Anleitung: Schritt-für-Schritt lokal umbenennen",
+		"description": "Der sichere Einstieg in Rename.Tools: Beispielmodus, Regelketten aufbauen, Konflikte prüfen, lokal ausführen oder Skript exportieren.",
 		"intro": "Importieren Sie zunächst wenige Dateien und ergänzen Sie jeweils nur eine Regel. Führen Sie die Umbenennung erst aus, wenn die Vorschau stimmt.",
 		"categoryLabel": "Erste Schritte",
 		"sections": [
@@ -108,8 +108,8 @@
 		"updatedAt": "2026-09-22"
 	},
 	"organize-photos-by-date-sequence": {
-		"title": "Fotos nach Datum und laufender Nummer umbenennen",
-		"description": "Kamerafotos mit Datumspräfixen und aufgefüllten Nummern übersichtlich benennen und zuverlässig sortieren.",
+		"title": "Fotos nach EXIF-Aufnahmedatum und Kamera-Metadaten umbenennen",
+		"description": "Kamera- und Smartphone-Fotos anhand echter EXIF-Daten chronologisch und einheitlich benennen – komplett lokal im Browser.",
 		"intro": "Kameranamen sagen wenig aus. Verwenden Sie ein festes Ereignisdatum oder das EXIF-Aufnahmedatum jedes Fotos und ergänzen Sie laufende Nummern. Das ausführbare Beispiel verwendet ein festes Datum, kein EXIF.",
 		"categoryLabel": "Fotos",
 		"sections": [
@@ -208,8 +208,8 @@
 		"updatedAt": "2026-09-22"
 	},
 	"regex-batch-rename": {
-		"title": "Dateien mit Regex umbenennen: Muster und Beispiele",
-		"description": "Reguläre Ausdrücke zum Bereinigen von Dateinamen, Umstellen von Datumsangaben und Extrahieren wichtiger Bestandteile.",
+		"title": "Regex-Dateiumbenennung: Capture-Groups & Praxis-Beispiele",
+		"description": "Mit regulären Ausdrücken, Capture-Groups ($1, $2) und Flags Klammern entfernen, Datumsangaben verschieben und Muster umbauen.",
 		"intro": "Regex eignet sich besonders für Dateinamen mit gemeinsamen Mustern, wenn einfaches Suchen und Ersetzen die Änderung nicht genau genug beschreibt.",
 		"categoryLabel": "Muster",
 		"sections": [
@@ -307,8 +307,8 @@
 		"updatedAt": "2026-09-22"
 	},
 	"sequence-file-numbering": {
-		"title": "Dateinamen mit laufenden Nummern zuverlässig ordnen",
-		"description": "Führende Nullen, Sortierung und Nummerierung pro Ordner für dauerhaft geordnete Dateinamen nutzen.",
+		"title": "Dateien fortlaufend nummerieren mit führenden Nullen (001, 002)",
+		"description": "Stabile Dateinamen durch Nullen-Auffüllung, natürliche Sortierung, ordnerweise Zählung und Erhalt bestehender Nummern.",
 		"intro": "Bei Sequenzen bestimmen Stellenzahl, Sortierreihenfolge und Nummerierungsbereich, ob die Namen nach Export, Upload und Archivierung sinnvoll geordnet bleiben.",
 		"categoryLabel": "Nummerierung",
 		"sections": [
@@ -407,8 +407,8 @@
 		"updatedAt": "2026-09-22"
 	},
 	"organize-music-video-files": {
-		"title": "Musikbibliotheken und Serienfolgen einheitlich benennen",
-		"description": "Musik und Videos mit Metadatenvariablen, Sequenzen, Regex und optionaler TMDb-Zuordnung übersichtlich benennen.",
+		"title": "Serienfolgen (S01E01) und MP3-Dateien nach Audio-Tags umbenennen",
+		"description": "Musikbibliotheken mit Audio-Tags (Künstler, Titel, Tracknummer) und Serienepisoden mit Regex oder TMDb für Medienserver ordnen.",
 		"intro": "Mediendateien haben oft unübersichtliche Release-Namen. Rename.Tools erstellt daraus vorhersehbare Namen für Player, Medienserver und gemeinsame Ordner.",
 		"categoryLabel": "Medien",
 		"sections": [

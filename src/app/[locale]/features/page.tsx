@@ -616,6 +616,7 @@ export default async function FeaturesPage({ params }: Props) {
 												<Link
 													href={tryHref}
 													prefetch={false}
+													rel="nofollow"
 													className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
 												>
 													{t("tryInApp")}
@@ -1047,12 +1048,19 @@ export default async function FeaturesPage({ params }: Props) {
 								<Link
 									href="/app"
 									prefetch={false}
+									rel="nofollow"
 									className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-foreground px-7 py-3.5 text-sm font-medium text-background transition-opacity hover:opacity-90 sm:w-auto"
 								>
 									{t("ctaButton")}
 									<span className="flex h-5 w-5 items-center justify-center rounded-full bg-background/20">
 										<ArrowRight className="h-3 w-3 text-background" aria-hidden="true" />
 									</span>
+								</Link>
+								<Link
+									href="/"
+									className="text-sm font-medium text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+								>
+									{tHeader("home")}
 								</Link>
 								<span className="text-xs text-muted-foreground sm:text-sm">{t("ctaSubtext")}</span>
 							</div>

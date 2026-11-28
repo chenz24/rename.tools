@@ -7,11 +7,10 @@ import { SITE_URL } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
 	const routes = [
 		{ path: "", priority: 1.0, changeFrequency: "weekly" as const },
-		{ path: "/features", priority: 0.8, changeFrequency: "weekly" as const },
-		{ path: "/about", priority: 0.7, changeFrequency: "monthly" as const },
-		{ path: "/privacy", priority: 0.5, changeFrequency: "monthly" as const },
-		{ path: "/terms", priority: 0.5, changeFrequency: "monthly" as const },
-		{ path: "/disclaimer", priority: 0.5, changeFrequency: "monthly" as const },
+		{ path: "/rename-pdf", priority: 0.9, changeFrequency: "monthly" as const },
+		{ path: "/rename-files", priority: 0.9, changeFrequency: "monthly" as const },
+		{ path: "/app", priority: 0.6, changeFrequency: "monthly" as const },
+		{ path: "/features", priority: 0.7, changeFrequency: "monthly" as const },
 	];
 
 	const entries: MetadataRoute.Sitemap = [];
@@ -43,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 				),
 			),
 			changeFrequency: "monthly",
-			priority: 0.75,
+			priority: 0.7,
 			alternates: {
 				languages: getGuideLanguages("/guides"),
 			},
@@ -56,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 				url: `${SITE_URL}/${locale}/guides/${guide.slug}`,
 				lastModified: new Date(guide.content[locale].updatedAt ?? guide.updatedAt),
 				changeFrequency: "monthly",
-				priority: 0.7,
+				priority: 0.8,
 				alternates: {
 					languages: getGuideLanguages(`/guides/${guide.slug}`),
 				},

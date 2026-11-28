@@ -3,8 +3,8 @@
 		"title": "Dateien stapelweise umbenennen, 100% lokal — Rename.Tools",
 		"description": "Dateien mit regulären Ausdrücken, Nummerierung und Vorschau stapelweise umbenennen. Kostenlos und lokal im Browser, ohne Datei-Upload.",
 		"app": {
-			"title": "Arbeitsbereich — Rename.Tools",
-			"description": "Browser-Arbeitsbereich zur lokalen Vorschau und Ausführung von Stapelumbenennungen mit Regelketten, Rückgängig/Wiederholen und Skriptexport."
+			"title": "Browser-Workbench — Rename.Tools",
+			"description": "Browser-Workbench zur lokalen Vorschau und Ausführung von Stapelumbenennungen mit Regelketten, Rückgängig/Wiederholen und Skriptexport."
 		},
 		"about": {
 			"title": "Über uns - Rename.Tools",
@@ -159,7 +159,9 @@
 				"prefix-suffix": "Prä- & Suffix",
 				"spaces-to-underscores": "Leerzeichen",
 				"regex-date": "Regex-Datum",
-				"sequence-preserve": "Nullen"
+				"sequence-preserve": "Nullen",
+				"pdf-scan-sequence": "Scan-PDFs",
+				"pdf-invoice-prefix": "Rechnungs-Tags"
 			},
 			"reset": "Zurücksetzen",
 			"filterAll": "Alle",
@@ -1106,7 +1108,9 @@
 		"changelog": "Änderungsprotokoll",
 		"allRightsReserved": "Alle Rechte vorbehalten.",
 		"madeWith": "Erstellt mit",
-		"madeIn": "von Entwicklern"
+		"madeIn": "von Entwicklern",
+		"renameFiles": "Dateien umbenennen",
+		"renamePdf": "PDF umbenennen"
 	},
 	"legal": {
 		"backToHome": "Zurück zur Startseite",

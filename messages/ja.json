@@ -3,8 +3,8 @@
 		"title": "オンライン一括ファイル名変更、100% ローカル処理 — Rename.Tools",
 		"description": "正規表現、連番、プレビューでファイル名を一括変更。無料でブラウザ内処理、ファイルのアップロードは不要です。",
 		"app": {
-			"title": "ワークスペース — Rename.Tools",
-			"description": "ブラウザ内でルールチェーン、リアルタイムプレビュー、元に戻す/やり直し、スクリプト出力を使ってローカルファイルを一括リネームするワークスペース。"
+			"title": "ワークベンチ — Rename.Tools",
+			"description": "ブラウザ内でルールチェーン、リアルタイムプレビュー、元に戻す/やり直し、スクリプト出力を使ってローカルファイルを一括リネームするワークベンチ。"
 		},
 		"about": {
 			"title": "概要 - Rename.Tools",
@@ -159,7 +159,9 @@
 				"prefix-suffix": "接頭・接尾辞",
 				"spaces-to-underscores": "空白置換",
 				"regex-date": "正規表現",
-				"sequence-preserve": "ゼロ埋め"
+				"sequence-preserve": "ゼロ埋め",
+				"pdf-scan-sequence": "スキャン連番",
+				"pdf-invoice-prefix": "請求書タグ"
 			},
 			"reset": "リセット",
 			"filterAll": "すべて",
@@ -1106,7 +1108,9 @@
 		"changelog": "変更履歴",
 		"allRightsReserved": "All rights reserved.",
 		"madeWith": "心を込めて",
-		"madeIn": "開発"
+		"madeIn": "開発",
+		"renameFiles": "ファイル名変更ガイド",
+		"renamePdf": "PDF リネーム"
 	},
 	"legal": {
 		"backToHome": "ホームに戻る",

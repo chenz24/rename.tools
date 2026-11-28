@@ -26,6 +26,8 @@ export const guideIndexCopy: Record<
 		after: string;
 		reviewHint: string;
 		onThisPage: string;
+		pillarHomeLabel: string;
+		ruleReferenceLabel: string;
 	}
 > = {
 	en: {
@@ -37,6 +39,8 @@ export const guideIndexCopy: Record<
 		after: "After",
 		reviewHint: "Review the rules, then preview sample filenames without changing real files.",
 		onThisPage: "On this page",
+		pillarHomeLabel: "Online File Renamer",
+		ruleReferenceLabel: "Rule reference",
 		title: "File Renaming Guides & Tutorials | Rename.Tools",
 		description:
 			"Practical guides for bulk file renaming with Rename.Tools: regex, sequences, photo organization, music libraries, and batch rename workflows.",
@@ -65,6 +69,8 @@ export const guideIndexCopy: Record<
 		after: "新文件名",
 		reviewHint: "先核对规则，再用示例文件名预览效果，不会修改本地真实文件。",
 		onThisPage: "本页目录",
+		pillarHomeLabel: "在线批量重命名文件工具",
+		ruleReferenceLabel: "查看对应规则规格",
 		title: "批量文件重命名指南与教程 | Rename.Tools",
 		description:
 			"Rename.Tools 批量文件重命名实用指南：正则表达式、序号、照片整理、音乐库和剧集文件名整理。",
@@ -110,6 +116,8 @@ export const guideIndexCopy: Record<
 		reviewHint:
 			"Prüfen Sie die Regeln und testen Sie Beispieldateinamen, ohne echte Dateien zu ändern.",
 		onThisPage: "Auf dieser Seite",
+		pillarHomeLabel: "Online-Stapelumbenennung",
+		ruleReferenceLabel: "Regelreferenz ansehen",
 	},
 	fr: {
 		title: "Guides pour renommer des fichiers | Rename.Tools",
@@ -139,6 +147,8 @@ export const guideIndexCopy: Record<
 		reviewHint:
 			"Vérifiez les règles puis testez les noms d’exemple sans modifier de vrais fichiers.",
 		onThisPage: "Sur cette page",
+		pillarHomeLabel: "Renommage de fichiers en lot en ligne",
+		ruleReferenceLabel: "Voir la référence des règles",
 	},
 	es: {
 		title: "Guías para renombrar archivos | Rename.Tools",
@@ -167,6 +177,8 @@ export const guideIndexCopy: Record<
 		after: "Después",
 		reviewHint: "Revisa las reglas y prueba los nombres de ejemplo sin modificar archivos reales.",
 		onThisPage: "En esta página",
+		pillarHomeLabel: "Renombrador de archivos por lotes online",
+		ruleReferenceLabel: "Ver referencia de reglas",
 	},
 	ja: {
 		title: "ファイル名変更ガイド・チュートリアル | Rename.Tools",
@@ -193,6 +205,8 @@ export const guideIndexCopy: Record<
 		after: "変更後",
 		reviewHint: "ルールを確認してからサンプル名でプレビューします。実ファイルは変更しません。",
 		onThisPage: "目次",
+		pillarHomeLabel: "オンライン一括ファイル名変更ツール",
+		ruleReferenceLabel: "ルール仕様を見る",
 	},
 	ko: {
 		title: "파일 이름 변경 가이드 | Rename.Tools",
@@ -218,6 +232,8 @@ export const guideIndexCopy: Record<
 		after: "변경 후",
 		reviewHint: "규칙을 검토한 뒤 샘플 이름으로 미리 봅니다. 실제 파일은 변경하지 않습니다.",
 		onThisPage: "이 페이지 목차",
+		pillarHomeLabel: "온라인 파일 이름 일괄 변경 도구",
+		ruleReferenceLabel: "규칙 명세 보기",
 	},
 };
 

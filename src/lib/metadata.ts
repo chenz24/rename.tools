@@ -7,9 +7,10 @@ type GeneratePageMetadataParams = {
 	locale: string;
 	path?: string;
 	namespace?: string;
+	robots?: Metadata["robots"];
 };
 
-const OG_LOCALES: Record<string, string> = {
+export const OG_LOCALES: Record<string, string> = {
 	en: "en_US",
 	zh: "zh_CN",
 	ja: "ja_JP",
@@ -23,6 +24,7 @@ export async function generatePageMetadata({
 	locale,
 	path = "",
 	namespace = "metadata",
+	robots,
 }: GeneratePageMetadataParams): Promise<Metadata> {
 	const t = await getTranslations({ locale, namespace });
 
@@ -39,19 +41,6 @@ export async function generatePageMetadata({
 		title,
 		description,
 		metadataBase: new URL(SITE_URL),
-		keywords: [
-			"bulk rename files",
-			"bulk file renamer",
-			"bulk file rename",
-			"batch file renamer",
-			"file renaming tool",
-			"regex rename",
-			"batch file rename",
-			"browser file rename",
-			"local file processing",
-			"privacy-first rename",
-			"file name editor",
-		],
 		alternates: {
 			canonical: url,
 			languages: {
@@ -81,5 +70,6 @@ export async function generatePageMetadata({
 			description,
 			images: [imageUrl],
 		},
+		...(robots ? { robots } : {}),
 	};
 }

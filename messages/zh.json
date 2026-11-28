@@ -159,7 +159,9 @@
 				"prefix-suffix": "添加前后缀",
 				"spaces-to-underscores": "清理空格",
 				"regex-date": "正则移日期",
-				"sequence-preserve": "序号补零"
+				"sequence-preserve": "序号补零",
+				"pdf-scan-sequence": "扫描件序号",
+				"pdf-invoice-prefix": "发票前后缀"
 			},
 			"reset": "重置",
 			"filterAll": "全部",
@@ -1106,7 +1108,9 @@
 		"changelog": "更新日志",
 		"allRightsReserved": "保留所有权利。",
 		"madeWith": "用",
-		"madeIn": "打造"
+		"madeIn": "打造",
+		"renameFiles": "如何重命名文件",
+		"renamePdf": "PDF 批量重命名"
 	},
 	"legal": {
 		"backToHome": "返回首页",

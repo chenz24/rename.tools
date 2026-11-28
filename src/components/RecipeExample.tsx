@@ -155,6 +155,7 @@ export function RecipeExample({
 					<Link
 						href={`/app?recipe=${recipe.id}&entry=${entry}`}
 						prefetch={false}
+						rel="nofollow"
 						className="inline-flex items-center gap-2 rounded-xl bg-foreground px-4 py-2 text-xs font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-sm"
 					>
 						{copy.tryExample}

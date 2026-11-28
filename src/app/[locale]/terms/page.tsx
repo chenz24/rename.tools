@@ -10,7 +10,11 @@ type Props = {
 
 export async function generateMetadata({ params }: Props) {
 	const { locale } = await params;
-	return generatePageMetadata({ locale, path: "/terms", namespace: "metadata.terms" });
+	return generatePageMetadata({
+		locale,
+		path: "/terms",
+		namespace: "metadata.terms",
+	});
 }
 
 export default async function TermsPage({ params }: Props) {

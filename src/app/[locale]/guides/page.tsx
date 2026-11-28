@@ -14,6 +14,8 @@ import {
 } from "@/lib/guides/content";
 import { getGuideLanguages } from "@/lib/guides/locales";
 import { getRecipeForGuide } from "@/lib/guides/recipes";
+import { getLandingPage } from "@/lib/landing";
+import { OG_LOCALES } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
 
 type Props = {
@@ -68,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			description: copy.description,
 			url: canonical,
 			siteName: "Rename.Tools",
-			locale: canonicalLocale,
+			locale: OG_LOCALES[canonicalLocale] ?? canonicalLocale,
 			type: "website",
 			images: [
 				{
@@ -96,6 +98,8 @@ export default async function GuidesPage({ params }: Props) {
 	const copy = getGuideIndexCopy(locale);
 	const guides = getAllGuides(locale);
 	const featuredGuides = guides.slice(0, 3);
+	const renameFilesLanding = getLandingPage("rename-files", locale);
+	const renamePdfLanding = getLandingPage("rename-pdf", locale);
 	const guideLinkLocale = isIndexableGuideLocale(locale) ? locale : "en";
 	const canonicalUrl = `${SITE_URL}/${guideLinkLocale}/guides`;
 
@@ -216,6 +220,26 @@ export default async function GuidesPage({ params }: Props) {
 											</ul>
 										</div>
 									))}
+									<div className="bg-muted/20 p-4 sm:px-5 sm:py-3.5">
+										<div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium">
+											<Link
+												prefetch={false}
+												href="/rename-files"
+												className="inline-flex items-center gap-1 text-foreground/90 underline underline-offset-4 transition-colors hover:text-foreground"
+											>
+												{renameFilesLanding.copy.breadcrumbLabel}
+												<ChevronRight className="h-3 w-3 opacity-60" aria-hidden="true" />
+											</Link>
+											<Link
+												prefetch={false}
+												href="/rename-pdf"
+												className="inline-flex items-center gap-1 text-foreground/90 underline underline-offset-4 transition-colors hover:text-foreground"
+											>
+												{renamePdfLanding.copy.breadcrumbLabel}
+												<ChevronRight className="h-3 w-3 opacity-60" aria-hidden="true" />
+											</Link>
+										</div>
+									</div>
 								</div>
 							</nav>
 						</div>
@@ -390,16 +414,23 @@ export default async function GuidesPage({ params }: Props) {
 							<p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:mt-4 sm:text-base">
 								{copy.ctaDesc}
 							</p>
-							<div className="mt-7 sm:mt-8">
+							<div className="mt-7 flex flex-wrap items-center gap-4 sm:mt-8">
 								<Link
 									href="/app"
 									prefetch={false}
+									rel="nofollow"
 									className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-foreground px-7 py-3.5 text-sm font-medium text-background transition-opacity hover:opacity-90 sm:w-auto"
 								>
 									{copy.startRenaming}
 									<span className="flex h-5 w-5 items-center justify-center rounded-full bg-background/20">
 										<ArrowRight className="h-3 w-3 text-background" aria-hidden="true" />
 									</span>
+								</Link>
+								<Link
+									href="/"
+									className="text-sm font-medium text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+								>
+									{copy.pillarHomeLabel}
 								</Link>
 							</div>
 						</div>

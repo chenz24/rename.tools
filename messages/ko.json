@@ -3,8 +3,8 @@
 		"title": "온라인 일괄 파일 이름 변경, 100% 로컬 처리 — Rename.Tools",
 		"description": "정규식, 일련번호와 미리보기로 파일 이름을 일괄 변경하세요. 무료로 브라우저에서 처리하며 파일 업로드가 필요 없습니다.",
 		"app": {
-			"title": "워크스페이스 — Rename.Tools",
-			"description": "브라우저에서 규칙 체인, 실시간 미리보기, 실행 취소/다시 실행, 스크립트 내보내기로 로컬 파일 이름을 일괄 변경하는 워크스페이스입니다."
+			"title": "워크벤치 — Rename.Tools",
+			"description": "브라우저에서 규칙 체인, 실시간 미리보기, 실행 취소/다시 실행, 스크립트 내보내기로 로컬 파일 이름을 일괄 변경하는 워크벤치입니다."
 		},
 		"about": {
 			"title": "소개 - Rename.Tools",
@@ -159,7 +159,9 @@
 				"prefix-suffix": "접두·접미사",
 				"spaces-to-underscores": "공백 정리",
 				"regex-date": "정규식 이동",
-				"sequence-preserve": "번호 자릿수"
+				"sequence-preserve": "번호 자릿수",
+				"pdf-scan-sequence": "스캔 PDF 순번",
+				"pdf-invoice-prefix": "청구서 태그"
 			},
 			"reset": "초기화",
 			"filterAll": "전체",
@@ -1106,7 +1108,9 @@
 		"changelog": "변경 로그",
 		"allRightsReserved": "모든 권리 보유.",
 		"madeWith": "만든 도구",
-		"madeIn": "개발자들에 의해"
+		"madeIn": "개발자들에 의해",
+		"renameFiles": "파일 이름 바꾸기",
+		"renamePdf": "PDF 이름 바꾸기"
 	},
 	"legal": {
 		"backToHome": "홈으로 돌아가기",

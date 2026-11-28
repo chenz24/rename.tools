@@ -7,6 +7,7 @@ import {
 	Camera,
 	Eye,
 	File,
+	FileText,
 	GripVertical,
 	Hash,
 	Layers,
@@ -84,6 +85,8 @@ const TAB_ICONS: Record<string, { icon: ElementType; activeColor: string }> = {
 	"spaces-to-underscores": { icon: ArrowLeftRight, activeColor: "text-blue-400" },
 	"regex-date": { icon: Regex, activeColor: "text-rose-400" },
 	"sequence-preserve": { icon: Hash, activeColor: "text-amber-400" },
+	"pdf-scan-sequence": { icon: FileText, activeColor: "text-amber-400" },
+	"pdf-invoice-prefix": { icon: FileText, activeColor: "text-emerald-400" },
 };
 
 const PRESET_FILES: Record<string, string[]> = {
@@ -102,6 +105,13 @@ const PRESET_FILES: Record<string, string[]> = {
 		"notes.pdf",
 	],
 	"sequence-preserve": ["photo1.jpg", "photo10.jpg", "photo42.jpg", "photo105.jpg"],
+	"pdf-scan-sequence": ["Scan_0001.pdf", "Scan_0002.pdf", "Scan_0003.pdf", "Scan_0004.pdf"],
+	"pdf-invoice-prefix": [
+		"client-contract.pdf",
+		"invoice-q4.pdf",
+		"tax-summary.pdf",
+		"expense-receipt.pdf",
+	],
 };
 
 type DemoParams = {
@@ -113,6 +123,11 @@ type DemoParams = {
 	spaceReplacement: string;
 	preserveSuffix: string;
 	preservePadding: number;
+	pdfDate: string;
+	pdfTag: string;
+	pdfPadding: number;
+	pdfPrefix: string;
+	pdfSuffix: string;
 };
 
 const DEFAULT_PARAMS: DemoParams = {
@@ -124,6 +139,11 @@ const DEFAULT_PARAMS: DemoParams = {
 	spaceReplacement: "_",
 	preserveSuffix: "_photo",
 	preservePadding: 3,
+	pdfDate: "2026-11",
+	pdfTag: "invoice",
+	pdfPadding: 3,
+	pdfPrefix: "2026_",
+	pdfSuffix: "_signed",
 };
 
 function splitExt(filename: string): [string, string] {
@@ -236,9 +256,13 @@ function EditorRuleCard({
 export function HeroWorkbench({
 	presets,
 	locale,
+	entry = "home",
+	sampleFiles,
 }: {
 	presets: WorkbenchPresetProp[];
 	locale: string;
+	entry?: string;
+	sampleFiles?: Record<string, string[]>;
 }) {
 	const t = useTranslations("home.workbench");
 	const tUseCases = useTranslations("home.useCases");
@@ -283,7 +307,7 @@ export function HeroWorkbench({
 	}
 
 	function computeRows(presetId: string) {
-		const files = PRESET_FILES[presetId] ?? [];
+		const files = sampleFiles?.[presetId] ?? PRESET_FILES[presetId] ?? [];
 		const computed = files.map((filename, idx) => {
 			const [base, ext] = splitExt(filename);
 			let next = base;
@@ -294,6 +318,15 @@ export function HeroWorkbench({
 					const parts = [params.photoDate.trim(), num, params.photoTag.trim()].filter(Boolean);
 					next = parts.join("_") || num;
 				}
+			} else if (presetId === "pdf-scan-sequence") {
+				if (isRuleEnabled("pdf-seq")) {
+					const num = String(idx + 1).padStart(params.pdfPadding, "0");
+					const parts = [params.pdfDate.trim(), params.pdfTag.trim(), num].filter(Boolean);
+					next = parts.join("_") || num;
+				}
+			} else if (presetId === "pdf-invoice-prefix") {
+				if (isRuleEnabled("pdf-prefix")) next = `${params.pdfPrefix}${next}`;
+				if (isRuleEnabled("pdf-suffix")) next = `${next}${params.pdfSuffix}`;
 			} else if (presetId === "prefix-suffix") {
 				if (isRuleEnabled("ps-prefix")) next = `${params.prefixText}${next}`;
 				if (isRuleEnabled("ps-suffix")) next = `${next}${params.suffixText}`;
@@ -665,6 +698,113 @@ export function HeroWorkbench({
 												</>
 											)}
 
+											{preset.id === "pdf-scan-sequence" && (
+												<EditorRuleCard
+													type="sequence"
+													index={0}
+													title={tRuleType("sequence")}
+													enabled={isRuleEnabled("pdf-seq")}
+													onToggle={() => toggleRule("pdf-seq")}
+												>
+													<div className="grid grid-cols-2 gap-2">
+														<label className="space-y-1">
+															<span className="block text-[11px] font-medium text-muted-foreground">
+																{t("fields.datePrefix")}
+															</span>
+															<input
+																type="text"
+																value={params.pdfDate}
+																onChange={(e) =>
+																	setParams((p) => ({ ...p, pdfDate: e.target.value }))
+																}
+																className="h-7 w-full rounded-md border border-input bg-background px-2 font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+															/>
+														</label>
+														<label className="space-y-1">
+															<span className="block text-[11px] font-medium text-muted-foreground">
+																{t("fields.tag")}
+															</span>
+															<input
+																type="text"
+																value={params.pdfTag}
+																onChange={(e) =>
+																	setParams((p) => ({ ...p, pdfTag: e.target.value }))
+																}
+																className="h-7 w-full rounded-md border border-input bg-background px-2 font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+															/>
+														</label>
+													</div>
+													<div className="flex items-center justify-between gap-2 pt-0.5">
+														<span className="text-[11px] font-medium text-muted-foreground">
+															{t("fields.padding")}
+														</span>
+														<div className="inline-flex rounded-md border border-input bg-background p-0.5">
+															{[2, 3, 4].map((pad) => (
+																<button
+																	key={pad}
+																	type="button"
+																	onClick={() => setParams((p) => ({ ...p, pdfPadding: pad }))}
+																	className={`cursor-pointer rounded px-2 py-0.5 font-mono text-[11px] font-medium transition-colors ${
+																		params.pdfPadding === pad
+																			? "bg-amber-500 text-white"
+																			: "text-muted-foreground hover:text-foreground"
+																	}`}
+																>
+																	{String(1).padStart(pad, "0")}
+																</button>
+															))}
+														</div>
+													</div>
+												</EditorRuleCard>
+											)}
+
+											{preset.id === "pdf-invoice-prefix" && (
+												<>
+													<EditorRuleCard
+														type="insert"
+														index={0}
+														title={tRuleType("insert")}
+														enabled={isRuleEnabled("pdf-prefix")}
+														onToggle={() => toggleRule("pdf-prefix")}
+													>
+														<label className="space-y-1">
+															<span className="block text-[11px] font-medium text-muted-foreground">
+																{t("fields.prefix")}
+															</span>
+															<input
+																type="text"
+																value={params.pdfPrefix}
+																onChange={(e) =>
+																	setParams((p) => ({ ...p, pdfPrefix: e.target.value }))
+																}
+																className="h-7 w-full rounded-md border border-input bg-background px-2 font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+															/>
+														</label>
+													</EditorRuleCard>
+													<EditorRuleCard
+														type="insert"
+														index={1}
+														title={tRuleType("insert")}
+														enabled={isRuleEnabled("pdf-suffix")}
+														onToggle={() => toggleRule("pdf-suffix")}
+													>
+														<label className="space-y-1">
+															<span className="block text-[11px] font-medium text-muted-foreground">
+																{t("fields.suffix")}
+															</span>
+															<input
+																type="text"
+																value={params.pdfSuffix}
+																onChange={(e) =>
+																	setParams((p) => ({ ...p, pdfSuffix: e.target.value }))
+																}
+																className="h-7 w-full rounded-md border border-input bg-background px-2 font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+															/>
+														</label>
+													</EditorRuleCard>
+												</>
+											)}
+
 											{preset.id === "sequence-preserve" && (
 												<EditorRuleCard
 													type="sequence"
@@ -828,8 +968,9 @@ export function HeroWorkbench({
 												{t("readGuide")}
 											</Link>
 											<Link
-												href={`/app?recipe=${preset.id}&entry=home`}
+												href={`/app?recipe=${preset.id}&entry=${entry}`}
 												prefetch={false}
+												rel="nofollow"
 												className="inline-flex items-center gap-1.5 rounded-md brand-gradient px-4 py-2 text-xs font-medium text-white shadow-sm transition-all hover:opacity-95 hover:shadow-md"
 											>
 												<Play className="h-3 w-3 fill-current" aria-hidden="true" />

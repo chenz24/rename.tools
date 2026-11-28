@@ -3,8 +3,8 @@
 		"title": "Renommer des fichiers par lots, 100% local — Rename.Tools",
 		"description": "Renommez vos fichiers par lots avec expressions régulières, numérotation et aperçu. Gratuit, dans votre navigateur, sans téléverser vos fichiers.",
 		"app": {
-			"title": "Espace de travail — Rename.Tools",
-			"description": "Espace de travail dans le navigateur pour prévisualiser et exécuter des renommages locaux par lots avec chaînes de règles, annulation et export de scripts."
+			"title": "Atelier — Rename.Tools",
+			"description": "Atelier dans le navigateur pour prévisualiser et exécuter des renommages locaux par lots avec chaînes de règles, annulation et export de scripts."
 		},
 		"about": {
 			"title": "À propos - Rename.Tools",
@@ -159,7 +159,9 @@
 				"prefix-suffix": "Préfixe / suffixe",
 				"spaces-to-underscores": "Espaces",
 				"regex-date": "Date Regex",
-				"sequence-preserve": "Zéros"
+				"sequence-preserve": "Zéros",
+				"pdf-scan-sequence": "PDF scannés",
+				"pdf-invoice-prefix": "Tags factures"
 			},
 			"reset": "Réinitialiser",
 			"filterAll": "Tous",
@@ -1106,7 +1108,9 @@
 		"changelog": "Journal des Modifications",
 		"allRightsReserved": "Tous droits réservés.",
 		"madeWith": "Fait avec",
-		"madeIn": "par des développeurs"
+		"madeIn": "par des développeurs",
+		"renameFiles": "Renommer des fichiers",
+		"renamePdf": "Renommer un PDF"
 	},
 	"legal": {
 		"backToHome": "Retour à l'accueil",

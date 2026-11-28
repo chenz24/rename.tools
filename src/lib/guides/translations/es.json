@@ -1,7 +1,7 @@
 {
 	"batch-file-rename-basics": {
-		"title": "Renombrar archivos por lotes: importar, revisar y ejecutar",
-		"description": "Añade archivos, combina reglas, revisa la vista previa, resuelve conflictos y ejecuta el cambio de nombres localmente.",
+		"title": "Cómo usar Rename.Tools: tutorial paso a paso para renombrar en local",
+		"description": "Aprende el flujo completo de Rename.Tools: modo de prueba, cadenas de reglas, revisión de conflictos, ejecución local y exportación de scripts.",
 		"intro": "Empieza con pocos archivos, añade una regla cada vez y ejecuta el cambio solo cuando la vista previa sea correcta.",
 		"categoryLabel": "Primeros pasos",
 		"sections": [
@@ -108,8 +108,8 @@
 		"updatedAt": "2026-09-22"
 	},
 	"organize-photos-by-date-sequence": {
-		"title": "Renombrar fotos por fecha y número de secuencia",
-		"description": "Añade fechas y números con ceros iniciales a tus fotos para mantener álbumes legibles y fáciles de ordenar.",
+		"title": "Renombrar fotos por fecha de captura EXIF y metadatos de cámara",
+		"description": "Organiza álbumes y fotos de cámara usando fechas EXIF reales y etiquetas de evento para mantener un orden cronológico exacto.",
 		"intro": "Los nombres de cámara dicen poco. Usa una fecha fija del evento o la fecha EXIF de cada foto y añade números. El ejemplo ejecutable utiliza una fecha fija, no EXIF.",
 		"categoryLabel": "Fotos",
 		"sections": [
@@ -208,8 +208,8 @@
 		"updatedAt": "2026-09-22"
 	},
 	"regex-batch-rename": {
-		"title": "Renombrar archivos con regex: patrones y ejemplos",
-		"description": "Patrones de expresiones regulares para eliminar texto innecesario, reorganizar fechas y extraer partes útiles del nombre.",
+		"title": "Guía de renombrado con Regex: grupos de captura y patrones útiles",
+		"description": "Domina grupos de captura ($1, $2) y banderas regex para eliminar corchetes, mover fechas y reestructurar nombres complejos por lotes.",
 		"intro": "Usa regex cuando los nombres comparten una estructura que la búsqueda y el reemplazo simples no pueden describir con precisión.",
 		"categoryLabel": "Patrones",
 		"sections": [
@@ -307,8 +307,8 @@
 		"updatedAt": "2026-09-22"
 	},
 	"sequence-file-numbering": {
-		"title": "Crear nombres estables con números de secuencia",
-		"description": "Usa ceros iniciales, ordenación y numeración por carpeta para mantener tus archivos organizados.",
+		"title": "Añadir números secuenciales y ceros a la izquierda (001, 002) a archivos",
+		"description": "Usa relleno con ceros, numeración por carpeta, ordenación natural y conservación de números originales para evitar archivos desordenados.",
 		"intro": "La anchura de los números, el orden y el ámbito de numeración determinan si los nombres siguen ordenados tras exportar, subir o archivar.",
 		"categoryLabel": "Numeración",
 		"sections": [
@@ -407,8 +407,8 @@
 		"updatedAt": "2026-09-22"
 	},
 	"organize-music-video-files": {
-		"title": "Organizar nombres de música y episodios de vídeo",
-		"description": "Limpia nombres de música y vídeos con metadatos, secuencias, regex y coincidencias opcionales de TMDb.",
+		"title": "Renombrar episodios de series (S01E01) y música MP3 con etiquetas de audio",
+		"description": "Formatea bibliotecas de música con etiquetas ID3 (artista, pista, título) y estandariza episodios de vídeo con regex o TMDb.",
 		"intro": "Los archivos multimedia suelen tener nombres de publicación poco claros. Rename.Tools los convierte en nombres predecibles para reproductores, servidores y carpetas compartidas.",
 		"categoryLabel": "Multimedia",
 		"sections": [

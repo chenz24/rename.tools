@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { NextIntlClientProvider, useMessages, useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import type { FAQPage, WebApplication, WithContext } from "schema-dts";
+import type { FAQPage, WebApplication, WebSite, WithContext } from "schema-dts";
 import { HeroWorkbench, type WorkbenchPresetProp } from "@/components/home/HeroWorkbench";
 import { ProductScreenshot } from "@/components/home/ProductScreenshot";
 import { UseCaseDemo } from "@/components/home/UseCaseDemo";
@@ -74,6 +74,7 @@ function FeatureCard({
 /* ═══════════════════════════════════════════════════════════════════ */
 function LandingContent({ locale }: { locale: string }) {
 	const t = useTranslations("home");
+	const tFooter = useTranslations("footer");
 	const messages = useMessages();
 	const guideLocale = getGuideLocale(locale);
 	const [heroTitleMain, ...heroTitleRest] = t("heroTitle").split("\n");
@@ -91,6 +92,14 @@ function LandingContent({ locale }: { locale: string }) {
 			},
 		];
 	});
+
+	const webSiteSchema: WithContext<WebSite> = {
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		name: "Rename.Tools",
+		url: SITE_URL,
+		inLanguage: locale,
+	};
 
 	const webAppSchema: WithContext<WebApplication> = {
 		"@context": "https://schema.org",
@@ -169,6 +178,7 @@ function LandingContent({ locale }: { locale: string }) {
 
 	return (
 		<>
+			<JsonLd data={webSiteSchema} />
 			<JsonLd data={webAppSchema} />
 			<JsonLd data={faqSchema} />
 			<div className="min-h-screen bg-background text-foreground">
@@ -534,6 +544,24 @@ function LandingContent({ locale }: { locale: string }) {
 							<p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:mt-4">
 								{t("faqSubtitle")}
 							</p>
+							<div className="mt-6 flex flex-col gap-2 text-sm">
+								<Link
+									href="/rename-files"
+									prefetch={false}
+									className="inline-flex items-center gap-1.5 font-medium text-foreground underline-offset-4 transition-opacity hover:opacity-80 hover:underline"
+								>
+									{tFooter("renameFiles")}
+									<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+								</Link>
+								<Link
+									href="/rename-pdf"
+									prefetch={false}
+									className="inline-flex items-center gap-1.5 font-medium text-foreground underline-offset-4 transition-opacity hover:opacity-80 hover:underline"
+								>
+									{tFooter("renamePdf")}
+									<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+								</Link>
+							</div>
 						</div>
 
 						<div className="lg:col-span-8">
