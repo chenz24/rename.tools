@@ -92,9 +92,11 @@ describe.each(GUIDE_LOCALES)("%s guide publishing", (locale) => {
 			const page = getLandingPage(slug, locale);
 			const source = getLandingPage(slug, "en").copy;
 			expect(page.locale).toBe(locale);
-			expect(page.copy.quickMethods.length).toBeGreaterThanOrEqual(3);
+			expect(page.copy.quickMethods.length).toBeGreaterThanOrEqual(4);
 			expect(page.copy.benefits.length).toBeGreaterThanOrEqual(6);
+			expect(page.copy.namingSection?.rows.length).toBeGreaterThanOrEqual(4);
 			expect(page.copy.workflows.length).toBeGreaterThanOrEqual(4);
+			expect(page.copy.troubleshootingSection?.issues.length).toBeGreaterThanOrEqual(4);
 			expect(page.copy.faqs.length).toBeGreaterThanOrEqual(6);
 			if (locale !== "en") {
 				expect(page.copy.seoTitle).not.toBe(source.seoTitle);
@@ -111,7 +113,7 @@ describe.each(GUIDE_LOCALES)("%s guide publishing", (locale) => {
 });
 
 it("keeps canonical sitemap URLs unique and excludes legal/about utility pages", () => {
-	expect(entries).toHaveLength(91);
+	expect(entries).toHaveLength(84);
 	for (const excluded of ["/about", "/privacy", "/terms", "/disclaimer"]) {
 		expect(entries.some((e) => e.url.endsWith(excluded))).toBe(false);
 	}

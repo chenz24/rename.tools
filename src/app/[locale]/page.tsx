@@ -546,14 +546,6 @@ function LandingContent({ locale }: { locale: string }) {
 							</p>
 							<div className="mt-6 flex flex-col gap-2 text-sm">
 								<Link
-									href="/rename-files"
-									prefetch={false}
-									className="inline-flex items-center gap-1.5 font-medium text-foreground underline-offset-4 transition-opacity hover:opacity-80 hover:underline"
-								>
-									{tFooter("renameFiles")}
-									<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-								</Link>
-								<Link
 									href="/rename-pdf"
 									prefetch={false}
 									className="inline-flex items-center gap-1.5 font-medium text-foreground underline-offset-4 transition-opacity hover:opacity-80 hover:underline"

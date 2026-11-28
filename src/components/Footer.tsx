@@ -100,15 +100,6 @@ export function Footer() {
 							<li>
 								<Link
 									prefetch={false}
-									href="/rename-files"
-									className="text-muted-foreground transition-colors hover:text-foreground"
-								>
-									{t("renameFiles")}
-								</Link>
-							</li>
-							<li>
-								<Link
-									prefetch={false}
 									href="/rename-pdf"
 									className="text-muted-foreground transition-colors hover:text-foreground"
 								>

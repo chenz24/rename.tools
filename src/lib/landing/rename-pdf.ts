@@ -24,30 +24,30 @@ export const renamePdfLanding: LandingPageDefinition = {
 	},
 	content: {
 		en: {
-			seoTitle: "How to Rename a PDF (Single & Batch, Zero Uploads) — Rename.Tools",
+			seoTitle: "How to Rename a PDF — Rename PDF Files Locally | Rename.Tools",
 			seoDescription:
 				"Learn how to rename a PDF on Windows, Mac, or phone, or batch rename PDF invoices, scans, and contracts locally in your browser with zero uploads and live preview.",
 			breadcrumbLabel: "Rename PDF",
-			badge: "100% Local PDF Renamer · Zero Uploads",
+			badge: "100% Local PDF Tool · Zero Uploads",
 			h1: "How to Rename a PDF",
 			heroLead:
-				"Rename a single PDF in seconds or batch rename dozens of scanned documents, invoices, and contracts directly in your browser. Your PDF files never leave your device.",
+				"Rename a single PDF in seconds or batch rename PDF invoices, scans, and contracts directly in your browser. Your documents stay on your device with zero uploads.",
 			heroPills: ["No Cloud Uploads", "Keeps .pdf Intact", "Batch Scans & Invoices"],
-			primaryCta: "Open PDF Renamer",
+			primaryCta: "Rename PDF Files Now",
 			secondaryCta: "Quick Single-PDF Steps",
 			browserNote:
-				"Direct local renaming works in desktop Chrome and Edge. Safari and Firefox can preview rules and export a ready-to-run rename script.",
+				"Direct folder access lets you rename PDF files locally in desktop Chrome and Edge. Safari and Firefox can preview rules and export a ready-to-run script.",
 			quickSectionBadge: "Single File Quick Answer",
-			quickSectionTitle: "How to rename a single PDF file on any device",
+			quickSectionTitle: "How to rename PDF files one at a time on any device",
 			quickSectionDesc:
-				"If you only need to change one PDF filename, use your operating system first—make sure the PDF is closed in Adobe Acrobat or Preview if Windows reports the file is in use.",
+				"If you only need to rename a single PDF, use your system shortcut first—close the document in Adobe Acrobat or Preview if Windows reports the file is locked.",
 			quickMethods: [
 				{
 					platform: "Windows 10 / 11",
 					shortcut: "F2",
-					summary: "Fastest built-in shortcut in File Explorer without opening the PDF.",
+					summary: "Fastest way to rename PDF files in File Explorer without opening them.",
 					steps: [
-						"Open File Explorer and click the PDF file once to select it.",
+						"Open File Explorer and click the PDF once to select it.",
 						"Press F2 (or right-click and choose Rename).",
 						"Type the new name without removing .pdf and press Enter.",
 					],
@@ -55,75 +55,120 @@ export const renamePdfLanding: LandingPageDefinition = {
 				{
 					platform: "macOS Finder",
 					shortcut: "Return",
-					summary: "Rename any PDF directly in Finder, or from the title bar inside Preview.",
+					summary: "Rename PDF documents directly in Finder, or from the title bar inside Preview.",
 					steps: [
 						"Select the PDF in Finder and press the Return key.",
-						"Type the new filename—macOS keeps the .pdf extension highlighted safely outside the selection.",
-						"Press Return again to save, or click the document title in Preview to rename while reading.",
+						"Type the new filename—macOS keeps .pdf safely outside the selection.",
+						"Press Return again to save, or click the title in Preview to edit while reading.",
 					],
 				},
 				{
 					platform: "iPhone, iPad & Android",
 					shortcut: "Long press",
-					summary: "Change PDF names inside Apple Files or Google Drive / Files by Google.",
+					summary: "Rename PDF files on mobile inside Apple Files or Files by Google.",
 					steps: [
-						"Open the Files app (iOS/iPadOS) or Files by Google (Android) and locate the PDF.",
-						"Press and hold the PDF thumbnail (or tap the three-dot menu).",
-						"Tap Rename, enter the new document name, and confirm Done.",
+						"Open Apple Files (iOS/iPadOS) or Files by Google (Android) and locate the document.",
+						"Press and hold the thumbnail (or tap the three-dot menu).",
+						"Tap Rename, enter the new name, and confirm Done.",
+					],
+				},
+				{
+					platform: "Adobe Acrobat, Chrome & Cloud Drives",
+					shortcut: "Menu / Save As",
+					summary: "Rename PDF documents stored in Google Drive, OneDrive, or open in a viewer.",
+					steps: [
+						"In Google Drive or OneDrive, right-click the file (or click the three-dot menu) and pick Rename.",
+						"In Chrome or Edge, close the PDF tab before renaming on disk—or press Ctrl+S / Cmd+S to save under a new name.",
+						"In Adobe Acrobat, close the tab first on Windows, or choose File → Save As to create a renamed copy.",
 					],
 				},
 			],
-			benefitsBadge: "Why Rename PDFs Locally",
-			benefitsTitle: "Built for private invoices, contracts, and scanned PDFs",
+			benefitsBadge: "Why Rename PDF Files Locally",
+			benefitsTitle: "Built to rename PDF invoices, contracts, and scans privately",
 			benefitsDesc:
-				"Cloud PDF tools force you to upload tax returns, bank statements, and legal agreements to remote servers just to change filenames. Rename.Tools processes everything inside your browser.",
+				"Cloud tools force you to upload tax returns, bank statements, and legal agreements to remote servers. Rename.Tools lets you rename PDF documents entirely inside your browser.",
 			benefits: [
 				{
 					icon: "shield",
 					title: "Zero Uploads for Sensitive PDFs",
-					desc: "Contracts, pay stubs, medical records, and tax receipts stay 100% on your machine. Nothing is uploaded, stored, or re-packaged into ZIP archives.",
+					desc: "Rename PDF contracts, pay stubs, medical records, and tax receipts right on your machine—nothing is uploaded or zipped.",
 				},
 				{
 					icon: "eye",
 					title: "Live Diff & Conflict Check",
-					desc: "See every before-and-after PDF name side by side before touching disk. Duplicate target names and invalid filesystem characters are flagged automatically.",
+					desc: "Review every before-and-after filename side by side before touching disk. Duplicates and invalid characters are flagged automatically.",
 				},
 				{
 					icon: "layers",
 					title: "Protect the .pdf Extension",
-					desc: "Rules default to Name scope, so prefixes, suffixes, regex, and numbering only edit the filename stem and never accidentally break the .pdf extension.",
+					desc: "Rules default to Name scope, so prefixes, regex, and numbering only edit the filename stem and never break the .pdf extension.",
 				},
 				{
 					icon: "undo",
 					title: "Instant Undo Safety",
-					desc: "If a batch of 150 invoices didn't turn out as planned, revert the entire folder in one click or export a reverse undo script before applying.",
+					desc: "If a batch of invoices didn't turn out as planned, revert the whole folder in one click or export an undo script beforehand.",
 				},
 				{
 					icon: "terminal",
 					title: "Works on Safari & Firefox Too",
-					desc: "On browsers without direct folder write access, test your PDF naming rules safely and export a clean Bash or PowerShell script to run locally.",
+					desc: "On browsers without direct folder access, preview your rules safely and export a Bash or PowerShell script to rename PDF folders locally.",
 				},
 				{
 					icon: "sparkles",
 					title: "No File Count or Size Caps",
-					desc: "Because only filenames are renamed on disk rather than uploading gigabytes of scanned pages, renaming 500 large PDFs takes a fraction of a second.",
+					desc: "Only filenames change on disk rather than uploading gigabytes of pages, so hundreds of large scans finish in under a second.",
 				},
 			],
+			namingSection: {
+				badge: "Naming Templates",
+				title: "Recommended templates to rename PDF files cleanly",
+				desc: "Need a clean format before you rename PDF folders for accounting, legal archives, or job applications? Start with one of these sortable templates.",
+				colUseCase: "Document Type",
+				colPattern: "Recommended Pattern",
+				colExample: "Example Filename",
+				rows: [
+					{
+						useCase: "Invoices & Receipts",
+						pattern: "YYYY-MM-DD_vendor_invoice-###.pdf",
+						example: "2026-11-18_acme_invoice-004.pdf",
+					},
+					{
+						useCase: "Contracts & Agreements",
+						pattern: "YYYY_client_contract_status.pdf",
+						example: "2026_northstar_msa_signed.pdf",
+					},
+					{
+						useCase: "Scanned Paperwork",
+						pattern: "YYYY-MM_category_###.pdf",
+						example: "2026-11_tax-receipts_001.pdf",
+					},
+					{
+						useCase: "Resumes & Portfolios",
+						pattern: "FirstName-LastName_Role_YYYY.pdf",
+						example: "Alex-Chen_Product-Designer_2026.pdf",
+					},
+				],
+				safeCharsNote:
+					'Cross-platform tip: put YYYY-MM-DD first for chronological sorting, use underscores or hyphens instead of spaces, and avoid reserved characters (/ \\ : * ? " < > |) when you rename PDF files.',
+				ctaLabel: "Apply these templates in App",
+			},
 			workflowsBadge: "Practical PDF Workflows",
 			workflowsTitle: "How to batch rename PDF files cleanly",
 			workflowsDesc:
-				"Once you have more than a handful of scans, receipts, or client deliverables, manual F2 renaming becomes slow and error-prone. Use these four repeatable rule chains instead.",
+				"Once you have more than a handful of scans, receipts, or client deliverables, manual F2 edits become slow and error-prone. Use these four repeatable rule chains instead.",
+			tryWorkflowInApp: "Load this preset in App",
 			workflows: [
 				{
-					title: "Rename scanned PDF batches with dates and padded numbers",
+					title: "Rename PDF scans with dates and padded numbers",
+					recipeId: "pdf-scan-sequence",
 					body: [
-						"Office scanners and mobile scan apps usually save files as Scan_0001.pdf, Scan_0002.pdf, or cryptic timestamps. When you need to archive a month of receipts or paper forms, replace the generic stem with a consistent date, category label, and zero-padded sequence.",
-						"Zero padding (001, 002, 010) ensures your PDFs sort in true numerical order across Windows, macOS, cloud drives, and accounting portals instead of placing 10 before 2.",
+						"Office scanners and mobile apps save files as Scan_0001.pdf, Scan_0002.pdf, or cryptic timestamps. When archiving a month of receipts or paper forms, replace the generic stem with a consistent date, label, and zero-padded sequence.",
+						"Zero padding (001, 002, 010) keeps your archive sorted in true numerical order across Windows, macOS, cloud drives, and accounting portals.",
 					],
 					steps: [
-						"Open Rename.Tools and select your folder of scanned PDFs (or test with sample names first).",
+						"Open Rename.Tools and select your scanned folder (or test with sample names first).",
 						"Keep Scope set to Name so .pdf stays untouched.",
-						"Add a Sequence rule with a template such as 2026-11_invoice_{n}, Start value 1, and Zero padding 3.",
+						"Add a Sequence rule with 2026-11_invoice_{n}, Start value 1, and Zero padding 3.",
 						"Verify every row in the live preview, then click Apply Rename.",
 					],
 					examples: [
@@ -135,21 +180,22 @@ export const renamePdfLanding: LandingPageDefinition = {
 						{
 							before: "Scan_0002.pdf",
 							after: "2026-11_invoice_002.pdf",
-							note: "Renaming only updates the filename—PDF page contents and annotations are never altered.",
+							note: "Only the filename changes—page contents and signatures are never altered.",
 						},
 					],
 				},
 				{
-					title: "Add client prefixes and status tags to invoices and contracts",
+					title: "Rename PDF invoices and contracts with prefixes and status tags",
+					recipeId: "pdf-invoice-prefix",
 					body: [
-						"When preparing tax folders, legal discovery sets, or client handoffs, you often want to keep the original document title readable while tagging every PDF with a fiscal year, client code, or review status.",
-						"Stack two Insert rules—one at the start of the name and one at the end before .pdf—to standardize an entire folder without losing context.",
+						"For tax folders, legal discovery sets, or client handoffs, you often want to keep original titles readable while tagging every document with a fiscal year, client code, or approval status.",
+						"Stack two Insert rules—one at Start and one at End before .pdf—to rename PDF contracts across an entire folder without losing context.",
 					],
 					steps: [
 						"Keep Scope set to Name.",
 						"Add an Insert rule at Start with your prefix, such as 2026_ or acme_.",
 						"Add a second Insert rule at End with a status suffix such as _signed or _final.",
-						"Check the preview for long filenames or duplicate labels before applying.",
+						"Check the preview for long names or duplicate labels before applying.",
 					],
 					examples: [
 						{
@@ -164,10 +210,11 @@ export const renamePdfLanding: LandingPageDefinition = {
 					],
 				},
 				{
-					title: "Clean spaces, duplicate suffixes, and messy browser downloads",
+					title: "Clean spaces and symbols when you rename PDF downloads",
+					recipeId: "spaces-to-underscores",
 					body: [
-						"PDFs exported from web portals, accounting suites, or email attachments often arrive with extra spaces, brackets, or download counters like Report Final (2).pdf. Spaces and symbols can break URLs, upload portals, and automated archiving scripts.",
-						"Combine Find & Replace or Regex Replace to normalize separators to underscores or hyphens and strip unwanted download counters in one pass.",
+						"Files exported from web portals, accounting suites, or email attachments often arrive with extra spaces or counters like Report Final (2).pdf that break links and upload portals.",
+						"Use Find & Replace or Regex Replace to rename PDF downloads cleanly—turning spaces into underscores or hyphens and collapsing repeated whitespace in one pass.",
 					],
 					examples: [
 						{
@@ -183,10 +230,11 @@ export const renamePdfLanding: LandingPageDefinition = {
 					],
 				},
 				{
-					title: "Reorder dates in PDF filenames or export a script on Safari and Firefox",
+					title: "Use regex to rename PDF statements or export a script",
+					recipeId: "regex-date",
 					body: [
-						"If your downloaded statements put the date in the wrong place—such as 2026-05-22 invoice client-a.pdf when your team expects client-a_invoice_2026-05-22.pdf—a Regex capture group rearranges every matching PDF while leaving non-matching files untouched.",
-						"Using Safari, Firefox, or a locked-down corporate browser? Preview your PDF list in Sample Test Mode, verify every line, and click Export Script to generate a ready-to-run Bash (.sh) or PowerShell (.ps1) file.",
+						"If downloaded statements put dates in the wrong spot—like 2026-05-22 invoice client-a.pdf instead of invoice_client-a_2026-05-22.pdf—a Regex capture group lets you rename PDF statements automatically while skipping non-matching files.",
+						"On Safari, Firefox, or a restricted work browser, preview your rules in Sample Test Mode and export a Bash (.sh) or PowerShell (.ps1) script to rename PDF files locally.",
 					],
 					examples: [
 						{
@@ -197,11 +245,44 @@ export const renamePdfLanding: LandingPageDefinition = {
 					],
 				},
 			],
+			troubleshootingSection: {
+				badge: "Troubleshooting & Edge Cases",
+				title: "Can't rename PDF files—or still seeing the old title?",
+				desc: "Two common surprises catch people off guard when they rename PDF documents: hidden PDF metadata titles and operating system file locks.",
+				filenameVsTitle: {
+					title: "PDF Filename vs. Internal Document Title",
+					filenameLabel: "Filename (What Rename.Tools changes)",
+					filenameDesc:
+						"The name shown in Windows Explorer, macOS Finder, email attachments, and folders (for example, Alex-Chen_Resume_2026.pdf). Changing it never alters the PDF contents.",
+					docTitleLabel: "Internal Document Title (PDF Metadata)",
+					docTitleDesc:
+						"A hidden property embedded inside the PDF when exported from Word or Docs. Chrome and Edge browser tabs often display this internal title instead of the filename.",
+					tip: "If a browser tab still displays an old draft name after you rename PDF files, open Document Properties in Adobe Acrobat or re-export from Word/Preview with an updated Title field.",
+				},
+				issues: [
+					{
+						problem: "Windows says the PDF is open in another program",
+						fix: "Close the document in Adobe Acrobat, Edge, or Chrome, and turn off the File Explorer Preview Pane (Alt+P) before you rename PDF files. Windows locks files while a preview is rendered.",
+					},
+					{
+						problem: "Rename option is greyed out inside a ZIP folder",
+						fix: "You cannot rename PDF files directly inside a compressed .zip archive. Extract the folder first, rename the extracted documents, and re-zip if needed.",
+					},
+					{
+						problem: "Accidentally deleted .pdf and the file won't open",
+						fix: "Enable File name extensions in Explorer (View → Show) or Finder Preferences, then rename the file back with .pdf at the end. Rename.Tools avoids this automatically via Name scope.",
+					},
+					{
+						problem: "Read-only permissions, cloud sync, or 260-character paths",
+						fix: "Pause OneDrive/Dropbox sync if a file is mid-upload, clear Read-only in Properties, or move deeply nested folders closer to your drive root before you rename PDF batches.",
+					},
+				],
+			},
 			relatedBadge: "Keep Exploring",
 			relatedTitle: "Related renaming guides & workflows",
 			relatedLinks: [
 				{
-					href: "/rename-files",
+					href: "/guides/batch-file-rename-basics",
 					label: "How to Rename Files",
 					desc: "Complete guide to renaming single and multiple files across Windows, Mac, and your browser.",
 				},
@@ -221,38 +302,38 @@ export const renamePdfLanding: LandingPageDefinition = {
 					desc: "Compare literal space replacement with regex whitespace cleanup.",
 				},
 			],
-			ctaTitle: "Rename your PDFs locally in seconds.",
+			ctaTitle: "Rename PDF files locally in seconds.",
 			ctaDesc:
-				"No uploads, no sign-up, and no file size limits. Preview every PDF rename before applying it directly on disk or exporting a script.",
+				"No uploads, no sign-up, and no size limits. Preview every change before applying it on disk or exporting a script.",
 			ctaButton: "Open PDF Renamer Workbench",
 			ctaSubtext: "100% local · Free & open source · Instant undo",
-			faqTitle: "PDF renaming FAQ",
+			faqTitle: "Rename PDF FAQ",
 			faqSubtitle:
-				"Common questions about renaming PDF files safely without uploading sensitive documents.",
+				"Common questions about how to safely rename PDF files locally without uploading private documents.",
 			faqs: [
 				{
-					q: "Are my PDF files uploaded to a server when I rename them here?",
-					a: "No. Rename.Tools runs entirely inside your browser using local browser APIs. Your PDFs, invoices, and contracts are never uploaded to any remote server.",
+					q: "Are my files uploaded when I rename PDF documents here?",
+					a: "No. Rename.Tools runs entirely inside your browser using local browser APIs, so invoices and contracts never leave your device.",
 				},
 				{
 					q: "Does renaming a PDF change its content or damage the file?",
-					a: "No. Renaming only changes the filename on your filesystem and leaves the PDF pages, layout, signatures, and embedded metadata untouched. Keeping Scope set to Name ensures the .pdf extension stays intact.",
+					a: "No. Changing the filename never alters PDF pages, layout, signatures, or embedded metadata, and Name scope keeps the .pdf extension intact.",
 				},
 				{
-					q: "Why won't Windows let me rename a PDF file?",
-					a: "Windows locks a PDF while it is open in Adobe Acrobat, Edge, Chrome, or the File Explorer Preview Pane. Close the PDF viewer or disable the Preview Pane, then retry the rename.",
+					q: "Why won't Windows let me rename PDF files?",
+					a: "Windows locks a document while it is open in Adobe Acrobat, Edge, Chrome, or the File Explorer Preview Pane. Close the viewer or hide the Preview Pane, then retry.",
 				},
 				{
-					q: "Can I batch rename hundreds of scanned PDFs at once?",
-					a: "Yes. In desktop Chrome, Edge, Brave, or Arc, open a folder of hundreds or thousands of PDFs, stack numbering, prefix, cleanup, or regex rules, verify the live diff preview, and apply all changes in one click.",
+					q: "Can I batch rename PDF scans by the hundreds?",
+					a: "Yes. In desktop Chrome, Edge, Brave, or Arc, open a folder of hundreds or thousands of scans, stack numbering, prefix, or regex rules, verify the live preview, and apply in one click.",
 				},
 				{
 					q: "Can Rename.Tools read text inside a PDF to auto-name invoices?",
-					a: "Currently Rename.Tools renames PDFs using filename rules, sequences, find & replace, regex, custom JavaScript, and file timestamps—it does not run OCR or read body text inside PDFs. This keeps processing instant and 100% private.",
+					a: "Currently Rename.Tools renames files using filename rules, sequences, find & replace, regex, custom JavaScript, and timestamps—not OCR. That keeps processing instant and 100% private.",
 				},
 				{
 					q: "How do I rename PDF files on Mac Safari or Firefox?",
-					a: "For a single PDF, select it in Finder and press Return. For complex batch rules on Safari or Firefox, preview your names in Rename.Tools and export a Bash (.sh) or PowerShell (.ps1) rename script to run locally in your PDF folder.",
+					a: "For a single document, select it in Finder and press Return. For batch jobs on Safari or Firefox, preview your rules in Rename.Tools and export a Bash (.sh) or PowerShell (.ps1) script to run locally.",
 				},
 			],
 			beforeLabel: "Before",
@@ -308,6 +389,16 @@ export const renamePdfLanding: LandingPageDefinition = {
 						"选择「重命名」，输入新的文档名称并点击完成。",
 					],
 				},
+				{
+					platform: "Adobe Acrobat / 浏览器 / 网盘",
+					shortcut: "菜单 / 另存为",
+					summary: "在 Google Drive、OneDrive、iCloud 或 PDF 阅读器里修改文件名。",
+					steps: [
+						"在 Google Drive、OneDrive 或百度网盘里，右键该 PDF（或点三点菜单）选择「重命名」。",
+						"在 Chrome 或 Edge 中打开本地 PDF 时，Windows 需先关闭标签页再改名，或按 Ctrl+S / Cmd+S 另存为新文件名。",
+						"在 Adobe Acrobat 中，先关闭文档标签再在文件夹改名，或点「文件 → 另存为」生成新名称副本。",
+					],
+				},
 			],
 			benefitsBadge: "为什么用本地工具改 PDF",
 			benefitsTitle: "专为涉密发票、合同与扫描件设计",
@@ -345,13 +436,48 @@ export const renamePdfLanding: LandingPageDefinition = {
 					desc: "由于只修改本地文件名而不上传几百 MB 的高清扫描件，一次重命名 500 份大体积 PDF 也能瞬间完成。",
 				},
 			],
+			namingSection: {
+				badge: "命名规范模板",
+				title: "可直接照抄的 PDF 文件命名规范表",
+				desc: "整理报销发票、法务合同、扫描档案或求职简历时，按下面格式命名能保证在任何系统里都清晰好找、按时间自然排序。",
+				colUseCase: "文档类型",
+				colPattern: "推荐命名格式",
+				colExample: "示例文件名",
+				rows: [
+					{
+						useCase: "发票与报销单据",
+						pattern: "YYYY-MM-DD_供应商_invoice-###.pdf",
+						example: "2026-11-18_acme_invoice-004.pdf",
+					},
+					{
+						useCase: "合同与协议",
+						pattern: "YYYY_客户名_合同类型_状态.pdf",
+						example: "2026_northstar_msa_signed.pdf",
+					},
+					{
+						useCase: "纸质扫描件",
+						pattern: "YYYY-MM_分类_###.pdf",
+						example: "2026-11_tax-receipts_001.pdf",
+					},
+					{
+						useCase: "简历与作品集",
+						pattern: "姓名-岗位_YYYY.pdf",
+						example: "Alex-Chen_Product-Designer_2026.pdf",
+					},
+				],
+				safeCharsNote:
+					'跨平台避坑提示：日期放最前面（YYYY-MM-DD）最利于排序；尽量用下划线 _ 或连字符 - 替代空格，并避免系统禁用字符（/ \\ : * ? " < > |）。',
+				ctaLabel: "去工作台套用这些模板",
+			},
 			workflowsBadge: "高频 PDF 场景实战",
 			workflowsTitle: "如何规范批量重命名 PDF 文件",
 			workflowsDesc:
 				"当文件夹里有几十份扫描件、报销发票或客户合同时，逐个按 F2 既耗时又容易出错。下面 4 组规则可以直接复用。",
+			tryWorkflowInApp: "在工作台加载这组规则",
 			workflows: [
 				{
 					title: "给扫描件 PDF 批量统一日期与补零序号",
+					recipeId: "pdf-scan-sequence",
 					body: [
 						"扫描仪或手机扫描 App 生成的 PDF 往往叫 Scan_0001.pdf、Scan_0002.pdf 或一串无意义时间戳。按月归档报销单据或纸质合同时，用序号模板一次改成统一的「月份 + 标签 + 补零编号」最省心。",
 						"补足三位序号（001、002、010）能保证文件在 Windows、Mac、网盘和财务系统里严格按顺序排列，避免 10 排在 2 前面。",
@@ -377,6 +503,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "给发票、合同批量加年份前缀和状态后缀",
+					recipeId: "pdf-invoice-prefix",
 					body: [
 						"整理季度报销、项目交付或法务归档时，既想保留原文档标题，又想统一标明所属年份、客户代号或签署状态。",
 						"叠加两条「添加/插入」规则——开头加年份或客户前缀、扩展名前加状态后缀，即可零破坏完成标准化。",
@@ -401,6 +528,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "批量清理 PDF 文件名里的空格与杂乱符号",
+					recipeId: "spaces-to-underscores",
 					body: [
 						"从邮件附件、财务后台或浏览器下载的 PDF 经常带有多余空格、括号或重复编号（如 Quarterly Report 2026.pdf）。在上传报税平台、网盘同步或脚本处理时，空格很容易引发异常。",
 						"用「查找替换」或「正则替换」可以一次将单个或多个连续空格规范成下划线或连字符。",
@@ -420,6 +548,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "用正则调整 PDF 日期顺序，或导出脚本给 Safari / Firefox",
+					recipeId: "regex-date",
 					body: [
 						"如果导出的账单把日期放在最前面（如 2026-05-22 invoice client-a.pdf），而团队规范要求日期放在末尾，用正则捕获组就能批量重排，同时自动跳过不符合格式的文件。",
 						"如果当前使用的是 Safari、Firefox 或不允许网页读写本地目录的环境，可以先在示例模式下预览确认，再导出 Bash（.sh）或 PowerShell（.ps1）重命名脚本在本地文件夹执行。",
@@ -433,11 +562,44 @@ export const renamePdfLanding: LandingPageDefinition = {
 					],
 				},
 			],
+			troubleshootingSection: {
+				badge: "常见问题排错",
+				title: "PDF 改不了名，或改完后浏览器标签仍显示旧标题？",
+				desc: "重命名 PDF 时最容易踩的两个坑：隐藏的 PDF 内部文档标题属性，以及系统文件锁定。",
+				filenameVsTitle: {
+					title: "PDF 文件名 vs. 内部文档标题（Document Title）",
+					filenameLabel: "文件名（Rename.Tools 修改的对象）",
+					filenameDesc:
+						"显示在资源管理器、访达、邮件附件和文件夹里的名称（如 Alex-Chen_Resume_2026.pdf）。修改它绝不会改动 PDF 正文或签章。",
+					docTitleLabel: "内部文档标题（PDF 元数据属性）",
+					docTitleDesc:
+						"由 Word、WPS 或导出工具写入 PDF 内部的隐藏属性。Chrome 和 Edge 打开 PDF 时，浏览器标签页往往优先显示这个内部标题。",
+					tip: "如果改完文件名后浏览器标签仍显示旧草稿名，可在 Adobe Acrobat「文档属性」中修改标题，或在 Word/预览里更新文档标题后重新导出。",
+				},
+				issues: [
+					{
+						problem: "Windows 提示文件正在另一程序中打开",
+						fix: "关闭 Adobe Acrobat、Chrome 或 Edge 中打开的该 PDF，同时按 Alt+P 关闭资源管理器右侧的「预览窗格」，即可解除锁定。",
+					},
+					{
+						problem: "ZIP 压缩包里的 PDF 无法重命名",
+						fix: "未解压的 .zip 压缩包内无法直接改名。请先解压到普通文件夹，批量重命名后再按需重新压缩。",
+					},
+					{
+						problem: "不小心删掉 .pdf 后缀导致图标变白打不开",
+						fix: "在资源管理器勾选「文件扩展名」（或访达偏好设置开启显示扩展名），把 .pdf 重新补回末尾即可恢复。使用 Rename.Tools 默认「名称」作用域可自动避免此类误操作。",
+					},
+					{
+						problem: "只读权限、网盘同步冲突或路径超 260 字符",
+						fix: "若文件正由 OneDrive/百度网盘同步中请先暂停同步；右键属性取消「只读」；深层嵌套目录请移至浅层路径后再批量改名。",
+					},
+				],
+			},
 			relatedBadge: "继续了解",
 			relatedTitle: "相关重命名工具与指南",
 			relatedLinks: [
 				{
-					href: "/rename-files",
+					href: "/guides/batch-file-rename-basics",
 					label: "如何重命名文件",
 					desc: "涵盖 Windows、Mac 与浏览器批量改名的完整实用手册。",
 				},
@@ -546,6 +708,16 @@ export const renamePdfLanding: LandingPageDefinition = {
 						"「名称変更」を選び、新しい名前を入力して完了します。",
 					],
 				},
+				{
+					platform: "Adobe Acrobat・ブラウザ・クラウド",
+					shortcut: "メニュー / 別名保存",
+					summary: "Google ドライブ・OneDrive や閲覧中の PDF 名を変更します。",
+					steps: [
+						"Google ドライブや OneDrive ではファイルを右クリック（または「…」）して「名前を変更」を選びます。",
+						"Chrome・Edge で開いているローカル PDF はタブを閉じてから変更するか、Ctrl+S / Cmd+S で別名保存します。",
+						"Adobe Acrobat では一度タブを閉じるか、「ファイル → 名前を付けて保存」で新しい名前のコピーを作成します。",
+					],
+				},
 			],
 			benefitsBadge: "ローカル処理のメリット",
 			benefitsTitle: "請求書・契約書・スキャン PDF を安全に一括リネーム",
@@ -583,13 +755,48 @@ export const renamePdfLanding: LandingPageDefinition = {
 					desc: "ファイル本体を送信せず名前だけを更新するため、大容量スキャン PDF が数百件あっても一瞬で処理できます。",
 				},
 			],
+			namingSection: {
+				badge: "命名ルール例",
+				title: "そのまま使える PDF ファイル命名テンプレート",
+				desc: "経理書類・契約書・スキャン資料を整理する際は、どの環境でも時系列に正しく並ぶ以下の命名ルールがおすすめです。",
+				colUseCase: "書類の種類",
+				colPattern: "おすすめパターン",
+				colExample: "ファイル名例",
+				rows: [
+					{
+						useCase: "請求書・領収書",
+						pattern: "YYYY-MM-DD_取引先_invoice-###.pdf",
+						example: "2026-11-18_acme_invoice-004.pdf",
+					},
+					{
+						useCase: "契約書・覚書",
+						pattern: "YYYY_顧客名_契約種別_status.pdf",
+						example: "2026_northstar_msa_signed.pdf",
+					},
+					{
+						useCase: "スキャン書類",
+						pattern: "YYYY-MM_カテゴリ_###.pdf",
+						example: "2026-11_tax-receipts_001.pdf",
+					},
+					{
+						useCase: "履歴書・ポートフォリオ",
+						pattern: "氏名_職種_YYYY.pdf",
+						example: "Alex-Chen_Product-Designer_2026.pdf",
+					},
+				],
+				safeCharsNote:
+					'ヒント：先頭に YYYY-MM-DD を置くと自動で日付順に並びます。スペースの代わりに _ や - を使い、禁止記号（/ \\ : * ? " < > |）は避けましょう。',
+				ctaLabel: "ワークベンチで試す",
+			},
 			workflowsBadge: "実践ワークフロー",
 			workflowsTitle: "スキャン PDF・請求書を一括リネームする定番パターン",
 			workflowsDesc:
 				"数十件以上の PDF を手作業で F2 変更するのはミスのもとです。よく使われる 4 つのルールチェーンをそのまま応用できます。",
+			tryWorkflowInApp: "このルールをアプリで開く",
 			workflows: [
 				{
 					title: "スキャン PDF に日付とゼロ埋め連番をまとめて付ける",
+					recipeId: "pdf-scan-sequence",
 					body: [
 						"複合機やスキャンアプリが出力する Scan_0001.pdf のような名前は、後から内容を探しにくくなります。年月・ラベル・3 桁連番に統一しておくと、どの OS やクラウドでも正しい順番で並びます。",
 					],
@@ -614,6 +821,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "請求書・契約書に年度プレフィックスやステータスを付与",
+					recipeId: "pdf-invoice-prefix",
 					body: [
 						"元の文書名を残したまま、先頭に年度や取引先コード、末尾に _signed などのステータスを付けたい場合は「挿入」ルールを 2 つ重ねます。",
 					],
@@ -637,6 +845,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "PDF ファイル名のスペースや余計な記号を整理",
+					recipeId: "spaces-to-underscores",
 					body: [
 						"メール添付や会計ソフトから書き出した PDF には、連続スペースや記号が混ざりがちです。検索置換や正規表現でアンダースコアへ統一できます。",
 					],
@@ -655,6 +864,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "正規表現で日付位置を入れ替え、またはスクリプト出力",
+					recipeId: "regex-date",
 					body: [
 						"先頭にある日付を末尾へ動かしたい場合も正規表現のキャプチャグループで一括変換できます。Safari や Firefox をお使いの場合は、プレビュー後に Bash（.sh）や PowerShell（.ps1）スクリプトを出力してローカル実行できます。",
 					],
@@ -667,11 +877,44 @@ export const renamePdfLanding: LandingPageDefinition = {
 					],
 				},
 			],
+			troubleshootingSection: {
+				badge: "トラブル対処",
+				title: "PDF の名前が変えられない・古いタイトルが残る原因",
+				desc: "PDF リネーム時によく起きる「文書タイトル」の違いと、ファイルロック時の解決策をまとめました。",
+				filenameVsTitle: {
+					title: "PDF ファイル名と内部「文書タイトル」の違い",
+					filenameLabel: "ファイル名（Rename.Tools が変更）",
+					filenameDesc:
+						"エクスプローラー、Finder、メール添付で表示される名前です。変更しても PDF の中身や電子署名は一切変わりません。",
+					docTitleLabel: "内部の文書タイトル（PDF メタデータ）",
+					docTitleDesc:
+						"Word などから書き出す際に埋め込まれる内部プロパティです。Chrome や Edge のタブにはファイル名ではなくこちらが表示されることがあります。",
+					tip: "リネーム後もブラウザタブに古い下書き名が出る場合は、Adobe Acrobat の文書プロパティか元の Word でタイトルを変更して再書き出ししてください。",
+				},
+				issues: [
+					{
+						problem: "Windows で「別のプログラムが開いています」と出る",
+						fix: "Adobe Acrobat やブラウザのタブを閉じ、エクスプローラーのプレビューウィンドウ（Alt+P）をオフにしてから再試行してください。",
+					},
+					{
+						problem: "ZIP フォルダ内の PDF が名前変更できない",
+						fix: "圧縮された .zip の中では直接リネームできません。いったん展開（解凍）してから名前を変更してください。",
+					},
+					{
+						problem: ".pdf 拡張子を消して開けなくなった",
+						fix: "エクスプローラーまたは Finder で拡張子表示を有効にし、末尾に .pdf を戻せば再び開けます。Rename.Tools の標準「名前」範囲なら拡張子を誤って消しません。",
+					},
+					{
+						problem: "読み取り専用・クラウド同期中・260 文字パス制限",
+						fix: "OneDrive 等の同期を一時停止し、プロパティの読み取り専用を解除するか、深い階層のフォルダを浅い場所へ移してから実行してください。",
+					},
+				],
+			},
 			relatedBadge: "関連コンテンツ",
 			relatedTitle: "あわせて読みたいリネームガイド",
 			relatedLinks: [
 				{
-					href: "/rename-files",
+					href: "/guides/batch-file-rename-basics",
 					label: "ファイル名を変更・一括リネームする方法",
 					desc: "Windows・Mac・ブラウザでの単体および一括リネーム手順を網羅。",
 				},
@@ -777,6 +1020,16 @@ export const renamePdfLanding: LandingPageDefinition = {
 						"[이름 변경]을 누르고 새 이름을 입력한 뒤 완료합니다.",
 					],
 				},
+				{
+					platform: "Adobe Acrobat · 브라우저 · 클라우드",
+					shortcut: "메뉴 / 다른 이름으로 저장",
+					summary: "Google Drive, OneDrive 또는 뷰어에서 열린 PDF 이름을 변경합니다.",
+					steps: [
+						"Google Drive나 OneDrive에서는 파일을 우클릭(또는 … 메뉴)한 뒤 [이름 바꾸기]를 누릅니다.",
+						"Chrome·Edge에서 열린 로컬 PDF는 탭을 닫은 뒤 변경하거나 Ctrl+S / Cmd+S로 새 이름으로 저장합니다.",
+						"Adobe Acrobat에서는 문서를 닫고 폴더에서 변경하거나 [파일 → 다른 이름으로 저장]을 사용합니다.",
+					],
+				},
 			],
 			benefitsBadge: "로컬 PDF 변경의 장점",
 			benefitsTitle: "청구서·계약서·세금 문서에 맞춘 프라이버시 우선 설계",
@@ -814,13 +1067,48 @@ export const renamePdfLanding: LandingPageDefinition = {
 					desc: "대용량 스캔 PDF를 업로드하지 않고 파일명만 즉시 바꾸므로 수백 개 파일도 순식간에 처리됩니다.",
 				},
 			],
+			namingSection: {
+				badge: "이름 규칙 템플릿",
+				title: "바로 쓸 수 있는 PDF 파일명 규칙 표",
+				desc: "청구서·계약서·스캔 문서를 정리할 때 아래 형식을 쓰면 어떤 운영체제에서도 시간순으로 깔끔하게 정렬됩니다.",
+				colUseCase: "문서 유형",
+				colPattern: "추천 형식",
+				colExample: "예시 파일명",
+				rows: [
+					{
+						useCase: "청구서 · 영수증",
+						pattern: "YYYY-MM-DD_업체명_invoice-###.pdf",
+						example: "2026-11-18_acme_invoice-004.pdf",
+					},
+					{
+						useCase: "계약서 · 합의서",
+						pattern: "YYYY_고객사_계약종류_status.pdf",
+						example: "2026_northstar_msa_signed.pdf",
+					},
+					{
+						useCase: "스캔 서류",
+						pattern: "YYYY-MM_분류_###.pdf",
+						example: "2026-11_tax-receipts_001.pdf",
+					},
+					{
+						useCase: "이력서 · 포트폴리오",
+						pattern: "이름_직무_YYYY.pdf",
+						example: "Alex-Chen_Product-Designer_2026.pdf",
+					},
+				],
+				safeCharsNote:
+					'팁: 맨 앞에 YYYY-MM-DD를 두면 날짜순 정렬이 유지됩니다. 공백 대신 _나 -를 쓰고 금지 문자(/ \\ : * ? " < > |)는 피하세요.',
+				ctaLabel: "앱에서 템플릿 적용하기",
+			},
 			workflowsBadge: "실전 PDF 워크플로우",
 			workflowsTitle: "PDF 파일 이름을 깔끔하게 일괄 변경하는 4가지 방법",
 			workflowsDesc:
 				"스캔본이나 월별 청구서가 수십 개 이상 쌓였다면 아래 규칙 조합으로 반복 작업을 한 번에 끝낼 수 있습니다.",
+			tryWorkflowInApp: "앱에서 이 규칙 열기",
 			workflows: [
 				{
 					title: "스캔 PDF 묶음에 날짜와 자릿수 맞춘 순번 붙이기",
+					recipeId: "pdf-scan-sequence",
 					body: [
 						"스캐너가 자동으로 만드는 Scan_0001.pdf 같은 이름은 나중에 찾기 어렵습니다. 월별 영수증이나 서류를 정리할 때는 날짜, 분류 태그, 3자리 0 채우기 순번(001, 002)으로 통일하면 모든 운영체제에서 올바른 순서로 정렬됩니다.",
 					],
@@ -845,6 +1133,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "청구서·계약서에 연도 접두사와 상태 접미사 추가",
+					recipeId: "pdf-invoice-prefix",
 					body: [
 						"기존 문서 이름을 그대로 유지하면서 앞에 연도나 고객 코드, 확장자 앞에 _signed 같은 상태 태그를 일괄 추가할 수 있습니다.",
 					],
@@ -868,6 +1157,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "PDF 파일명의 공백과 불규칙한 기호 정리",
+					recipeId: "spaces-to-underscores",
 					body: [
 						"이메일이나 웹 포털에서 내려받은 PDF에는 공백이 여러 개 들어가거나 괄호가 섞여 있는 경우가 많습니다. 찾기/바꾸기나 정규식으로 밑줄(_)이나 하이픈(-)으로 통일하세요.",
 					],
@@ -886,6 +1176,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "정규식으로 날짜 순서 재배치 및 Safari/Firefox 스크립트 활용",
+					recipeId: "regex-date",
 					body: [
 						"앞쪽에 붙은 날짜를 뒤로 옮겨야 한다면 정규식 캡처 그룹으로 일치하는 PDF만 깔끔하게 재배치할 수 있습니다. Safari나 Firefox에서는 미리보기 확인 후 Bash(.sh)나 PowerShell(.ps1) 스크립트를 내보내 폴더에서 실행하세요.",
 					],
@@ -898,11 +1189,44 @@ export const renamePdfLanding: LandingPageDefinition = {
 					],
 				},
 			],
+			troubleshootingSection: {
+				badge: "문제 해결",
+				title: "PDF 이름이 바뀌지 않거나 예전 제목이 계속 보일 때",
+				desc: "PDF 이름 변경 시 자주 겪는 내부 문서 제목 속성과 파일 잠금 문제를 정리했습니다.",
+				filenameVsTitle: {
+					title: "PDF 파일 이름 vs. 내부 문서 제목(Document Title)",
+					filenameLabel: "파일 이름 (Rename.Tools가 변경)",
+					filenameDesc:
+						"탐색기, Finder, 이메일 첨부에 표시되는 이름입니다. 파일 이름을 바꿔도 PDF 본문이나 전자서명은 변하지 않습니다.",
+					docTitleLabel: "내부 문서 제목 (PDF 메타데이터)",
+					docTitleDesc:
+						"Word 등에서 내보낼 때 PDF 내부에 저장되는 속성입니다. Chrome·Edge 브라우저 탭에는 파일명 대신 이 제목이 표시될 수 있습니다.",
+					tip: "이름을 바꾼 뒤에도 브라우저 탭에 예전 초안 제목이 보인다면 Adobe Acrobat 문서 속성이나 원본 Word에서 제목을 수정해 다시 저장하세요.",
+				},
+				issues: [
+					{
+						problem: "Windows에서 다른 프로그램이 사용 중이라고 나올 때",
+						fix: "Adobe Acrobat, Chrome, Edge 탭에서 해당 PDF를 닫고 탐색기 미리보기 창(Alt+P)을 끈 뒤 다시 시도하세요.",
+					},
+					{
+						problem: "ZIP 압축 파일 안의 PDF 이름이 안 바뀔 때",
+						fix: "압축된 .zip 내부에서는 직접 변경할 수 없습니다. 먼저 압축을 푼 뒤 이름을 변경하세요.",
+					},
+					{
+						problem: ".pdf 확장자를 실수로 지워 파일이 안 열릴 때",
+						fix: "탐색기나 Finder에서 파일 확장명 표시를 켜고 이름 끝에 .pdf를 다시 붙이면 복구됩니다. Rename.Tools는 기본 [이름] 범위로 확장자를 보호합니다.",
+					},
+					{
+						problem: "읽기 전용·클라우드 동기화 충돌·260자 경로 제한",
+						fix: "OneDrive 등의 동기화를 잠시 멈추고 읽기 전용 속성을 해제하거나, 깊은 하위 폴더를 상위 폴더로 옮겨 실행하세요.",
+					},
+				],
+			},
 			relatedBadge: "더 살펴보기",
 			relatedTitle: "관련 파일 이름 변경 가이드",
 			relatedLinks: [
 				{
-					href: "/rename-files",
+					href: "/guides/batch-file-rename-basics",
 					label: "파일 이름 바꾸기 및 일괄 변경",
 					desc: "Windows, Mac, 브라우저에서 단일 및 다중 파일 이름을 바꾸는 전체 가이드.",
 				},
@@ -1008,6 +1332,16 @@ export const renamePdfLanding: LandingPageDefinition = {
 						"Wähle Umbenennen, gib den neuen Namen ein und bestätige.",
 					],
 				},
+				{
+					platform: "Adobe Acrobat, Browser & Cloud",
+					shortcut: "Menü / Speichern unter",
+					summary: "PDFs in Google Drive, OneDrive oder direkt aus einem PDF-Viewer umbenennen.",
+					steps: [
+						"In Google Drive oder OneDrive per Rechtsklick (oder Drei-Punkte-Menü) auf Umbenennen klicken.",
+						"In Chrome oder Edge den PDF-Tab vorher schließen oder per Strg+S / Cmd+S unter neuem Namen speichern.",
+						"In Adobe Acrobat das Dokument schließen oder über Datei → Speichern unter eine umbenannte Kopie erstellen.",
+					],
+				},
 			],
 			benefitsBadge: "Warum lokal umbenennen",
 			benefitsTitle: "Gemacht für vertrauliche Rechnungen, Verträge und Scans",
@@ -1045,13 +1379,48 @@ export const renamePdfLanding: LandingPageDefinition = {
 					desc: "Da keine Gigabyte an Scans hochgeladen werden, dauert das Umbenennen von 500 PDFs nur einen Augenblick.",
 				},
 			],
+			namingSection: {
+				badge: "Namensvorlagen",
+				title: "Bewährte PDF-Namenskonventionen zum Übernehmen",
+				desc: "Für Buchhaltung, Verträge, Scans oder Bewerbungen sorgen diese Muster überall für saubere Sortierung.",
+				colUseCase: "Dokumenttyp",
+				colPattern: "Empfohlenes Muster",
+				colExample: "Beispiel-Dateiname",
+				rows: [
+					{
+						useCase: "Rechnungen & Belege",
+						pattern: "YYYY-MM-DD_anbieter_invoice-###.pdf",
+						example: "2026-11-18_acme_invoice-004.pdf",
+					},
+					{
+						useCase: "Verträge & Vereinbarungen",
+						pattern: "YYYY_kunde_vertrag_status.pdf",
+						example: "2026_northstar_msa_signed.pdf",
+					},
+					{
+						useCase: "Gescannte Unterlagen",
+						pattern: "YYYY-MM_kategorie_###.pdf",
+						example: "2026-11_tax-receipts_001.pdf",
+					},
+					{
+						useCase: "Lebenslauf & Portfolio",
+						pattern: "Vorname-Nachname_Rolle_YYYY.pdf",
+						example: "Alex-Chen_Product-Designer_2026.pdf",
+					},
+				],
+				safeCharsNote:
+					'Tipp: Stelle YYYY-MM-DD voran, nutze Unterstriche oder Bindestriche statt Leerzeichen und vermeide Sonderzeichen (/ \\ : * ? " < > |).',
+				ctaLabel: "Vorlagen in der App anwenden",
+			},
 			workflowsBadge: "Praxis-Workflows",
 			workflowsTitle: "PDF-Dateien sauber im Stapel umbenennen",
 			workflowsDesc:
 				"Bei dutzenden Scans, Belegen oder Projekt-PDFs spart eine Regelkette enorm viel Zeit und verhindert Tippfehler.",
+			tryWorkflowInApp: "Dieses Preset in der App öffnen",
 			workflows: [
 				{
 					title: "Gescannte PDFs mit Datum und führenden Nullen nummerieren",
+					recipeId: "pdf-scan-sequence",
 					body: [
 						"Scanner speichern Seiten oft als Scan_0001.pdf oder mit kryptischen Zeitstempeln. Mit einer Sequenzvorlage samt dreistelliger Nummerierung (001, 002) sortieren sich alle PDFs überall in exakter Reihenfolge.",
 					],
@@ -1076,6 +1445,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "Jahrespräfix und Status an Rechnungen & Verträge anhängen",
+					recipeId: "pdf-invoice-prefix",
 					body: [
 						"Kombiniere zwei Einfügen-Regeln (Anfang und Ende vor .pdf), um Originaltitel zu behalten und gleichzeitig Jahr, Kunde oder Status einheitlich zu ergänzen.",
 					],
@@ -1099,6 +1469,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "Leerzeichen und Download-Müll aus PDF-Namen entfernen",
+					recipeId: "spaces-to-underscores",
 					body: [
 						"Heruntergeladene Kontoauszüge und Berichte enthalten oft doppelte Leerzeichen oder Sonderzeichen. Mit Suchen & Ersetzen oder Regex vereinheitlichst du alle Trennzeichen in einem Durchgang.",
 					],
@@ -1117,6 +1488,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "Datum per Regex verschieben oder Skript für Safari/Firefox exportieren",
+					recipeId: "regex-date",
 					body: [
 						"Steht das Datum am Anfang statt am Ende, verschiebt eine Regex-Erfassungsgruppe das Datum zuverlässig für alle passenden PDFs. In Safari oder Firefox exportierst du die geprüften Namen einfach als Bash- (.sh) oder PowerShell-Skript (.ps1).",
 					],
@@ -1129,11 +1501,44 @@ export const renamePdfLanding: LandingPageDefinition = {
 					],
 				},
 			],
+			troubleshootingSection: {
+				badge: "Fehlerbehebung",
+				title: "PDF lässt sich nicht umbenennen oder zeigt noch den alten Titel?",
+				desc: "Die häufigsten Stolpersteine beim PDF-Umbenennen: interne Metadaten-Titel und Dateisperren.",
+				filenameVsTitle: {
+					title: "PDF-Dateiname vs. interner Dokumenttitel",
+					filenameLabel: "Dateiname (ändert Rename.Tools)",
+					filenameDesc:
+						"Der Name im Explorer, Finder und E-Mail-Anhang. Das Ändern lässt den Inhalt und Signaturen der PDF unberührt.",
+					docTitleLabel: "Interner Dokumenttitel (PDF-Metadaten)",
+					docTitleDesc:
+						"Eine beim Export aus Word eingebettete Eigenschaft. Browser-Tabs in Chrome und Edge zeigen oft diesen Titel statt des Dateinamens.",
+					tip: "Zeigt der Browser-Tab noch einen alten Entwurfsnamen, passe das Feld „Titel“ in den Dokumenteigenschaften von Acrobat oder Word an.",
+				},
+				issues: [
+					{
+						problem: "Windows meldet: Datei ist in einem anderen Programm geöffnet",
+						fix: "Schließe die PDF in Acrobat, Edge oder Chrome und deaktiviere das Vorschaufenster im Explorer (Alt+P).",
+					},
+					{
+						problem: "Umbenennen in einem ZIP-Ordner ist deaktiviert",
+						fix: "In komprimierten .zip-Archiven lassen sich PDFs nicht direkt umbenennen. Entpacke den Ordner zuerst.",
+					},
+					{
+						problem: "Endung .pdf versehentlich gelöscht",
+						fix: "Blende Dateinamenerweiterungen im Explorer oder Finder ein und hänge .pdf wieder an. Rename.Tools schützt Erweiterungen automatisch.",
+					},
+					{
+						problem: "Schreibschutz, Cloud-Sync oder 260-Zeichen-Pfadlimit",
+						fix: "Pausiere OneDrive/Dropbox kurz, entferne den Schreibschutz in den Eigenschaften oder verschiebe tief verschachtelte Ordner näher ans Stammverzeichnis.",
+					},
+				],
+			},
 			relatedBadge: "Weiterlesen",
 			relatedTitle: "Verwandte Anleitungen & Workflows",
 			relatedLinks: [
 				{
-					href: "/rename-files",
+					href: "/guides/batch-file-rename-basics",
 					label: "Dateien umbenennen",
 					desc: "Umfassende Anleitung zum einzelnen und stapelweisen Umbenennen unter Windows, Mac und im Browser.",
 				},
@@ -1239,6 +1644,16 @@ export const renamePdfLanding: LandingPageDefinition = {
 						"Touchez Renommer, saisissez le nom souhaité puis validez.",
 					],
 				},
+				{
+					platform: "Adobe Acrobat, navigateur & cloud",
+					shortcut: "Menu / Enregistrer sous",
+					summary: "Renommez un PDF dans Google Drive, OneDrive ou ouvert dans un lecteur.",
+					steps: [
+						"Dans Google Drive ou OneDrive, faites un clic droit (ou menu « … ») puis cliquez sur Renommer.",
+						"Dans Chrome ou Edge, fermez l’onglet PDF avant de renommer sur disque, ou utilisez Ctrl+S / Cmd+S pour enregistrer sous un nouveau nom.",
+						"Dans Adobe Acrobat, fermez d’abord le fichier ou passez par Fichier → Enregistrer sous.",
+					],
+				},
 			],
 			benefitsBadge: "Pourquoi renommer en local",
 			benefitsTitle: "Pensé pour vos factures, contrats et documents scannés",
@@ -1276,13 +1691,48 @@ export const renamePdfLanding: LandingPageDefinition = {
 					desc: "Comme aucun fichier n’est téléversé, renommer 500 PDF scannés volumineux ne prend qu’une fraction de seconde.",
 				},
 			],
+			namingSection: {
+				badge: "Modèles de nommage",
+				title: "Conventions de nommage PDF prêtes à réutiliser",
+				desc: "Pour vos factures, contrats, scans ou candidatures, ces formats assurent un tri chronologique impeccable sur tous vos appareils.",
+				colUseCase: "Type de document",
+				colPattern: "Modèle recommandé",
+				colExample: "Exemple",
+				rows: [
+					{
+						useCase: "Factures & reçus",
+						pattern: "YYYY-MM-DD_fournisseur_invoice-###.pdf",
+						example: "2026-11-18_acme_invoice-004.pdf",
+					},
+					{
+						useCase: "Contrats & accords",
+						pattern: "YYYY_client_contrat_statut.pdf",
+						example: "2026_northstar_msa_signed.pdf",
+					},
+					{
+						useCase: "Documents scannés",
+						pattern: "YYYY-MM_categorie_###.pdf",
+						example: "2026-11_tax-receipts_001.pdf",
+					},
+					{
+						useCase: "CV & portfolios",
+						pattern: "Prenom-Nom_Poste_YYYY.pdf",
+						example: "Alex-Chen_Product-Designer_2026.pdf",
+					},
+				],
+				safeCharsNote:
+					'Conseil : placez YYYY-MM-DD en début de nom, préférez les tirets ou tirets bas aux espaces et évitez les caractères réservés (/ \\ : * ? " < > |).',
+				ctaLabel: "Appliquer dans l’application",
+			},
 			workflowsBadge: "Cas pratiques PDF",
 			workflowsTitle: "Comment renommer des fichiers PDF par lot proprement",
 			workflowsDesc:
 				"Dès que vous avez plus de quelques scans ou factures, ces quatre chaînes de règles évitent les erreurs manuelles.",
+			tryWorkflowInApp: "Charger ce modèle dans l’app",
 			workflows: [
 				{
 					title: "Numéroter des PDF scannés avec date et zéros initiaux",
+					recipeId: "pdf-scan-sequence",
 					body: [
 						"Les scanners génèrent souvent Scan_0001.pdf ou des horodatages illisibles. Remplacez-les par un modèle cohérent (mois, libellé et numéro à 3 chiffres) pour garantir un tri naturel partout.",
 					],
@@ -1307,6 +1757,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "Ajouter un préfixe d’année et un statut aux factures et contrats",
+					recipeId: "pdf-invoice-prefix",
 					body: [
 						"Conservez le titre original du document tout en ajoutant une année, un code client ou un suffixe comme _signed avant .pdf grâce à deux règles d’insertion.",
 					],
@@ -1330,6 +1781,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "Nettoyer espaces et noms de téléchargement désordonnés",
+					recipeId: "spaces-to-underscores",
 					body: [
 						"Les PDF issus d’e-mails ou de portails web contiennent souvent des espaces multiples. Remplacez-les par des tirets ou des tirets bas en une passe.",
 					],
@@ -1348,6 +1800,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "Réorganiser les dates par regex ou exporter un script sur Safari/Firefox",
+					recipeId: "regex-date",
 					body: [
 						"Déplacez une date de début vers la fin du nom grâce aux groupes de capture regex. Sur Safari ou Firefox, exportez directement un script Bash (.sh) ou PowerShell (.ps1) après vérification.",
 					],
@@ -1360,11 +1813,44 @@ export const renamePdfLanding: LandingPageDefinition = {
 					],
 				},
 			],
+			troubleshootingSection: {
+				badge: "Dépannage",
+				title: "Impossible de renommer un PDF ou l’ancien titre s’affiche encore ?",
+				desc: "Les deux pièges les plus courants : le titre interne du PDF et les fichiers verrouillés par le système.",
+				filenameVsTitle: {
+					title: "Nom de fichier PDF vs. titre interne du document",
+					filenameLabel: "Nom de fichier (modifié par Rename.Tools)",
+					filenameDesc:
+						"Le nom visible dans l’Explorateur, le Finder et vos pièces jointes. Le modifier ne touche jamais au contenu du PDF.",
+					docTitleLabel: "Titre interne (métadonnées du PDF)",
+					docTitleDesc:
+						"Une propriété cachée ajoutée lors de l’export Word ou Docs. Chrome et Edge affichent souvent ce titre dans l’onglet plutôt que le nom du fichier.",
+					tip: "Si l’onglet du navigateur affiche encore un ancien brouillon après renommage, modifiez le champ Titre dans les propriétés du document (Acrobat ou Word).",
+				},
+				issues: [
+					{
+						problem: "Windows indique que le PDF est ouvert ailleurs",
+						fix: "Fermez le PDF dans Acrobat, Edge ou Chrome et désactivez le volet de visualisation de l’Explorateur (Alt+P).",
+					},
+					{
+						problem: "L’option Renommer est grisée dans un dossier ZIP",
+						fix: "On ne peut pas renommer directement dans une archive .zip compressée. Extrayez d’abord le dossier puis renommez les fichiers.",
+					},
+					{
+						problem: "Extension .pdf supprimée par erreur",
+						fix: "Affichez les extensions de fichiers dans l’Explorateur ou le Finder puis rajoutez .pdf à la fin. Rename.Tools évite cela grâce à la portée « Nom ».",
+					},
+					{
+						problem: "Lecture seule, synchro cloud ou chemin > 260 caractères",
+						fix: "Mettez OneDrive/Dropbox en pause, décochez Lecture seule dans les Propriétés ou rapprochez le dossier de la racine du disque.",
+					},
+				],
+			},
 			relatedBadge: "Pour aller plus loin",
 			relatedTitle: "Guides et workflows associés",
 			relatedLinks: [
 				{
-					href: "/rename-files",
+					href: "/guides/batch-file-rename-basics",
 					label: "Comment renommer des fichiers",
 					desc: "Guide complet pour renommer un ou plusieurs fichiers sur Windows, Mac et navigateur.",
 				},
@@ -1474,6 +1960,16 @@ export const renamePdfLanding: LandingPageDefinition = {
 						"Toca Renombrar, escribe el nuevo nombre y confirma.",
 					],
 				},
+				{
+					platform: "Adobe Acrobat, navegador y nube",
+					shortcut: "Menú / Guardar como",
+					summary: "Cambia el nombre de un PDF en Google Drive, OneDrive o abierto en un visor.",
+					steps: [
+						"En Google Drive o OneDrive haz clic derecho (o en el menú «…») y elige Cambiar nombre.",
+						"En Chrome o Edge cierra la pestaña del PDF antes de renombrarlo en disco, o pulsa Ctrl+S / Cmd+S para guardarlo con otro nombre.",
+						"En Adobe Acrobat cierra el archivo primero o usa Archivo → Guardar como para crear una copia renombrada.",
+					],
+				},
 			],
 			benefitsBadge: "Por qué renombrar en local",
 			benefitsTitle: "Pensado para facturas, contratos y PDF escaneados privados",
@@ -1511,13 +2007,48 @@ export const renamePdfLanding: LandingPageDefinition = {
 					desc: "Como no subes gigabytes de documentos escaneados, renombrar 500 PDF pesados toma menos de un segundo.",
 				},
 			],
+			namingSection: {
+				badge: "Plantillas de nombres",
+				title: "Convenciones recomendadas para nombrar archivos PDF",
+				desc: "Para facturas, contratos, documentos escaneados o currículums, estos formatos mantienen el orden cronológico en cualquier sistema.",
+				colUseCase: "Tipo de documento",
+				colPattern: "Patrón recomendado",
+				colExample: "Ejemplo",
+				rows: [
+					{
+						useCase: "Facturas y recibos",
+						pattern: "YYYY-MM-DD_proveedor_invoice-###.pdf",
+						example: "2026-11-18_acme_invoice-004.pdf",
+					},
+					{
+						useCase: "Contratos y acuerdos",
+						pattern: "YYYY_cliente_contrato_estado.pdf",
+						example: "2026_northstar_msa_signed.pdf",
+					},
+					{
+						useCase: "Documentos escaneados",
+						pattern: "YYYY-MM_categoria_###.pdf",
+						example: "2026-11_tax-receipts_001.pdf",
+					},
+					{
+						useCase: "CV y portafolios",
+						pattern: "Nombre-Apellido_Puesto_YYYY.pdf",
+						example: "Alex-Chen_Product-Designer_2026.pdf",
+					},
+				],
+				safeCharsNote:
+					'Consejo: coloca YYYY-MM-DD al principio, usa guiones o guiones bajos en lugar de espacios y evita caracteres reservados (/ \\ : * ? " < > |).',
+				ctaLabel: "Aplicar plantillas en la app",
+			},
 			workflowsBadge: "Flujos prácticos con PDF",
 			workflowsTitle: "Cómo renombrar archivos PDF por lotes sin errores",
 			workflowsDesc:
 				"Cuando acumulas decenas de recibos, escaneos o entregas de clientes, estas cuatro cadenas de reglas ahorran tiempo y evitan fallos.",
+			tryWorkflowInApp: "Abrir este ajuste en la app",
 			workflows: [
 				{
 					title: "Numerar lotes de PDF escaneados con fecha y ceros iniciales",
+					recipeId: "pdf-scan-sequence",
 					body: [
 						"Los escáneres suelen guardar archivos como Scan_0001.pdf o marcas de tiempo poco claras. Usar una plantilla con mes, etiqueta y numeración de 3 dígitos (001, 002) garantiza el orden correcto en cualquier sistema.",
 					],
@@ -1542,6 +2073,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "Añadir prefijo de año y estado a facturas y contratos",
+					recipeId: "pdf-invoice-prefix",
 					body: [
 						"Combina dos reglas Insertar (inicio y final antes de .pdf) para conservar el título original mientras añades año fiscal, cliente o estado.",
 					],
@@ -1565,6 +2097,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "Limpiar espacios y nombres desordenados de descargas",
+					recipeId: "spaces-to-underscores",
 					body: [
 						"Los PDF descargados del correo o portales bancarios suelen incluir espacios dobles o símbolos problemáticos. Normalízalos a guiones bajos o guiones en una sola pasada.",
 					],
@@ -1583,6 +2116,7 @@ export const renamePdfLanding: LandingPageDefinition = {
 				},
 				{
 					title: "Reordenar fechas con regex o exportar script en Safari y Firefox",
+					recipeId: "regex-date",
 					body: [
 						"Usa grupos de captura regex para mover una fecha inicial al final del nombre. Si usas Safari o Firefox, verifica la vista previa y exporta un script Bash (.sh) o PowerShell (.ps1) para ejecutarlo localmente.",
 					],
@@ -1595,11 +2129,44 @@ export const renamePdfLanding: LandingPageDefinition = {
 					],
 				},
 			],
+			troubleshootingSection: {
+				badge: "Solución de problemas",
+				title: "¿No puedes renombrar un PDF o sigue apareciendo el título antiguo?",
+				desc: "Los dos problemas más habituales: el título interno incrustado en el PDF y los bloqueos del sistema.",
+				filenameVsTitle: {
+					title: "Nombre del archivo PDF vs. título interno del documento",
+					filenameLabel: "Nombre de archivo (lo que cambia Rename.Tools)",
+					filenameDesc:
+						"El nombre visible en el Explorador, Finder y adjuntos de correo. Cambiarlo nunca modifica el contenido ni las firmas del PDF.",
+					docTitleLabel: "Título interno (metadatos del PDF)",
+					docTitleDesc:
+						"Una propiedad oculta guardada al exportar desde Word o Docs. Las pestañas de Chrome y Edge suelen mostrar este título en lugar del nombre de archivo.",
+					tip: "Si la pestaña del navegador sigue mostrando un borrador anterior tras renombrar, actualiza el campo Título en Propiedades del documento en Acrobat o Word.",
+				},
+				issues: [
+					{
+						problem: "Windows indica que el PDF está abierto en otro programa",
+						fix: "Cierra el archivo en Acrobat, Edge o Chrome y desactiva el panel de vista previa del Explorador (Alt+P).",
+					},
+					{
+						problem: "La opción Cambiar nombre aparece desactivada dentro de un ZIP",
+						fix: "No se puede renombrar directamente dentro de un .zip comprimido. Extrae primero la carpeta y luego renombra los archivos.",
+					},
+					{
+						problem: "Borraste .pdf por error y el archivo no abre",
+						fix: "Activa las extensiones de archivo en el Explorador o Finder y vuelve a añadir .pdf al final. Rename.Tools evita este fallo con el ámbito «Nombre».",
+					},
+					{
+						problem: "Solo lectura, sincronización en la nube o ruta de más de 260 caracteres",
+						fix: "Pausa OneDrive/Dropbox, desmarca Solo lectura en Propiedades o mueve carpetas muy anidadas más cerca de la raíz del disco.",
+					},
+				],
+			},
 			relatedBadge: "Sigue explorando",
 			relatedTitle: "Guías y flujos relacionados",
 			relatedLinks: [
 				{
-					href: "/rename-files",
+					href: "/guides/batch-file-rename-basics",
 					label: "Cómo renombrar archivos",
 					desc: "Guía completa para cambiar nombres de uno o varios archivos en Windows, Mac y navegador.",
 				},

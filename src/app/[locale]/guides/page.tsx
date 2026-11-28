@@ -98,7 +98,6 @@ export default async function GuidesPage({ params }: Props) {
 	const copy = getGuideIndexCopy(locale);
 	const guides = getAllGuides(locale);
 	const featuredGuides = guides.slice(0, 3);
-	const renameFilesLanding = getLandingPage("rename-files", locale);
 	const renamePdfLanding = getLandingPage("rename-pdf", locale);
 	const guideLinkLocale = isIndexableGuideLocale(locale) ? locale : "en";
 	const canonicalUrl = `${SITE_URL}/${guideLinkLocale}/guides`;
@@ -222,14 +221,6 @@ export default async function GuidesPage({ params }: Props) {
 									))}
 									<div className="bg-muted/20 p-4 sm:px-5 sm:py-3.5">
 										<div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium">
-											<Link
-												prefetch={false}
-												href="/rename-files"
-												className="inline-flex items-center gap-1 text-foreground/90 underline underline-offset-4 transition-colors hover:text-foreground"
-											>
-												{renameFilesLanding.copy.breadcrumbLabel}
-												<ChevronRight className="h-3 w-3 opacity-60" aria-hidden="true" />
-											</Link>
 											<Link
 												prefetch={false}
 												href="/rename-pdf"

@@ -1,6 +1,6 @@
 import type { GuideLocale } from "@/lib/guides/locales";
 
-export type LandingSlug = "rename-pdf" | "rename-files";
+export type LandingSlug = "rename-pdf";
 
 export interface LandingQuickMethod {
 	platform: string;
@@ -23,9 +23,50 @@ export interface LandingExample {
 
 export interface LandingWorkflowSection {
 	title: string;
+	recipeId?: string;
 	body: string[];
 	steps?: string[];
 	examples?: LandingExample[];
+}
+
+export interface LandingNamingRow {
+	useCase: string;
+	pattern: string;
+	example: string;
+}
+
+export interface LandingNamingSection {
+	badge: string;
+	title: string;
+	desc: string;
+	colUseCase: string;
+	colPattern: string;
+	colExample: string;
+	rows: LandingNamingRow[];
+	safeCharsNote: string;
+	ctaLabel: string;
+}
+
+export interface LandingFilenameVsTitle {
+	title: string;
+	filenameLabel: string;
+	filenameDesc: string;
+	docTitleLabel: string;
+	docTitleDesc: string;
+	tip: string;
+}
+
+export interface LandingTroubleshootingItem {
+	problem: string;
+	fix: string;
+}
+
+export interface LandingTroubleshootingSection {
+	badge: string;
+	title: string;
+	desc: string;
+	filenameVsTitle: LandingFilenameVsTitle;
+	issues: LandingTroubleshootingItem[];
 }
 
 export interface LandingFaqItem {
@@ -58,10 +99,13 @@ export interface LandingLocaleCopy {
 	benefitsTitle: string;
 	benefitsDesc: string;
 	benefits: LandingBenefit[];
+	namingSection?: LandingNamingSection;
 	workflowsBadge: string;
 	workflowsTitle: string;
 	workflowsDesc: string;
+	tryWorkflowInApp?: string;
 	workflows: LandingWorkflowSection[];
+	troubleshootingSection?: LandingTroubleshootingSection;
 	relatedBadge: string;
 	relatedTitle: string;
 	relatedLinks: LandingRelatedLink[];

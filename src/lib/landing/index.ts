@@ -3,16 +3,14 @@ import { routing } from "@/i18n/routing";
 import { getGuideLocale } from "@/lib/guides/locales";
 import { OG_LOCALES } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
-import { renameFilesLanding } from "./rename-files";
 import { renamePdfLanding } from "./rename-pdf";
 import type { LandingLocaleCopy, LandingPageDefinition, LandingSlug } from "./types";
 
 export const LANDING_PAGES: Record<LandingSlug, LandingPageDefinition> = {
 	"rename-pdf": renamePdfLanding,
-	"rename-files": renameFilesLanding,
 };
 
-export const LANDING_SLUGS: readonly LandingSlug[] = ["rename-pdf", "rename-files"] as const;
+export const LANDING_SLUGS: readonly LandingSlug[] = ["rename-pdf"] as const;
 
 export function getLandingPage(
 	slug: LandingSlug,

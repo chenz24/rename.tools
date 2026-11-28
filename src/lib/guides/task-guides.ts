@@ -18,14 +18,14 @@ export const taskGuides: BaseGuide[] = [
 				description:
 					"Batch add project prefixes or version suffixes while keeping original filenames and extensions. Preview rules safely with sample names before applying.",
 				intro:
-					"Keep the useful part of each filename and add a shared label around it. A project prefix groups related documents; a version suffix marks a review batch without replacing the original name.",
+					"Add a prefix or suffix to multiple filenames while keeping the original name intact: a project prefix groups related deliverables, and a version suffix marks a review batch without overwriting useful context.",
 				categoryLabel: "Everyday tasks",
 				sections: [
 					{
-						title: "Add a project prefix and a review suffix",
+						title: "Add a prefix and suffix to project filenames",
 						body: [
-							"This recipe adds client-a_ at the beginning and _review at the end of the name, before the extension. Both are literal text: change them to the client and version you actually need. You can use either rule on its own.",
-							"Keep Scope set to Name. End means the end of the name being edited; with Full scope, a suffix would go after .pdf instead. Name scope preserves the extension and avoids that mistake.",
+							"This recipe lets you add a prefix (client-a_) at the beginning and a suffix (_review) before the extension. Both are literal text—edit either field to match your client or version, or apply just a prefix or suffix on its own.",
+							"Keep Scope set to Name when you add a prefix or suffix. With Name scope, End inserts right before .pdf; with Full scope, a suffix would land after .pdf and break the file extension.",
 						],
 						steps: [
 							"Choose Try this example above, review the two Add/Insert rules, then choose Try with sample filenames.",
@@ -39,10 +39,10 @@ export const taskGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Choose separators and preserve meaningful names",
+						title: "Choose separators when adding a prefix or suffix",
 						body: [
-							"The separator is part of the text you insert. Enter client-a_ rather than client-a if you want an underscore between the prefix and the existing name. A suffix such as _review follows the same rule.",
-							"Insert does not renumber or replace the original filename. For a prefix alone, use only the Start rule; for a suffix alone, use only the End rule. If every file needs a new numbered name, use the sequence guide instead.",
+							"Include the separator directly inside your prefix or suffix text: enter client-a_ rather than client-a for an underscore before the existing name, and _review for a clean suffix.",
+							"Insert rules add a prefix or suffix without renumbering or erasing the original filename. Use only Start to add a prefix, only End to add a suffix, or switch to the sequence guide when every file needs a fresh number.",
 						],
 						examples: [
 							{
@@ -58,10 +58,10 @@ export const taskGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Do not add the same label twice",
+						title: "Avoid adding the same prefix or suffix twice",
 						body: [
-							"Insert adds text even if it is already present. Applying the prefix again to client-a_proposal.pdf produces client-a_client-a_proposal.pdf. Keep already-labelled files out of the selected batch, or review them separately.",
-							"For mixed batches, a conditional regex can avoid repeating this specific prefix: pattern ^(?!client-a_), replacement client-a_, no flags, Name scope. This is case-sensitive, so Client-A_ is a different prefix. Try both matching and already-labelled names before choosing this alternative.",
+							"Insert always adds text even if a prefix or suffix is already present—running it twice turns client-a_proposal.pdf into client-a_client-a_proposal.pdf. Exclude already-labelled files or process mixed folders separately.",
+							"To add a prefix safely across mixed batches, use a conditional regex: pattern ^(?!client-a_), replacement client-a_, no flags, Name scope. It is case-sensitive (Client-A_ counts as distinct), so preview both labelled and unlabelled names first.",
 						],
 						examples: [
 							{
@@ -178,14 +178,14 @@ export const taskGuides: BaseGuide[] = [
 				description:
 					"Batch replace or remove spaces in filenames, preserve extensions, and handle repeated whitespace. Compare literal replacement with regex using tested examples.",
 				intro:
-					"Normalize separators before sharing a folder or using filenames in a project. Choose whether each space becomes an underscore, a hyphen or nothing, then check repeated spaces and naming collisions before applying the change.",
+					"Replace spaces in filenames before sharing folders, deploying assets, or running scripts. Turn spaces into underscores or hyphens—or remove spaces entirely—while catching repeated whitespace and collisions before applying.",
 				categoryLabel: "Everyday tasks",
 				sections: [
 					{
-						title: "Replace every ordinary space with an underscore",
+						title: "Replace spaces in filenames with underscores",
 						body: [
-							"Use Find & Replace for a literal space. The Find field contains one press of the space bar, not the word space or the two characters \\s. Enable Replace all to change every occurrence.",
-							"The Try this example button opens this exact rule. Confirm Try with sample filenames to see both a normal name and a name containing two consecutive spaces. No file access is needed for this test.",
+							"Use Find & Replace to replace spaces in filenames literally. Enter one press of the space bar in Find (not the word space or \\s), enter _ in Replace with, and turn on Replace all.",
+							"Click Try this example to load this rule immediately, then choose Try with sample filenames to preview how it handles single and consecutive spaces in filenames with zero file access required.",
 						],
 						steps: [
 							"Set Scope to Name so extensions remain unchanged.",
@@ -199,10 +199,10 @@ export const taskGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Choose hyphens or remove spaces entirely",
+						title: "Replace spaces with hyphens or remove spaces entirely",
 						body: [
-							"For hyphens, change Replace with to -. To remove ordinary spaces, leave Replace with empty. Neither setting changes the letter case or other punctuation.",
-							"Removing separators can make names harder to read: My Report becomes MyReport. Keep the distinction between replacing spaces and converting to snake_case; case conversion can also split words and change existing separators.",
+							"To replace spaces in filenames with hyphens, enter - in Replace with; to remove spaces completely, leave Replace with empty. Neither option alters letter casing or other punctuation.",
+							"When you remove spaces completely, names like My Report become MyReport, which can be harder to scan. Replacing spaces differs from snake_case conversion, which also splits words and rewrites existing separators.",
 						],
 						examples: [
 							{
@@ -218,10 +218,10 @@ export const taskGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Collapse repeated whitespace with regex",
+						title: "Collapse repeated spaces in filenames with regex",
 						body: [
-							"If you want several consecutive whitespace characters to become one separator, use Regex Replace instead of the literal rule: pattern \\s+, replacement _, flags g. It matches whitespace runs, including tabs where the filesystem permits them.",
-							"A leading or trailing run also becomes an underscore. To remove surrounding whitespace first, put a separate Regex Replace rule before it: pattern ^\\s+|\\s+$, empty replacement, flags g. This trimming step is optional and is not included in the basic example button.",
+							"To replace multiple consecutive spaces in filenames with a single separator, switch to Regex Replace: pattern \\s+, replacement _, flags g. It collapses runs of spaces and tabs cleanly.",
+							"Leading or trailing spaces also become underscores unless trimmed first. To remove spaces at the start or end beforehand, add an earlier Regex Replace rule: pattern ^\\s+|\\s+$, empty replacement, flags g.",
 						],
 						examples: [
 							{

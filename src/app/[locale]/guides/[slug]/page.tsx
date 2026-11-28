@@ -54,15 +54,11 @@ const GUIDE_FEATURE_ANCHOR: Record<string, string> = {
 	"replace-spaces-in-filenames": "/features#findReplace",
 };
 
-const GUIDE_LANDING_LINK: Record<string, "rename-pdf" | "rename-files"> = {
-	"batch-file-rename-basics": "rename-files",
-	"organize-photos-by-date-sequence": "rename-files",
-	"regex-batch-rename": "rename-pdf",
-	"sequence-file-numbering": "rename-files",
-	"organize-music-video-files": "rename-files",
-	"add-prefix-suffix-to-filenames": "rename-pdf",
-	"replace-spaces-in-filenames": "rename-pdf",
-};
+const PDF_RELATED_GUIDES = new Set([
+	"regex-batch-rename",
+	"add-prefix-suffix-to-filenames",
+	"replace-spaces-in-filenames",
+]);
 
 // All guides ship with the build; unknown slugs must not trigger runtime rendering.
 export const dynamicParams = false;
@@ -223,8 +219,9 @@ export default async function GuideDetailPage({ params }: Props) {
 	const recipe = getRecipeForGuide(slug);
 	const recipeLabel = copy.tryExample;
 	const relatedGuides = getRelatedGuides(guide, locale);
-	const landingSlug = GUIDE_LANDING_LINK[guide.slug] ?? "rename-files";
-	const relatedLanding = getLandingPage(landingSlug, locale);
+	const relatedPdfLanding = PDF_RELATED_GUIDES.has(guide.slug)
+		? getLandingPage("rename-pdf", locale)
+		: null;
 	const canonicalLocale = isIndexableGuideLocale(locale) ? locale : "en";
 	const url = `${SITE_URL}/${canonicalLocale}/guides/${guide.slug}`;
 	const primaryImage = getGuidePrimaryImage(guide);
@@ -518,13 +515,15 @@ export default async function GuideDetailPage({ params }: Props) {
 									>
 										{copy.pillarHomeLabel}
 									</Link>
-									<Link
-										href={`/${landingSlug}`}
-										prefetch={false}
-										className="text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
-									>
-										{relatedLanding.copy.breadcrumbLabel}
-									</Link>
+									{relatedPdfLanding && (
+										<Link
+											href="/rename-pdf"
+											prefetch={false}
+											className="text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+										>
+											{relatedPdfLanding.copy.breadcrumbLabel}
+										</Link>
+									)}
 									<Link
 										href={GUIDE_FEATURE_ANCHOR[guide.slug] ?? "/features"}
 										className="text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
@@ -591,10 +590,11 @@ export default async function GuideDetailPage({ params }: Props) {
 										</span>
 									</Link>
 									<Link
-										href="/"
+										href="/guides"
+										prefetch={false}
 										className="text-sm font-medium text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
 									>
-										{copy.pillarHomeLabel}
+										{copy.backToGuides}
 									</Link>
 								</div>
 							</div>

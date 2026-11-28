@@ -1,8 +1,11 @@
 import {
+	AlertTriangle,
 	ArrowRight,
 	ChevronDown,
 	ChevronRight,
 	Eye,
+	FileText,
+	Info,
 	Layers,
 	Shield,
 	Sparkles,
@@ -337,7 +340,11 @@ export async function SeoLandingPage({ slug, locale }: { slug: LandingSlug; loca
 							</p>
 						</div>
 
-						<div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+						<div
+							className={`mt-10 grid grid-cols-1 gap-5 ${
+								copy.quickMethods.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"
+							}`}
+						>
 							{copy.quickMethods.map((method) => (
 								<div
 									key={method.platform}
@@ -416,6 +423,87 @@ export async function SeoLandingPage({ slug, locale }: { slug: LandingSlug; loca
 					</div>
 				</section>
 
+				{/* ─── Naming Conventions Reference Table ────────────── */}
+				{copy.namingSection && (
+					<section
+						aria-labelledby="naming-conventions-heading"
+						className="border-t border-border/60 bg-muted/10"
+					>
+						<div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16 md:py-20">
+							<div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+								<div className="max-w-2xl">
+									<div className="flex items-center gap-2 text-sm text-muted-foreground">
+										<span className="inline-block h-2.5 w-2.5 rounded-full bg-amber-500" />
+										<span className="font-medium">{copy.namingSection.badge}</span>
+										<ChevronRight className="h-4 w-4" aria-hidden="true" />
+									</div>
+									<h2
+										id="naming-conventions-heading"
+										className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+									>
+										{copy.namingSection.title}
+									</h2>
+									<p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+										{copy.namingSection.desc}
+									</p>
+								</div>
+								<Link
+									href="/app"
+									prefetch={false}
+									className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-border bg-background px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:text-sm"
+								>
+									{copy.namingSection.ctaLabel}
+									<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+								</Link>
+							</div>
+
+							<div className="mt-8 overflow-x-auto rounded-2xl border border-border/70 bg-card shadow-xs">
+								<table className="w-full min-w-[600px] border-collapse text-left text-sm">
+									<thead>
+										<tr className="border-b border-border bg-muted/30">
+											<th className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+												{copy.namingSection.colUseCase}
+											</th>
+											<th className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+												{copy.namingSection.colPattern}
+											</th>
+											<th className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+												{copy.namingSection.colExample}
+											</th>
+										</tr>
+									</thead>
+									<tbody className="divide-y divide-border/60">
+										{copy.namingSection.rows.map((row) => (
+											<tr key={row.useCase} className="transition-colors hover:bg-muted/20">
+												<th
+													scope="row"
+													className="whitespace-nowrap px-5 py-3.5 font-medium text-foreground"
+												>
+													{row.useCase}
+												</th>
+												<td className="px-5 py-3.5 font-mono text-xs text-muted-foreground">
+													{row.pattern}
+												</td>
+												<td className="px-5 py-3.5 font-mono text-xs text-emerald-700 dark:text-emerald-400">
+													{row.example}
+												</td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+
+							<p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+								<Info
+									className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/80"
+									aria-hidden="true"
+								/>
+								<span>{copy.namingSection.safeCharsNote}</span>
+							</p>
+						</div>
+					</section>
+				)}
+
 				{/* ─── In-Depth Practical Workflows ──────────────────── */}
 				<section
 					aria-labelledby="workflows-heading"
@@ -490,11 +578,107 @@ export async function SeoLandingPage({ slug, locale }: { slug: LandingSlug; loca
 											))}
 										</div>
 									)}
+
+									{section.recipeId && copy.tryWorkflowInApp && (
+										<div className="mt-5">
+											<Link
+												href={`/app?recipe=${section.recipeId}&entry=${slug}`}
+												prefetch={false}
+												rel="nofollow"
+												className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:text-sm"
+											>
+												{copy.tryWorkflowInApp}
+												<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+											</Link>
+										</div>
+									)}
 								</div>
 							))}
 						</div>
 					</div>
 				</section>
+
+				{/* ─── Filename vs Title & Troubleshooting ───────────── */}
+				{copy.troubleshootingSection && (
+					<section
+						aria-labelledby="troubleshooting-heading"
+						className="border-t border-border/60 bg-background"
+					>
+						<div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16 md:py-20">
+							<div className="max-w-2xl">
+								<div className="flex items-center gap-2 text-sm text-muted-foreground">
+									<span className="inline-block h-2.5 w-2.5 rounded-full bg-cyan-500" />
+									<span className="font-medium">{copy.troubleshootingSection.badge}</span>
+									<ChevronRight className="h-4 w-4" aria-hidden="true" />
+								</div>
+								<h2
+									id="troubleshooting-heading"
+									className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+								>
+									{copy.troubleshootingSection.title}
+								</h2>
+								<p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+									{copy.troubleshootingSection.desc}
+								</p>
+							</div>
+
+							{/* Filename vs. PDF Document Title Callout */}
+							<div className="mt-8 rounded-2xl border border-border/80 bg-muted/25 p-6 sm:p-7">
+								<div className="flex items-center gap-2 text-base font-semibold text-foreground">
+									<FileText
+										className="h-4.5 w-4.5 text-blue-600 dark:text-blue-400"
+										aria-hidden="true"
+									/>
+									<h3>{copy.troubleshootingSection.filenameVsTitle.title}</h3>
+								</div>
+								<div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+									<div className="rounded-xl border border-border/70 bg-background p-4">
+										<p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+											{copy.troubleshootingSection.filenameVsTitle.filenameLabel}
+										</p>
+										<p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+											{copy.troubleshootingSection.filenameVsTitle.filenameDesc}
+										</p>
+									</div>
+									<div className="rounded-xl border border-border/70 bg-background p-4">
+										<p className="text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+											{copy.troubleshootingSection.filenameVsTitle.docTitleLabel}
+										</p>
+										<p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+											{copy.troubleshootingSection.filenameVsTitle.docTitleDesc}
+										</p>
+									</div>
+								</div>
+								<p className="mt-4 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+									{copy.troubleshootingSection.filenameVsTitle.tip}
+								</p>
+							</div>
+
+							{/* 4-Card Troubleshooting Grid */}
+							<div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+								{copy.troubleshootingSection.issues.map((issue) => (
+									<div
+										key={issue.problem}
+										className="flex flex-col gap-2 rounded-2xl border border-border/70 bg-card p-5"
+									>
+										<div className="flex items-start gap-2">
+											<AlertTriangle
+												className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400"
+												aria-hidden="true"
+											/>
+											<h3 className="text-sm font-semibold text-foreground sm:text-base">
+												{issue.problem}
+											</h3>
+										</div>
+										<p className="pl-6 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+											{issue.fix}
+										</p>
+									</div>
+								))}
+							</div>
+						</div>
+					</section>
+				)}
 
 				{/* ─── Related Workflows & Internal Links ────────────── */}
 				<section

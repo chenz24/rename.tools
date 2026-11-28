@@ -80,14 +80,14 @@ const baseGuides: BaseGuide[] = [
 				description:
 					"Learn the safest Rename.Tools workflow: test in sample mode, build a rule chain, check live diffs, resolve conflicts, and rename locally or export scripts.",
 				intro:
-					"Bulk renaming works best when you treat it like a reviewable change: import a small set, add one rule at a time, and only execute after the preview is clean.",
+					"A reliable local rename tutorial starts like a code review: import a small test set, add one rule chain step at a time, and run the local rename only after the preview is clean.",
 				categoryLabel: "Getting started",
 				sections: [
 					{
 						title: "Start in Sample Test Mode",
 						body: [
-							"Sample Test Mode is the safest way to learn the interface because it does not ask for file permissions and cannot change anything on disk. You paste or generate filenames, then test the same rules you would use on real files.",
-							"Start with IMG_0421.jpg and IMG_0422.jpg, one per line, to reproduce the screenshots and the next rule chain. Later, add documents and video filenames to check how your rules affect different names.",
+							"Sample Test Mode is the safest way to practice a local rename workflow because it never asks for file permissions and cannot touch disk. Paste or generate filenames, then test the exact rule chain you plan to run on real folders.",
+							"Start with IMG_0421.jpg and IMG_0422.jpg, one per line, to reproduce this rename tutorial and its screenshots. Later, mix in documents and video names to test how your rule chain behaves on varied inputs.",
 						],
 						image: {
 							src: "/guides/screenshots/samples-en.png",
@@ -155,10 +155,10 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Execute directly or export a script",
+						title: "Execute a local rename or export a script",
 						body: [
-							"In Chromium browsers, Rename.Tools can directly rename files selected through the File System Access API. In Firefox or Safari, or when you want a reviewable command-line workflow, export a script instead.",
-							"Script export is also useful for teams: one person can build and review the rename plan in the browser, then run the generated Bash or PowerShell script in a controlled folder.",
+							"In Chromium browsers, Rename.Tools runs a direct local rename through the File System Access API. In Firefox or Safari, or whenever you want a reviewable terminal workflow, export a rename script instead.",
+							"Script export also helps teams share a local rename plan: one person builds and reviews the rule chain in the browser, then runs the generated Bash or PowerShell script in a controlled folder.",
 						],
 						steps: [
 							"For real files, start with a small folder or a copied test folder.",
@@ -308,15 +308,15 @@ const baseGuides: BaseGuide[] = [
 				description:
 					"Organize camera and phone photos using real EXIF capture dates, event labels, and padded counters so albums sort chronologically everywhere.",
 				intro:
-					"Camera filenames are rarely meaningful. Choose a fixed event date or read each photo’s EXIF capture date, then add sequence numbers. The runnable example below uses a fixed date, not EXIF.",
+					"Camera filenames are rarely meaningful. To rename photos cleanly, choose a fixed event date or read each image’s EXIF capture date, then add padded sequence numbers. The runnable example below uses a fixed date, not EXIF.",
 				categoryLabel: "Photos",
 				sections: [
 					{
-						title: "Choose a stable photo naming pattern",
+						title: "Choose a stable pattern to rename photos",
 						body: [
-							"A good photo filename should still make sense after it leaves Rename.Tools. Put the date first, then a padded sequence number, then an optional place, client, event, or camera label.",
-							"Use four-digit years and two-digit months and days. That keeps alphabetical sorting aligned with time order in Finder, Explorer, cloud drives, NAS folders, and media backup tools.",
-							"Decide whether the name should describe when the photo was taken, where it belongs, or both. For personal albums, date plus location is usually enough. For client work, add the project or shoot name so exported files remain recognizable.",
+							"When you rename photos for long-term storage, every name should stay readable outside Rename.Tools. Put the capture date first, then a padded sequence number, then an optional place, client, event, or camera label.",
+							"Use four-digit years and two-digit months and days so your photo rename pattern keeps alphabetical sorting aligned with chronological order in Finder, Explorer, cloud drives, NAS folders, and backup tools.",
+							"Decide whether you want to rename photos by when they were shot, where they belong, or both. For personal albums, EXIF date plus location is usually enough; for client shoots, add the project name so exports stay recognizable.",
 						],
 						examples: [
 							{
@@ -330,11 +330,11 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Build the rule chain",
+						title: "Build the EXIF date photo rename rule chain",
 						body: [
 							"To enter a template below, click Add Text, paste the complete template including braces, then press Enter or Tab to apply it. It becomes draggable text and variable blocks; check the updated preview before continuing.",
-							"Use Find & Replace or Remove to strip camera prefixes when they do not carry useful meaning. Then use Sequence with padding so every file receives a predictable number.",
-							"For the fixed-date example, keep import order. The Sequence rule can also sort by filename or modified time before numbering. EXIF date is available in a naming template, but there is currently no EXIF-date sort option.",
+							"When you rename photos from cameras, use Find & Replace or Remove to strip generic prefixes like IMG_ or DSC_, or replace the whole name using Sequence with padding so every image receives a predictable number.",
+							"For the fixed-date example, keep import order. The Sequence rule can also sort by filename or modified time before numbering. EXIF date variables work inside any photo rename template, though EXIF-date sorting is not yet a separate sort option.",
 						],
 						image: {
 							src: "/guides/screenshots/photos-en.png",
@@ -352,21 +352,21 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "When EXIF metadata helps",
+						title: "When EXIF date metadata helps rename photos",
 						body: [
 							"Choose the date source deliberately: 2026-05-22 is text you enter; {exif.date} reads DateTimeOriginal, falling back to CreateDate; {date} is the current UTC date. File modified time is a separate property and may change when files are copied.",
-							"If EXIF is missing, the preview keeps {exif.date} literally. Separate those files and enter a known date or keep their existing names. Never silently replace an unknown capture date with today’s date.",
+							"If EXIF metadata is missing, the preview keeps {exif.date} literally. Separate those files and enter a known date or keep their existing names rather than substituting today’s date.",
 							"Renaming a RAW filename does not imply RAW metadata support. GPS variables produce coordinates, not city names; tokyo in this guide is a label you enter yourself.",
-							"If the photos include EXIF dates, load metadata and prefer EXIF date variables over today's date. This is useful when files were copied, downloaded, exported from a phone, or edited after they were taken.",
-							"EXIF is not guaranteed. Screenshots, social media exports, edited images, and some HEIC conversions may have missing or changed metadata. A known event label is a useful alternative when the capture date cannot be verified.",
-							"When EXIF dates differ from file modified times, trust the value that matches your organizing goal. For a vacation album, capture date is usually better. For a delivery folder, export date may be more useful.",
+							"Whenever camera images carry EXIF date tags, load metadata and rename photos with EXIF date variables instead of today's date—especially after copying, downloading, or exporting albums from a phone.",
+							"EXIF is not guaranteed. Screenshots, social media exports, edited images, and some HEIC conversions may lack capture date metadata, so a known event label works better when the original date cannot be verified.",
+							"When EXIF date tags differ from file modified times, pick whichever matches your album goal: capture date for travel memories, or export date for client delivery folders.",
 						],
 					},
 					{
-						title: "Quality check before renaming photos",
+						title: "Quality check before you rename photos",
 						body: [
-							"Before execution, scan the first few and last few preview rows. This catches sorting mistakes, especially when filenames include numbers with different lengths.",
-							"If the preview includes non-photo files, stop and filter the list. Mixing photos, documents, and videos in one sequence can create technically valid names that are not useful later.",
+							"Before executing a photo rename batch, scan the first few and last few preview rows to catch sorting mistakes, especially when camera filenames have numbers of different lengths.",
+							"If the preview includes non-photo files, stop and filter the list before you rename photos—mixing documents and videos into one photo sequence produces valid but confusing names.",
 						],
 						steps: [
 							"Confirm every target name begins with the intended date.",
@@ -519,15 +519,15 @@ const baseGuides: BaseGuide[] = [
 				description:
 					"Practical JavaScript regex patterns with capture groups ($1, $2) and flags for stripping brackets, reordering dates, and restructuring complex filenames.",
 				intro:
-					"Regex is the most powerful rename rule when filenames share a pattern. Use it when simple find and replace cannot describe the change precisely.",
+					"A regex file renamer gives you surgical control when filenames share a repeating structure. Use regex rename rules whenever simple find and replace cannot express the transformation precisely.",
 				categoryLabel: "Patterns",
 				sections: [
 					{
-						title: "Start with one clear pattern",
+						title: "Start with one clear regex rename pattern",
 						body: [
-							"Regex works best when filenames are consistent. Match only the part you intend to change, and keep the replacement readable. A narrow pattern is easier to review than a clever pattern that tries to solve every filename at once.",
-							"Use capture groups when you need to keep useful parts and rearrange them in a new order. In Rename.Tools, the replacement can use $1, $2, and later groups to put captured pieces back into the new name.",
-							"Before writing the regex, describe the filename in plain language: where is the date, where is the title, where is the episode code, and which parts should be deleted. That description often becomes the pattern.",
+							"Regex rename rules work best when filenames follow a consistent structure. Match only the part you intend to change and keep the replacement readable—a narrow regex pattern is far easier to review than one trying to solve every filename at once.",
+							"Use capture groups in your regex file renamer rule to keep useful pieces and rearrange them in a new order. In Rename.Tools, replacements reference $1, $2, and later capture groups to rebuild each filename cleanly.",
+							"Before writing a regex rename pattern, describe the filename in plain language: where is the date, where is the title, where is the episode code, and which parts should be deleted. That outline directly translates into capture groups.",
 						],
 						examples: [
 							{
@@ -543,10 +543,10 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Useful regex rename patterns",
+						title: "Useful regex rename patterns & capture groups",
 						body: [
-							"These patterns are good starting points. Preview them on a small file set before applying them to a folder with thousands of files. If one pattern feels fragile, split the workflow into a regex rule plus a simple Find & Replace cleanup rule.",
-							"Keep the Flags field intentional. Use i for case-insensitive matching, g when you want every occurrence replaced, and avoid m unless you are working with multi-line text pasted into filenames.",
+							"These regex rename patterns are practical starting points for any regex file renamer workflow. Preview them on a small set before applying them to thousands of files, and split fragile rules into a regex rule plus a simple Find & Replace step.",
+							"Keep regex flags intentional: use i for case-insensitive matching, g when you want every match replaced, and avoid m unless you are handling multi-line text.",
 						],
 						image: {
 							src: "/guides/screenshots/regex-en.png",
@@ -564,18 +564,18 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Keep regex safe",
+						title: "Keep regex rename rules safe",
 						body: [
-							"Avoid overly broad patterns like .* unless you really mean to replace everything. If a replacement produces empty names, duplicate names, or removes more text than expected, stop and narrow the match.",
-							"When the regex rule is hard to reason about, split the workflow into two or three simpler rules. The preview will be easier to audit, and future you will understand the preset more quickly.",
-							"Regex does not need to be the first rule. Often the clearest workflow is to clean obvious text with Find & Replace, use regex for the structural transformation, then apply Case/Style or Sequence as the final polish.",
+							"Avoid overly broad regex rename patterns like .* unless you truly mean to replace everything. If a replacement produces empty names, duplicate names, or deletes too much text, stop and narrow the match.",
+							"When a regex file renamer rule feels hard to reason about, split the job into two or three simpler steps so the live preview stays easy to audit and reuse.",
+							"Regex rename does not need to come first: often the clearest chain cleans obvious text with Find & Replace, uses capture groups for the structural move, and finishes with Case/Style or Sequence.",
 						],
 					},
 					{
-						title: "Debug a pattern with the preview",
+						title: "Debug regex capture groups with the live preview",
 						body: [
-							"When a regex does not work, do not immediately make it more complex. First check whether the pattern is matching the right text at all. A good debugging trick is to replace with a visible marker such as MATCH_$1 so you can see what was captured.",
-							"Then restore the real replacement once the captured groups are correct. This workflow is slower for one filename, but much faster for a folder with hundreds of files.",
+							"When a regex rename rule does not match as expected, do not make it more complex right away. Replace with a visible marker like MATCH_$1 first so the regex file renamer preview shows exactly what each capture group matched.",
+							"Restore the real replacement once the capture groups look right. Testing with markers takes seconds on a few sample names and prevents errors across hundreds of files.",
 						],
 						steps: [
 							"Test the regex on three to five representative filenames first.",
@@ -728,16 +728,16 @@ const baseGuides: BaseGuide[] = [
 				description:
 					"Create sortable numbered filenames with zero padding, natural sorting, per-folder counters, and original number preservation.",
 				intro:
-					"Sequence numbers are simple, but the setup matters. Padding, sort order, and scope determine whether names stay stable after export, upload, or archive.",
+					"Sequential numbering looks simple, yet zero padding, sort order, and scope decide whether your numbered filenames stay properly ordered after export, upload, or archiving.",
 				categoryLabel: "Numbering",
 				sections: [
 					{
-						title: "Use padding for reliable sorting",
+						title: "Use zero padding for sortable numbered filenames",
 						body: [
 							"To enter a template below, click Add Text, paste the complete template including braces, then press Enter or Tab to apply it. It becomes draggable text and variable blocks; check the updated preview before continuing.",
-							"Without padding, file managers may sort 10 before 2. Padding fixes that by making every number the same width, so alphabetical sorting matches numeric order.",
-							"Use 2 digits for small albums, 3 digits for hundreds of files, and 4 digits when the folder may grow over time. Choosing one extra digit is usually harmless; choosing too few can create a messy rename later.",
-							"Padding is especially important when files will be uploaded to cloud drives, shared with clients, imported into editing software, or archived in systems that use simple alphabetical ordering.",
+							"Without zero padding, many file managers sort 10 before 2. Zero padding gives every counter in your sequential numbering the same digit width so alphabetical sorting matches true numeric order.",
+							"Choose 2-digit zero padding for small folders, 3 digits (001, 002) for hundreds of files, and 4 digits for archives that keep growing. One extra digit rarely hurts; too few forces another file numbering pass later.",
+							"Consistent zero padding matters most when numbered filenames are uploaded to cloud drives, delivered to clients, imported into video editors, or stored on systems that sort alphabetically.",
 						],
 						image: {
 							src: "/guides/screenshots/sequence-en.png",
@@ -753,10 +753,10 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Choose the right sequence scope",
+						title: "Choose the right file numbering scope",
 						body: [
-							"Global numbering is best when the full batch should be one ordered set. Per-folder numbering is better for albums, chapters, exports, or client folders that should each start at 001.",
-							"Per-extension and per-category scopes are useful when one folder contains different file types. For example, screenshots and videos can each get their own numbering without being mixed into the same sequence.",
+							"Global sequential numbering treats the entire batch as one ordered list. Per-folder file numbering resets each album, chapter, or client folder cleanly back to 001.",
+							"Per-extension and per-category scopes keep mixed folders clean—images, videos, and documents each receive independent numbered filenames instead of sharing one counter.",
 						],
 						steps: [
 							"Use global scope for one album or one export batch.",
@@ -767,10 +767,10 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Combine sequences with templates",
+						title: "Combine sequential numbering with naming templates",
 						body: [
-							"A sequence rule can do more than add a number. Combine {n}, {name}, dates, folder names, or metadata variables to create names that are structured but still readable.",
-							"Templates are strongest when the stable sorting part comes first. A pattern like {date}_{n}_{name} sorts by date first, then by sequence. A pattern like {name}_{n}_{date} may be more readable, but it will group by original name instead.",
+							"File numbering can do more than append digits: combine {n}, {name}, dates, folder names, or metadata variables to generate structured, readable numbered filenames.",
+							"Templates sort cleanest when the stable key comes first. A pattern like {date}_{n}_{name} sorts by date and sequential numbering first, whereas {name}_{n}_{date} groups by the original name.",
 						],
 						examples: [
 							{
@@ -781,10 +781,10 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Preserve numbers when the original order matters",
+						title: "Preserve existing numbers with zero padding",
 						body: [
-							"Some files already contain useful numbers: scanned pages, exported frames, chapter files, or camera burst shots. In those cases, you may not want to generate a new sequence from import order.",
-							"Use Preserve original numbers when the number inside the filename is already the source of truth. Rename.Tools can extract that number, pad it consistently, and keep the relationship between old and new names clear.",
+							"Scanned pages, exported frames, chapters, and burst photos already contain meaningful numbers. In those cases, overwrite-style sequential numbering from import order can break the original sequence.",
+							"Turn on Preserve original numbers when existing digits are the source of truth: Rename.Tools extracts each number and applies uniform zero padding so your numbered filenames stay traceable.",
 						],
 						steps: [
 							"Enable Preserve original numbers in the Sequence rule.",
@@ -802,10 +802,10 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Decide the order before you number",
+						title: "Choose sort order before sequential numbering",
 						body: [
-							"Sequence numbering is only as good as the order behind it. Import order can be convenient, but it is not always stable across browsers, folders, or operating systems.",
-							"For predictable results, choose the sort order intentionally before numbering. Name sorting works well for camera files, modified time can work for documents, and extension sorting is useful when you are numbering each file type separately.",
+							"File numbering is only as reliable as the sort order behind it. Raw import order varies across browsers, folders, and operating systems.",
+							"Set the sort order deliberately before sequential numbering: natural name sorting fits camera sets, modified time fits sequential document exports, and extension sorting helps when numbering each type separately.",
 						],
 						steps: [
 							"Use Sort before numbering when imported order is not meaningful.",
@@ -938,15 +938,15 @@ const baseGuides: BaseGuide[] = [
 				description:
 					"Format music libraries with audio metadata tags (artist, track, title) and standardize TV show episodes for media servers using regex or TMDb.",
 				intro:
-					"Media files often arrive with noisy release names. Rename.Tools can turn them into predictable names for players, media servers, and shared folders.",
+					"Downloaded music files and TV episodes often carry messy release tags. Use audio tags, regex, or TMDb matching to rename TV episodes and organize MP3/FLAC libraries cleanly for players and media servers.",
 				categoryLabel: "Media",
 				sections: [
 					{
-						title: "Music library naming",
+						title: "Rename MP3 and FLAC music files by audio tags",
 						body: [
-							"For albums, filenames should preserve track order and remain readable outside the music player. If tags are available, load metadata and use artist, title, album, or track variables.",
-							"A practical music pattern is track number first, then artist, then title. It sorts correctly in folders and still makes sense when files are copied to a USB drive, phone, DJ library, or media server.",
-							"If your files do not have reliable tags, start with the existing filename and use Sequence for track order. You can still clean separators and casing without depending on metadata.",
+							"Well-named music files preserve album track order and stay readable outside any player. When your MP3 or FLAC files have clean audio tags, load metadata and build names from artist, title, album, and track variables.",
+							"A dependable pattern for music files puts track number first, followed by artist and song title—keeping albums sorted properly on USB drives, phones, DJ folders, and media servers.",
+							"If your music files lack reliable audio tags, keep the existing name and pair Sequence numbering with separator and case cleanup instead of relying on metadata.",
 						],
 						steps: [
 							"Import one album at a time when track order matters.",
@@ -970,11 +970,11 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Video and episode cleanup",
+						title: "Rename TV episodes (S01E01) for Plex & Jellyfin",
 						body: [
-							"Video files often include dots, quality tags, release group names, and inconsistent episode casing. Use regex to extract the show and episode code, then clean separators with find and replace.",
-							"When you have a TMDb API key, use the media scraper to match episodes and bring in better titles before generating final names. If you do not want to use TMDb, you can still standardize S01E03-style filenames with regex alone.",
-							"For media servers, consistency matters more than clever wording. Choose one pattern for a library and reuse it across seasons.",
+							"TV episodes often arrive with dots, resolution tags, release groups, and inconsistent casing. Use regex to extract the show title and S01E03 episode code, then clean dots with Find & Replace.",
+							"With a TMDb API key, you can match TV episodes and pull official episode titles automatically; without TMDb, a regex chain alone still lets you rename TV episodes into clean S01E01 filenames.",
+							"Media servers like Plex, Emby, and Jellyfin value consistency above all: pick one pattern to rename TV episodes and reuse it across every season.",
 						],
 						image: {
 							src: "/guides/screenshots/media-en.png",
@@ -1005,10 +1005,10 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Handle subtitles and extras separately",
+						title: "Handle TV episode subtitles and extras separately",
 						body: [
-							"Subtitle files need to keep the same base name as the video file so players can auto-detect them. Do not run a video-only cleanup on .srt or .ass files unless the resulting base names still match.",
-							"Extras such as trailers, interviews, samples, and behind-the-scenes clips should usually be filtered into a separate batch. They often do not follow the same S01E03 pattern as episodes.",
+							"Subtitle files (.srt, .ass) must keep the exact base name as their matching TV episodes so players auto-load them. Only run matching rename rules on subtitles when the output base names stay aligned.",
+							"Extras such as trailers, interviews, and behind-the-scenes clips rarely follow S01E03 episode numbering, so filter them into a separate batch before you rename TV episodes.",
 						],
 						steps: [
 							"Filter video files and subtitle files separately when their naming rules differ.",
