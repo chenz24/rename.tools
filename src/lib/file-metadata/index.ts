@@ -1,4 +1,4 @@
-import { extractImageMetadata, isImageFile } from "./image";
+import { extractImageMetadata, isImageFile, isValidGps } from "./image";
 import { extractMediaMetadata, isMediaFile } from "./media";
 import type { FileMetadata } from "./types";
 
@@ -97,7 +97,7 @@ export function resolveMetadataVariable(
 			return `${metadata.focalLength}mm`;
 		}
 		case "exif.gps": {
-			if (metadata.kind !== "image" || !metadata.gps) return null;
+			if (metadata.kind !== "image" || !isValidGps(metadata.gps)) return null;
 			return `${metadata.gps.latitude.toFixed(4)}_${metadata.gps.longitude.toFixed(4)}`;
 		}
 

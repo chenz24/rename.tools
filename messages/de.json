@@ -670,7 +670,7 @@
 			},
 			"customJs": {
 				"code": "Code",
-				"hint": "Definieren Sie die rename(options)-Funktion, geben Sie den neuen Dateinamen zurück",
+				"hint": "Bearbeiten Sie options.value in rename(options) und geben Sie den Ersatztext für den gewählten Bereich zurück.",
 				"insertExample": "Beispiel einfügen",
 				"cancel": "Abbrechen",
 				"confirm": "Bestätigen",

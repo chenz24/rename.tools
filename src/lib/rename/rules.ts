@@ -450,10 +450,12 @@ export function createCustomJsOptions(
 	ext: string,
 	index: number,
 	context: RuleContext,
+	value = name,
 ): CustomJsOptions {
 	const normalizedExt = ext.startsWith(".") ? ext.slice(1) : ext;
 	const suffix = normalizedExt ? `.${normalizedExt}` : "";
 	return {
+		value,
 		name,
 		ext: normalizedExt,
 		fullName: suffix ? `${name}${suffix}` : name,
@@ -747,7 +749,7 @@ export async function computePreviewAsync(
 									baseName: scope === "extension" ? (file.scrapedBaseName ?? file.baseName) : value,
 									extension: scope === "extension" ? value : file.extension,
 								};
-					const options = createCustomJsOptions(baseName, extension, index, context);
+					const options = createCustomJsOptions(baseName, extension, index, context, value);
 					const result = await sandbox.run(rc.config.code, options);
 					if (result.success) value = result.result;
 					else {

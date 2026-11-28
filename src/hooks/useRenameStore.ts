@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { FileMetadata, MetadataLoadState } from "@/lib/file-metadata/types";
+import { upgradeCustomJsPresetRule } from "@/lib/rename/custom-js-template";
 import {
 	canMove,
 	entryKey,
@@ -386,17 +387,21 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 	let importQueue = Promise.resolve();
 	let previewTimer: ReturnType<typeof setTimeout> | null = null;
 
-	const queueSandboxedPreview = () => {
-		const snapshot = get();
-		const needsSandbox =
-			hasEnabledCustomJsRule(snapshot.rules) && snapshot.filteredFiles.some((f) => f.selected);
-		const generation = ++previewGeneration;
+	const cancelSandboxedPreview = () => {
+		previewGeneration++;
 		previewController?.abort();
-
 		if (previewTimer) {
 			clearTimeout(previewTimer);
 			previewTimer = null;
 		}
+	};
+
+	const queueSandboxedPreview = () => {
+		cancelSandboxedPreview();
+		const generation = previewGeneration;
+		const snapshot = get();
+		const needsSandbox =
+			hasEnabledCustomJsRule(snapshot.rules) && snapshot.filteredFiles.some((f) => f.selected);
 
 		if (!needsSandbox) {
 			set({ isPreviewComputing: false });
@@ -438,8 +443,8 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 		| Partial<RenameState>
 		| ((state: RenameState) => RenameState | Partial<RenameState>);
 
-	const setAndQueuePreview = (updater: StoreUpdate, allowDuringExecution = false) => {
-		if (get().isExecuting && !allowDuringExecution) return;
+	const setAndQueuePreview = (updater: StoreUpdate) => {
+		if (get().isExecuting) return;
 		set(updater);
 		queueSandboxedPreview();
 	};
@@ -462,9 +467,11 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 			entries = undo ? [...history.entries].reverse() : history.entries;
 		}
 		if (!entries.length) return;
+		cancelSandboxedPreview();
 		importGeneration++;
 		set({
 			isExecuting: true,
+			isPreviewComputing: false,
 			_abortExecution: false,
 			needsUserActivation: false,
 			executionLog: [],
@@ -773,7 +780,7 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 				const newRules: RenameRule[] = configs.map((rc) => ({
 					id: genId(),
 					enabled: true,
-					ruleConfig: rc,
+					ruleConfig: upgradeCustomJsPresetRule(rc),
 				}));
 				const rules = [...state.rules, ...newRules];
 				// A preset sets scope only on an empty chain; existing work keeps its scope.
@@ -853,13 +860,17 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 
 		// ── Metadata ──
 
-		updateFileMetadata: (id, metadata, state_arg, _error?) =>
-			setAndQueuePreview((state) => {
-				const files = state.files.map((f) =>
-					f.id === id ? { ...f, metadata: metadata ?? f.metadata, metadataState: state_arg } : f,
+		updateFileMetadata: (id, metadata, metadataState) => {
+			set((state) => {
+				const files = state.files.map((file) =>
+					file.id === id ? { ...file, metadata: metadata ?? file.metadata, metadataState } : file,
 				);
+				// runBatch recomputes the preview from the latest files when it finishes.
+				if (state.isExecuting) return { files };
 				return { files, ...recomputeDerived({ ...state, files }) };
-			}, true),
+			});
+			if (!get().isExecuting) queueSandboxedPreview();
+		},
 
 		// ── Filter actions ──
 
@@ -921,10 +932,14 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 			}),
 
 		resetAutoFix: () =>
-			set((state) => ({
-				preview: state._basePreview,
-				hasAutoFix: false,
-			})),
+			set((state) =>
+				state.isExecuting
+					? state
+					: {
+							preview: state._basePreview,
+							hasAutoFix: false,
+						},
+			),
 
 		execute: () => runBatch("execute"),
 		undo: () => runBatch("undo"),

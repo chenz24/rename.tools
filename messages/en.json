@@ -670,7 +670,7 @@
 			},
 			"customJs": {
 				"code": "Code",
-				"hint": "Define rename(options) function, return new filename",
+				"hint": "In rename(options), edit options.value and return the replacement text for the selected scope.",
 				"insertExample": "Insert Example",
 				"cancel": "Cancel",
 				"confirm": "Confirm",

@@ -686,7 +686,7 @@
 					"conditionalPrefix": "条件付きプレフィックス",
 					"useModifiedTime": "更新時刻を使用"
 				},
-				"hint": "rename(options) 関数を定義し、新しいファイル名を返します"
+				"hint": "rename(options) で options.value を加工し、選択した範囲の置換テキストを返します。"
 			},
 			"removeCleanup": {
 				"mode": "モード",

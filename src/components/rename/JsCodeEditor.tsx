@@ -36,6 +36,12 @@ const renameCompletions: Completion[] = [
 		detail: "object",
 	},
 	{
+		label: "options.value",
+		type: "property",
+		info: "Current text in the selected scope (name, extension, or full filename)",
+		detail: "string",
+	},
+	{
 		label: "options.name",
 		type: "property",
 		info: "Filename without extension",
@@ -73,69 +79,69 @@ const renameCompletions: Completion[] = [
 	},
 	// Destructuring pattern
 	{
-		label: "const { name, ext, index } = options;",
+		label: "const { value, name, ext, index } = options;",
 		type: "text",
 		info: "Destructure common options",
 		detail: "pattern",
 	},
 	{
-		label: "const { name, ext, fullName, index, size, modifiedTime } = options;",
+		label: "const { value, name, ext, fullName, index, size, modifiedTime } = options;",
 		type: "text",
 		info: "Destructure all options",
 		detail: "pattern",
 	},
 	// Function template
 	{
-		label: "function rename(options) {\n  const { name } = options;\n  return name;\n}",
+		label: "function rename(options) {\n  return options.value;\n}",
 		type: "text",
 		info: "Basic rename function template",
 		detail: "template",
 	},
 	// Common string methods
 	{
-		label: "options.name.replace(",
+		label: "options.value.replace(",
 		type: "method",
 		info: "Replace part of the filename",
 		detail: "(search, replace) => string",
 	},
 	{
-		label: "options.name.slice(",
+		label: "options.value.slice(",
 		type: "method",
 		info: "Extract part of the filename",
 		detail: "(start, end?) => string",
 	},
 	{
-		label: "options.name.toLowerCase()",
+		label: "options.value.toLowerCase()",
 		type: "method",
 		info: "Convert to lowercase",
 		detail: "() => string",
 	},
 	{
-		label: "options.name.toUpperCase()",
+		label: "options.value.toUpperCase()",
 		type: "method",
 		info: "Convert to uppercase",
 		detail: "() => string",
 	},
 	{
-		label: "options.name.trim()",
+		label: "options.value.trim()",
 		type: "method",
 		info: "Remove whitespace from both ends",
 		detail: "() => string",
 	},
 	{
-		label: "options.name.split(",
+		label: "options.value.split(",
 		type: "method",
 		info: "Split filename into array",
 		detail: "(separator) => string[]",
 	},
 	{
-		label: "options.name.match(",
+		label: "options.value.match(",
 		type: "method",
 		info: "Match against regex pattern",
 		detail: "(regex) => string[] | null",
 	},
 	{
-		label: "options.name.padStart(",
+		label: "options.value.padStart(",
 		type: "method",
 		info: "Pad the start of string",
 		detail: "(length, char) => string",

@@ -77,6 +77,75 @@ describe("Execution and history", () => {
 		});
 	});
 
+	it("keeps the confirmed Auto-Fix preview while metadata arrives and recomputes after cancellation", async () => {
+		const [a, b] = await importFiles("a.jpg", "b.jpg");
+		let finishMove!: () => void;
+		a.move.mockImplementationOnce(
+			() =>
+				new Promise<void>((resolve) => {
+					finishMove = resolve;
+				}),
+		);
+		state().addRulesFromTemplate([regex("^[ab]$", "photo")]);
+		state().applyAutoFix();
+		const confirmed = state().preview;
+		const batch = state().execute();
+		try {
+			const id = state().files[0].id;
+			state().updateFileMetadata(id, null, "loading");
+			state().updateFileMetadata(id, { kind: "image", cameraMake: "Canon" }, "loaded");
+			expect(state().preview).toBe(confirmed);
+			expect(state().hasAutoFix).toBe(true);
+			expect(state().isPreviewComputing).toBe(false);
+		} finally {
+			state().cancelExecution();
+			finishMove();
+			await batch;
+		}
+		expect(a.move).toHaveBeenCalledWith(confirmed[0].newName);
+		expect(b.move).not.toHaveBeenCalled();
+		expect(state().filteredFiles[0]).toMatchObject({
+			name: confirmed[0].newName,
+			metadata: { cameraMake: "Canon" },
+			metadataState: "loaded",
+		});
+		expect(state().preview).not.toBe(confirmed);
+		expect(state().hasMetadata).toBe(true);
+	});
+
+	it.each([
+		"undo",
+		"redo",
+	] as const)("defers a queued JS preview and metadata updates during %s", async (mode) => {
+		const [file] = await importFiles("a.jpg");
+		state().addRulesFromTemplate([prefix]);
+		await state().execute();
+		if (mode === "redo") await state().undo();
+		vi.useFakeTimers();
+		state().addRule("customJs");
+		expect(state().isPreviewComputing).toBe(true);
+		const preview = state().preview;
+		let finishMove!: () => void;
+		file.move.mockImplementationOnce(
+			() =>
+				new Promise<void>((resolve) => {
+					finishMove = resolve;
+				}),
+		);
+		const batch = state()[mode]();
+		try {
+			state().updateFileMetadata(state().files[0].id, { kind: "image", iso: 100 }, "loaded");
+			await vi.advanceTimersByTimeAsync(200);
+			expect(state().preview).toBe(preview);
+			expect(state().isPreviewComputing).toBe(false);
+		} finally {
+			finishMove();
+			await batch;
+			state().clearRules();
+		}
+		expect(state().filteredFiles[0].metadata).toMatchObject({ iso: 100 });
+	});
+
 	it("rechecks selection after auto-fix and never calls move on the deselected handle", async () => {
 		const handles = await importFiles("a.jpg", "b.jpg", "photo (1).jpg");
 		state().addRulesFromTemplate([regex("^[ab]$", "photo")]);

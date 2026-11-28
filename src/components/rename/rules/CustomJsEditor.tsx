@@ -32,40 +32,40 @@ const JS_EXAMPLES = [
 	{
 		key: "datePrefix",
 		code: `function rename(options) {
-  const { name } = options;
+  const { value } = options;
   // Add date prefix YYYY-MM-DD
   const date = new Date().toISOString().slice(0, 10);
-  return date + "_" + name;
+  return date + "_" + value;
 }`,
 	},
 	{
 		key: "sequenceNumber",
 		code: `function rename(options) {
-  const { name, index } = options;
+  const { value, index } = options;
   // Format sequence as 001, 002, ...
   const num = String(index + 1).padStart(3, '0');
-  return num + "_" + name;
+  return num + "_" + value;
 }`,
 	},
 	{
 		key: "extractNumbers",
 		code: `function rename(options) {
-  const { name } = options;
+  const { value } = options;
   // Extract numbers and pad with zeros
-  const match = name.match(/\\d+/);
+  const match = value.match(/\\d+/);
   if (match) {
     const num = String(parseInt(match[0])).padStart(4, '0');
-    return name.replace(/\\d+/, num);
+    return value.replace(/\\d+/, num);
   }
-  return name;
+  return value;
 }`,
 	},
 	{
 		key: "cleanupName",
 		code: `function rename(options) {
-  const { name } = options;
+  const { value } = options;
   // Remove special chars, replace spaces
-  return name
+  return value
     .replace(/[^a-zA-Z0-9\\u4e00-\\u9fa5\\s_-]/g, '')
     .replace(/\\s+/g, '_')
     .toLowerCase();
@@ -74,26 +74,26 @@ const JS_EXAMPLES = [
 	{
 		key: "conditionalPrefix",
 		code: `function rename(options) {
-  const { name, ext } = options;
+  const { value, ext } = options;
   // Add prefix based on file type
   if (['jpg', 'png', 'gif'].includes(ext)) {
-    return 'img_' + name;
+    return 'img_' + value;
   } else if (['mp4', 'mov', 'avi'].includes(ext)) {
-    return 'vid_' + name;
+    return 'vid_' + value;
   }
-  return name;
+  return value;
 }`,
 	},
 	{
 		key: "useModifiedTime",
 		code: `function rename(options) {
-  const { name, modifiedTime } = options;
+  const { value, modifiedTime } = options;
   // Add file modified date as prefix
   if (modifiedTime) {
     const date = new Date(modifiedTime).toISOString().slice(0, 10);
-    return date + "_" + name;
+    return date + "_" + value;
   }
-  return name;
+  return value;
 }`,
 	},
 ] as const;
@@ -231,12 +231,13 @@ export function CustomJsEditor({ ruleId, config, onChange }: CustomJsEditorProps
 函数模板：
 
 function rename(options) {
-  const { name, ext, fullName, index, size, modifiedTime } = options;
+  const { value, name, ext, fullName, index, size, modifiedTime } = options;
   // your code here
-  return name;
+  return value;
 }
 
 参数说明：
+- value: 当前作用域的待改文本（名称、扩展名或完整文件名）
 - name: 文件名（不含扩展名）
 - ext: 扩展名（不含点，如 "jpg"）
 - fullName: 完整文件名
@@ -244,7 +245,7 @@ function rename(options) {
 - size: 文件大小（字节）
 - modifiedTime: 修改时间戳
 
-返回值：新文件名（字符串类型）`
+返回值：当前作用域的替换文本（字符串类型）`
 			: `I am bulk renaming files with JavaScript. Please complete the rename function below based on my requirements.
 
 Goal: <describe what you want to rename>
@@ -253,12 +254,13 @@ Example: <turn abc.txt into 001_abc.txt>
 Template function:
 
 function rename(options) {
-  const { name, ext, fullName, index, size, modifiedTime } = options;
+  const { value, name, ext, fullName, index, size, modifiedTime } = options;
   // your code here
-  return name;
+  return value;
 }
 
 Parameters:
+- value: text being edited in the selected scope (name, extension, or full filename)
 - name: filename without extension
 - ext: extension without dot (e.g. "jpg")
 - fullName: full filename with extension
@@ -266,7 +268,7 @@ Parameters:
 - size: file size in bytes
 - modifiedTime: last modified timestamp (ms)
 
-Return: new filename (string)`;
+Return: replacement text for the selected scope (string)`;
 
 	return (
 		<>

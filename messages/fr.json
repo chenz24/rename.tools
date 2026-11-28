@@ -670,7 +670,7 @@
 			},
 			"customJs": {
 				"code": "Code",
-				"hint": "Définissez la fonction rename(options), retournez le nouveau nom de fichier",
+				"hint": "Dans rename(options), modifiez options.value et renvoyez le texte de remplacement pour la portée choisie.",
 				"insertExample": "Insérer un Exemple",
 				"cancel": "Annuler",
 				"confirm": "Confirmer",

@@ -1,7 +1,7 @@
 export const SANDBOX_WORKER_SOURCE = String.raw`
 self.onmessage = function (e) {
 	const { code, options } = e.data;
-	const fallbackName = options?.name || "";
+	const fallbackName = options?.value ?? options?.name ?? "";
 
 	try {
 		const frozenOptions = Object.freeze({ ...options });
@@ -32,7 +32,7 @@ self.onmessage = function (e) {
 			'if (typeof rename === "function") {',
 			"return rename(options);",
 			"}",
-			"return options.name;",
+			"return options.value ?? options.name;",
 			"})();",
 		].join("\n");
 		const fn = new Function("options", ...blockedGlobalNames, body);
