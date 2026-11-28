@@ -670,7 +670,7 @@
 			},
 			"customJs": {
 				"code": "代码",
-				"hint": "定义 rename(options) 函数，返回新文件名",
+				"hint": "在 rename(options) 中处理 options.value，返回当前作用域的替换文本。",
 				"insertExample": "插入示例",
 				"cancel": "取消",
 				"confirm": "确定",

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { isValidGps } from "@/lib/file-metadata/image";
 import type { FileMetadata, ImageMetadata, MediaMetadata } from "@/lib/file-metadata/types";
 
 interface Props {
@@ -70,11 +71,11 @@ function ImageMetadataView({ data }: { data: ImageMetadata }) {
 	if (data.focalLength) {
 		rows.push({ icon: Focus, label: t("focal"), value: `${data.focalLength}mm` });
 	}
-	if (data.gps) {
+	if (isValidGps(data.gps)) {
 		rows.push({
 			icon: MapPin,
 			label: "GPS",
-			value: `${Number(data.gps.latitude).toFixed(4)}, ${Number(data.gps.longitude).toFixed(4)}`,
+			value: `${data.gps.latitude.toFixed(4)}, ${data.gps.longitude.toFixed(4)}`,
 		});
 	}
 

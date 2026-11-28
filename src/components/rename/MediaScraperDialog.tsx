@@ -12,7 +12,7 @@ import {
 	X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -66,23 +66,27 @@ export function MediaScraperDialog({
 	const [customTemplate, setCustomTemplate] = useState("");
 	const [templateMode, setTemplateMode] = useState<"preset" | "custom">("preset");
 
-	// Parse files when dialog opens
+	// Keep one input snapshot for group selection, pending requests and episode matching.
+	const sessionFiles = useRef<FileEntry[] | null>(null);
 	useEffect(() => {
-		if (open) {
+		if (open && !sessionFiles.current) {
+			sessionFiles.current = files;
 			scraper.startParsing(files);
 			setSearched(false);
 			setStep("groups");
-		} else {
+		} else if (!open && sessionFiles.current) {
+			sessionFiles.current = null;
 			scraper.reset();
 			setEditingGroup(null);
 		}
 	}, [open, files, scraper.startParsing, scraper.reset]);
 
 	const handleSearch = useCallback(async () => {
+		if (!sessionFiles.current) return;
 		setStep("matching");
 		try {
 			if (searched) {
-				await scraper.fetchMatches(files, apiKey);
+				await scraper.fetchMatches(sessionFiles.current, apiKey);
 				setStep("results");
 			} else {
 				await scraper.startSearching(apiKey);
@@ -92,7 +96,7 @@ export function MediaScraperDialog({
 		} catch {
 			// Error is handled by scraper.error
 		}
-	}, [apiKey, files, scraper, searched]);
+	}, [apiKey, scraper, searched]);
 
 	const handleRetry = useCallback(() => {
 		setStep("groups");

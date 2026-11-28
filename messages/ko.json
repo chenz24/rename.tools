@@ -670,7 +670,7 @@
 			},
 			"customJs": {
 				"code": "코드",
-				"hint": "rename(options) 함수를 정의하고 새 파일 이름을 반환하세요",
+				"hint": "rename(options)에서 options.value를 수정하고 선택한 범위에 사용할 텍스트를 반환하세요.",
 				"insertExample": "예제 삽입",
 				"cancel": "취소",
 				"confirm": "확인",

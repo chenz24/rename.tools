@@ -8,7 +8,7 @@ type SandboxResult = {
 };
 
 const activePreviews = new Set<() => void>();
-const SANDBOX_WORKER_VERSION = "20260522-strict-iife";
+const SANDBOX_WORKER_VERSION = "scope-value-v2";
 const SANDBOX_WORKER_URL = `/js-sandbox-worker.js?v=${SANDBOX_WORKER_VERSION}`;
 
 type WorkerHandle = {
@@ -61,7 +61,7 @@ export function createPreviewSandbox(signal?: AbortSignal) {
 		timeout = 1000,
 	): Promise<SandboxResult> {
 		if (typeof Worker === "undefined")
-			return { success: false, result: options.name, error: "Sandbox worker is not available" };
+			return { success: false, result: options.value, error: "Sandbox worker is not available" };
 		try {
 			let handle = workers.get(code);
 			if (!handle) {
@@ -72,7 +72,7 @@ export function createPreviewSandbox(signal?: AbortSignal) {
 			return await new Promise<SandboxResult>((resolve) => {
 				function fail(error: string) {
 					retire(code);
-					finish({ success: false, result: options.name, error });
+					finish({ success: false, result: options.value, error });
 				}
 				function finish(result: SandboxResult) {
 					clearTimeout(timer);
@@ -92,7 +92,7 @@ export function createPreviewSandbox(signal?: AbortSignal) {
 				}
 			});
 		} catch (error) {
-			return { success: false, result: options.name, error: String(error) };
+			return { success: false, result: options.value, error: String(error) };
 		}
 	}
 
@@ -103,12 +103,12 @@ export function createPreviewSandbox(signal?: AbortSignal) {
 
 export async function executeSandboxedRename(
 	code: string,
-	options: CustomJsOptions,
+	options: Omit<CustomJsOptions, "value"> & { value?: string },
 	timeout = 1000,
 ) {
 	const sandbox = createPreviewSandbox();
 	try {
-		return await sandbox.run(code, options, timeout);
+		return await sandbox.run(code, { ...options, value: options.value ?? options.name }, timeout);
 	} finally {
 		sandbox.dispose();
 	}

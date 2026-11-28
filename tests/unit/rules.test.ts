@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";
 import { SANDBOX_WORKER_SOURCE } from "@/lib/rename/js-sandbox-worker-source";
@@ -57,41 +58,19 @@ function installFakeSandboxWorker(scriptUrls: string[] = []) {
 		onerror: ((event: ErrorEvent) => void) | null = null;
 		private terminated = false;
 
+		private self = {
+			onmessage: null as ((event: { data: unknown }) => void) | null,
+			postMessage: (data: unknown) => this.onmessage?.({ data } as MessageEvent),
+		};
+
 		constructor(scriptUrl: string | URL) {
 			scriptUrls.push(String(scriptUrl));
+			vm.runInNewContext(SANDBOX_WORKER_SOURCE, { self: this.self });
 		}
 
-		postMessage(message: {
-			code: string;
-			options: { name: string; ext: string; fullName: string; index: number };
-		}) {
+		postMessage(data: unknown) {
 			queueMicrotask(() => {
-				if (this.terminated) return;
-				try {
-					const fn = new Function(
-						"options",
-						`
-							${message.code}
-							if (typeof rename === "function") {
-								return rename(options);
-							}
-							return options.name;
-						`,
-					);
-					const result = fn(message.options);
-					this.onmessage?.({
-						data:
-							typeof result === "string"
-								? { success: true, result }
-								: {
-										success: false,
-										result: message.options.name,
-										error: `Expected string return value, got ${typeof result}`,
-									},
-					} as MessageEvent);
-				} catch (error) {
-					this.onerror?.({ message: error instanceof Error ? error.message : String(error) } as ErrorEvent);
-				}
+				if (!this.terminated) this.self.onmessage?.({ data });
 			});
 		}
 
@@ -508,6 +487,30 @@ describe("重命名规则测试", () => {
 	});
 
 	describe("6. CustomJs - 自定义 JS", () => {
+		it.each([
+			["inline", SANDBOX_WORKER_SOURCE],
+			[
+				"public fallback",
+				readFileSync(new URL("../../public/js-sandbox-worker.js", import.meta.url), "utf8"),
+			],
+		])("keeps the editable value for an empty script in the %s worker", (_, source) => {
+			const results: unknown[] = [];
+			const self = {
+				onmessage: null as ((event: { data: unknown }) => void) | null,
+				postMessage: (message: unknown) => results.push(message),
+			};
+			vm.runInNewContext(source, { self });
+			for (const value of ["jpg", "photo.jpg", ""]) {
+				self.onmessage!({
+					data: {
+						code: "",
+						options: { name: "photo", ext: "jpg", fullName: "photo.jpg", value, index: 0 },
+					},
+				});
+				expect(results.at(-1)).toEqual({ success: true, result: value });
+			}
+		});
+
 		it("Worker 沙盒示例代码在严格模式下正常执行", () => {
 			let workerResult: unknown;
 			const workerSelf = {
@@ -702,6 +705,57 @@ describe("重命名规则测试", () => {
 				const results = await computePreviewAsync(files, [rule], "name");
 				expect(results[0].newName).toBe("FILE.txt");
 				expect(workerUrls[0]).toMatch(/^(blob:|\/js-sandbox-worker\.js\?v=.+)/);
+			} finally {
+				restoreWorker();
+			}
+		});
+
+		it.each([
+			"name",
+			"extension",
+			"full",
+		] as const)("keeps default JS unchanged in %s scope", async (scope) => {
+			const restoreWorker = installFakeSandboxWorker();
+			try {
+				const files = [
+					createMockFile("1", "photo.jpg", "photo", ".jpg"),
+					createMockFile("2", ".env", ".env", ""),
+				];
+				const rules = [{ id: "js", enabled: true, ruleConfig: getDefaultConfig("customJs") }];
+				const results = await computePreviewAsync(files, rules, scope);
+				expect(results.map((row) => [row.newName, row.hasChange, row.conflict])).toEqual([
+					["photo.jpg", false, false],
+					[".env", false, false],
+				]);
+			} finally {
+				restoreWorker();
+			}
+		});
+
+		it("passes the editable value after preceding rules without changing the documented file fields", async () => {
+			const restoreWorker = installFakeSandboxWorker();
+			try {
+				const files = [createMockFile("1", "photo.jpg", "photo", ".jpg")];
+				const rules: RenameRule[] = [
+					{
+						id: "previous",
+						enabled: true,
+						ruleConfig: {
+							type: "regex",
+							config: { pattern: "jpg$", replacement: "png", flags: "" },
+						},
+					},
+					{
+						id: "js",
+						enabled: true,
+						ruleConfig: {
+							type: "customJs",
+							config: { code: "return options.value.toUpperCase();" },
+						},
+					},
+				];
+				expect((await computePreviewAsync(files, rules, "extension"))[0].newName).toBe("photo.PNG");
+				expect((await computePreviewAsync(files, rules, "full"))[0].newName).toBe("PHOTO.PNG");
 			} finally {
 				restoreWorker();
 			}

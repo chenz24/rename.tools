@@ -37,6 +37,36 @@ describe("Shared preset links", () => {
 
 describe("Applying a recipe to the working batch", () => {
 	beforeEach(() => useRenameStore.setState(useRenameStore.getInitialState(), true));
+	it("upgrades the old stock JS template when applying a preset and preserves user-authored scripts", () => {
+		const originalStarter = `/**
+ * @param {Object} options
+ * @param {string} options.name - 文件名 (不含扩展名)
+ * @param {string} options.ext - 扩展名 (不含点, 如 "jpg")
+ * @param {string} options.fullName - 完整文件名
+ * @param {number} options.index - 序号 (从0开始)
+ * @param {number} [options.size] - 文件大小 (字节)
+ * @param {number} [options.modifiedTime] - 修改时间戳
+ * @returns {string} 新文件名 (不含扩展名)
+ */
+function rename(options) {
+  const { name, ext, index } = options;
+  // your code here
+  return name;
+}`;
+		const customCode = "function rename(options) { return options.name; }";
+		const originalRules = [originalStarter, customCode].map((code) => ({
+			type: "customJs",
+			config: { code },
+		}));
+		const decoded = decodeSharedPreset(
+			legacy({ ...preset, extensionScope: "extension", rules: originalRules }),
+		)!;
+		useRenameStore.getState().addRulesFromTemplate(decoded.rules, decoded.extensionScope);
+		const [starter, custom] = useRenameStore.getState().rules;
+		expect(starter.ruleConfig).toEqual(getDefaultConfig("customJs"));
+		expect(custom.ruleConfig).toEqual(originalRules[1]);
+		expect(decoded.rules).toEqual(originalRules);
+	});
 	it("uses the preset scope on an empty chain and recomputes the preview", async () => {
 		await useRenameStore.getState().addFiles(["report.PDF"]);
 		useRenameStore.getState().addRulesFromTemplate([{ type: "caseStyle", config: { mode: "lowercase", style: "none" } }], "extension");
