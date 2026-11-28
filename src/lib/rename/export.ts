@@ -1,9 +1,13 @@
 import type { PreviewResult } from "./types";
 
-export function exportRows(preview: PreviewResult[]) {
+export function exportRows(
+	preview: PreviewResult[],
+	imported: ReadonlyArray<Pick<PreviewResult, "importRoot">> = preview,
+) {
+	if (preview.some((row) => row.conflict)) return [];
 	const rows = preview.filter((row) => row.hasChange);
-	const root = rows[0]?.importRoot;
-	const insideRoot = root && rows.every((row) => row.importRoot === root);
+	const root = imported[0]?.importRoot;
+	const insideRoot = root && imported.every((file) => file.importRoot === root);
 	return rows.map((row) => {
 		const dir = insideRoot ? (row.dirPath ?? "").split("/").slice(1).join("/") : row.dirPath;
 		const prefix = dir ? dir + "/" : "";

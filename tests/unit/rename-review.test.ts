@@ -294,6 +294,34 @@ describe("Rules, import and filtering", () => {
 });
 
 describe("Portable export", () => {
+	it.each([
+		"taken",
+		"bad:name",
+	])("withholds the entire export plan when a destination is %s", async (target) => {
+		await importFiles("source.txt", "taken.txt", "safe.txt");
+		state().addRulesFromTemplate([regex("^source$", target), regex("^safe$", "valid")]);
+		expect(state().preview.some((row) => row.conflict)).toBe(true);
+		expect(exportRows(state().preview, state().files)).toEqual([]);
+	});
+
+	it("keeps the imported roots in exported paths even when a filter hides the second root", async () => {
+		await state().addFiles(
+			["one.jpg", "two.jpg"],
+			undefined,
+			["Album/sub/one.jpg", "Other/two.jpg"],
+			{ folderPaths: true },
+		);
+		state().addRulesFromTemplate([regex("^one$", "photo")]);
+		const expected = [
+			{ oldName: "Album/sub/one.jpg", newName: "Album/sub/photo.jpg", conflict: false },
+		];
+		expect(exportRows(state().preview, state().files)).toEqual(expected);
+		state().addFilterCondition();
+		state().updateFilterCondition(state().filter.conditions[0].id, { value: "one" });
+		expect(state().preview).toHaveLength(1);
+		expect(exportRows(state().preview, state().files)).toEqual(expected);
+	});
+
 	it("exports paths relative to an imported root and round-trips Bash and undo in a scratch folder", async () => {
 		const names = ["O'Brien $5.jpg", 'read "me".jpg'];
 		await state().addFiles(names, undefined, ["Album/one/" + names[0], "Album/two/" + names[1]], {

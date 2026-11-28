@@ -283,6 +283,7 @@ export default function RenameAppPage() {
 				<ResizableHandle />
 				<ResizablePanel defaultSize={narrow ? "40%" : "55%"} minSize="20%">
 					<PreviewPanel
+						files={files}
 						preview={preview}
 						guidanceState={guidanceState}
 						isPreviewComputing={isPreviewComputing}

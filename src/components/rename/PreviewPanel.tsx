@@ -45,11 +45,12 @@ import { useRenameStore } from "@/hooks/useRenameStore";
 import { charDiff, type DiffSegment } from "@/lib/rename/diff";
 import { exportCsv, exportRows, exportScript, scriptable } from "@/lib/rename/export";
 import type { GuidanceState } from "@/lib/rename/guidance";
-import type { PreviewResult } from "@/lib/rename/types";
+import type { FileEntry, PreviewResult } from "@/lib/rename/types";
 import { taskMode, trackTaskEvent } from "@/lib/task-analytics";
 
 interface Props {
 	guidanceState: GuidanceState;
+	files: FileEntry[];
 	preview: PreviewResult[];
 	isPreviewComputing?: boolean;
 	applyAutoFix?: () => void;
@@ -361,6 +362,7 @@ function downloadBlob(content: string, filename: string, type: string) {
 
 export function PreviewPanel({
 	guidanceState,
+	files,
 	preview,
 	isPreviewComputing = false,
 	applyAutoFix,
@@ -413,8 +415,9 @@ export function PreviewPanel({
 						`status.${guidanceState === "ready" || guidanceState === "mixed" ? "noChanges" : guidanceState}`,
 						{ count: conflicts.length },
 					);
-	const plan = exportRows(preview);
-	const scriptsAllowed = !isPreviewComputing && !isExecuting && scriptable(plan, preview);
+	const plan = exportRows(preview, files);
+	const planAllowed = plan.length > 0 && !isPreviewComputing && !isExecuting;
+	const scriptsAllowed = planAllowed && scriptable(plan, preview);
 	const downloadScript = (format: "bash" | "powershell" | "undo") => {
 		if (!scriptsAllowed || !scriptable(plan, preview, format)) return;
 		const filename = { bash: "rename.sh", powershell: "rename.ps1", undo: "rename-undo.sh" }[
@@ -633,17 +636,13 @@ export function PreviewPanel({
 
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
-							<Button
-								variant="ghost"
-								size="sm"
-								className="gap-1 text-xs"
-								disabled={affectedCount === 0 || isPreviewComputing}
-							>
+							<Button variant="ghost" size="sm" className="gap-1 text-xs" disabled={!planAllowed}>
 								<FileText className="h-3.5 w-3.5" /> {tExecute("exportPlan")}
 							</Button>
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="end">
 							<DropdownMenuItem
+								disabled={!planAllowed}
 								onClick={() =>
 									downloadBlob(
 										JSON.stringify(plan, null, 2),
@@ -655,6 +654,7 @@ export function PreviewPanel({
 								JSON (.json)
 							</DropdownMenuItem>
 							<DropdownMenuItem
+								disabled={!planAllowed}
 								onClick={() => downloadBlob(exportCsv(plan), "rename-mapping.csv", "text/csv")}
 							>
 								CSV (.csv)
