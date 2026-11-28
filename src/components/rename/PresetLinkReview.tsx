@@ -106,7 +106,12 @@ function PresetLinkReview({
 			});
 		store.addRulesFromTemplate(structuredClone(preset.rules), preset.extensionScope);
 		if (withSamples && recipe)
-			await store.addFiles(recipe.examples.map((example) => example.before));
+			await store.addFiles(
+				recipe.examples.map((example) => example.before),
+				undefined,
+				undefined,
+				{ demo: true },
+			);
 		dismiss();
 	}
 

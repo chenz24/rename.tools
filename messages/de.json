@@ -639,7 +639,7 @@
 				"naturalSort": "Natürliche Sortierung (1, 2, 10 nicht 1, 10, 2)",
 				"preserveOriginal": "Ursprüngliche Nummern beibehalten",
 				"preservePattern": "Muster extrahieren (Regex)",
-				"preservePatternHint": "Verwenden Sie Erfassungsgruppe zum Extrahieren der Nummer, z.B. (\\d+)",
+				"preservePatternHint": "Verwenden Sie Erfassungsgruppe zum Extrahieren der Nummer, z.B. (\\d+). Wird keine Zahl gefunden, gelten Startwert und Schrittweite.",
 				"hierarchical": "Hierarchische Nummerierung (z.B. 1.1, 1.2)",
 				"hierarchySeparator": "Trennzeichen"
 			},

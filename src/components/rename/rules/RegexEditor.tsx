@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { regexError } from "@/lib/rename/rules";
 import type { RegexConfig } from "@/lib/rename/types";
 
 interface RegexEditorProps {
@@ -10,6 +11,7 @@ interface RegexEditorProps {
 
 export function RegexEditor({ config, onChange }: RegexEditorProps) {
 	const t = useTranslations("rename.rules.regex");
+	const error = regexError(config.pattern, config.flags ?? "g");
 	return (
 		<div className="space-y-1.5">
 			<div className="space-y-0.5">
@@ -38,6 +40,11 @@ export function RegexEditor({ config, onChange }: RegexEditorProps) {
 					onChange={(e) => onChange({ flags: e.target.value })}
 				/>
 			</div>
+			{error && (
+				<p role="alert" className="text-xs text-destructive">
+					{error}
+				</p>
+			)}
 		</div>
 	);
 }

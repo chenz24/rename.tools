@@ -9,3 +9,12 @@ interface DataTransferItem {
 	 */
 	getAsFileSystemHandle?(): Promise<FileSystemHandle>;
 }
+
+interface Window {
+	showOpenFilePicker?(options: { multiple: boolean }): Promise<FileSystemFileHandle[]>;
+	showDirectoryPicker?(options: { mode: "readwrite" }): Promise<FileSystemDirectoryHandle>;
+}
+
+interface FileSystemDirectoryHandle {
+	values(): AsyncIterableIterator<FileSystemFileHandle | FileSystemDirectoryHandle>;
+}

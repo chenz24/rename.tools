@@ -639,7 +639,7 @@
 				"naturalSort": "자연 정렬 (1, 10, 2가 아닌 1, 2, 10)",
 				"preserveOriginal": "원래 번호 보존",
 				"preservePattern": "패턴 추출 (정규식)",
-				"preservePatternHint": "번호를 추출하려면 캐프처 그룹을 사용하세요, 예: (\\d+)",
+				"preservePatternHint": "번호를 추출하려면 캐프처 그룹을 사용하세요, 예: (\\d+). 일치하는 숫자가 없으면 시작값과 증가값으로 번호를 매깁니다.",
 				"hierarchical": "계층적 번호 매기기 (예: 1.1, 1.2)",
 				"hierarchySeparator": "구분 기호"
 			},

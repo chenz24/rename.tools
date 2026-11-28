@@ -639,7 +639,7 @@
 				"naturalSort": "自然順ソート (1, 2, 10 ではなく 1, 10, 2)",
 				"preserveOriginal": "元の番号を保持",
 				"preservePattern": "パターンを抽出（正規表現）",
-				"preservePatternHint": "キャプチャグループで数字を抽出します（例: (\\d+)）",
+				"preservePatternHint": "キャプチャグループで数字を抽出します（例: (\\d+)）。数字が見つからない場合は、開始値と増分を使って採番します。",
 				"hierarchical": "階層番号（例: 1.1, 1.2）",
 				"hierarchySeparator": "区切り文字"
 			},

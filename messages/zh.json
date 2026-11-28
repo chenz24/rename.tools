@@ -639,7 +639,7 @@
 				"naturalSort": "自然排序 (1, 2, 10 而非 1, 10, 2)",
 				"preserveOriginal": "保留原有序号",
 				"preservePattern": "提取模式（正则）",
-				"preservePatternHint": "使用捕获组提取数字，例如 (\\d+)",
+				"preservePatternHint": "使用捕获组提取数字，例如 (\\d+)。未提取到数字时，使用起始值和步长生成编号。",
 				"hierarchical": "层级编号（如 1.1, 1.2）",
 				"hierarchySeparator": "分隔符"
 			},

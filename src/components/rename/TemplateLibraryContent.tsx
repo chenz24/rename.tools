@@ -78,7 +78,7 @@ function useTemplates() {
 				{
 					type: "insert",
 					config: {
-						text: `${new Date().toISOString().slice(0, 10)}_`,
+						text: "{date}_",
 						position: "start",
 						index: 0,
 					},
@@ -273,10 +273,10 @@ export function TemplateLibraryContent({ onApply, onClose }: Props) {
 	const exportPresets = usePresetsStore((state) => state.exportPresets);
 	const importPresets = usePresetsStore((state) => state.importPresets);
 	const generateShareUrl = usePresetsStore((state) => state.generateShareUrl);
-	const _allPresets = usePresetsStore((state) => state.presets);
+	const allPresets = usePresetsStore((state) => state.presets);
 
 	const handleApply = (rules: RuleConfig[], presetId?: string) => {
-		const preset = presetId ? _allPresets.find((item) => item.id === presetId) : undefined;
+		const preset = presetId ? allPresets.find((item) => item.id === presetId) : undefined;
 		onApply(rules, preset?.extensionScope);
 		if (presetId) {
 			incrementUsage(presetId);
@@ -343,7 +343,7 @@ export function TemplateLibraryContent({ onApply, onClose }: Props) {
 			if (p.type === "system") {
 				return templates.find((t) => t.id === p.id);
 			}
-			return presets.find((pr) => pr.id === p.id);
+			return allPresets.find((pr) => pr.id === p.id);
 		})
 		.filter(Boolean);
 

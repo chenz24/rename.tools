@@ -13,7 +13,7 @@ import {
 	Upload,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { FileTree } from "@/components/rename/FileTree";
 import { FilterPanel } from "@/components/rename/FilterPanel";
 import { Badge } from "@/components/ui/badge";
@@ -31,7 +31,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { MetadataLoadProgress } from "@/hooks/useMetadataLoader";
-import type { SortMode } from "@/hooks/useRenameStore";
+import type { SortMode, useRenameStore } from "@/hooks/useRenameStore";
 import type { FileEntry, FilterCondition } from "@/lib/rename/types";
 
 interface Props {
@@ -39,11 +39,7 @@ interface Props {
 	isDemo?: boolean;
 	allFiles: FileEntry[];
 	filteredFiles: FileEntry[];
-	onAddFiles: (
-		names: string[],
-		handles?: FileSystemFileHandle[],
-		relativePaths?: string[],
-	) => Promise<void>;
+	onAddFiles: ReturnType<typeof useRenameStore.getState>["addFiles"];
 	onToggle: (id: string) => void;
 	onSelectAll: (selected: boolean, filteredIds?: string[]) => void;
 	onClear: () => void;
@@ -95,138 +91,120 @@ export function FilePanel({
 	const tGuide = useTranslations("rename.guidance");
 	const [sampleMode, setSampleMode] = useState(false);
 	const [sampleText, setSampleText] = useState("");
-	const [apiSupported, setApiSupported] = useState(false);
+	const fileInput = useRef<HTMLInputElement>(null);
+	const folderInput = useRef<HTMLInputElement>(null);
 	const [filterOpen, setFilterOpen] = useState(false);
 	const [isLoadingFiles, setIsLoadingFiles] = useState(false);
 	const [loadingFileCount, setLoadingFileCount] = useState(0);
 
-	useEffect(() => {
-		setApiSupported("showOpenFilePicker" in window);
-	}, []);
 	const dropRef = useRef<HTMLDivElement>(null);
 	const [dragging, setDragging] = useState(false);
 
-	const importFiles = useCallback(async () => {
-		try {
-			const handles = await (window as any).showOpenFilePicker({
-				multiple: true,
-			});
-			const names = await Promise.all(handles.map((h: FileSystemFileHandle) => h.name));
-			setLoadingFileCount(names.length);
-			setIsLoadingFiles(true);
-			try {
-				await onAddFiles(names, handles);
-			} finally {
-				setIsLoadingFiles(false);
-			}
-		} catch {}
-	}, [onAddFiles]);
-
-	const importFolder = useCallback(async () => {
-		try {
-			const dirHandle = await (window as any).showDirectoryPicker({ mode: "readwrite" });
-			const rootFolderName = dirHandle.name;
-			const names: string[] = [];
-			const handles: FileSystemFileHandle[] = [];
+	const addHandles = useCallback(
+		async (handles: FileSystemHandle[]) => {
+			const entries: FileSystemFileHandle[] = [];
 			const paths: string[] = [];
-
-			setLoadingFileCount(0);
-			setIsLoadingFiles(true);
-
-			try {
-				async function walkDir(dir: FileSystemDirectoryHandle, prefix: string) {
-					for await (const entry of (dir as any).values()) {
-						if (entry.kind === "file") {
-							names.push(entry.name);
-							handles.push(entry);
-							paths.push(prefix ? `${prefix}/${entry.name}` : entry.name);
-						} else if (entry.kind === "directory") {
-							await walkDir(entry, prefix ? `${prefix}/${entry.name}` : entry.name);
-						}
-					}
+			const parents: (FileSystemDirectoryHandle | undefined)[] = [];
+			async function visit(
+				handle: FileSystemHandle,
+				path: string,
+				parent?: FileSystemDirectoryHandle,
+			) {
+				if (handle.kind === "file") {
+					entries.push(handle as FileSystemFileHandle);
+					paths.push(path);
+					parents.push(parent);
+				} else {
+					const directory = handle as FileSystemDirectoryHandle;
+					for await (const child of directory.values())
+						await visit(child, path + "/" + child.name, directory);
 				}
-
-				await walkDir(dirHandle, rootFolderName);
-				setLoadingFileCount(names.length);
-				await onAddFiles(names, handles, paths);
-			} finally {
-				setIsLoadingFiles(false);
 			}
-		} catch {}
-	}, [onAddFiles]);
-
-	const handleDrop = useCallback(
-		async (e: React.DragEvent) => {
-			e.preventDefault();
-			setDragging(false);
-
-			// Try to get FileSystemFileHandle for actual rename operations
-			const items = Array.from(e.dataTransfer.items);
-			if (items.length === 0) return;
-
-			setLoadingFileCount(0);
-			setIsLoadingFiles(true);
-
-			try {
-				// Check if getAsFileSystemHandle is supported
-				if (items[0].getAsFileSystemHandle) {
-					const handles: FileSystemFileHandle[] = [];
-					const names: string[] = [];
-					const paths: string[] = [];
-
-					// Helper function to recursively walk directories
-					async function walkDirectory(dirHandle: FileSystemDirectoryHandle, prefix: string) {
-						for await (const entry of (dirHandle as any).values()) {
-							if (entry.kind === "file") {
-								handles.push(entry);
-								names.push(entry.name);
-								paths.push(prefix ? `${prefix}/${entry.name}` : entry.name);
-							} else if (entry.kind === "directory") {
-								await walkDirectory(entry, prefix ? `${prefix}/${entry.name}` : entry.name);
-							}
-						}
-					}
-
-					// Process each dropped item
-					for (const item of items) {
-						const handle = await item.getAsFileSystemHandle?.();
-						if (!handle) continue;
-
-						if (handle.kind === "file") {
-							// Single file
-							handles.push(handle as FileSystemFileHandle);
-							names.push(handle.name);
-							paths.push(handle.name);
-						} else if (handle.kind === "directory") {
-							// Directory - recursively walk it
-							const dirHandle = handle as FileSystemDirectoryHandle;
-							const rootFolderName = dirHandle.name;
-							await walkDirectory(dirHandle, rootFolderName);
-						}
-					}
-
-					if (names.length > 0) {
-						setLoadingFileCount(names.length);
-						await onAddFiles(names, handles, paths);
-						setIsLoadingFiles(false);
-						return;
-					}
-				}
-			} catch (error) {
-				// Fallback to File API if getAsFileSystemHandle fails
-				console.warn("Failed to get file handles, falling back to File API:", error);
-			}
-
-			// Fallback: use File API (preview only, cannot rename)
-			const files = Array.from(e.dataTransfer.files);
-			if (files.length > 0) {
-				setLoadingFileCount(files.length);
-				await onAddFiles(files.map((f) => f.name));
-			}
-			setIsLoadingFiles(false);
+			for (const handle of handles) await visit(handle, handle.name);
+			setLoadingFileCount(entries.length);
+			await onAddFiles(
+				entries.map((f) => f.name),
+				entries,
+				paths,
+				{ parents, folderPaths: true },
+			);
 		},
 		[onAddFiles],
 	);
+
+	const importFiles = async () => {
+		if (typeof window.showOpenFilePicker !== "function") {
+			fileInput.current?.click();
+			return;
+		}
+		try {
+			const handles = await window.showOpenFilePicker({ multiple: true });
+			setIsLoadingFiles(true);
+			await addHandles(handles);
+		} catch (error) {
+			if ((error as DOMException).name !== "AbortError") console.warn("File import failed", error);
+		} finally {
+			setIsLoadingFiles(false);
+		}
+	};
+
+	const importFolder = async () => {
+		if (typeof window.showDirectoryPicker !== "function") {
+			folderInput.current?.click();
+			return;
+		}
+		try {
+			const directory = await window.showDirectoryPicker({ mode: "readwrite" });
+			setLoadingFileCount(0);
+			setIsLoadingFiles(true);
+			await addHandles([directory]);
+		} catch (error) {
+			if ((error as DOMException).name !== "AbortError")
+				console.warn("Folder import failed", error);
+		} finally {
+			setIsLoadingFiles(false);
+		}
+	};
+
+	const handleDrop = async (event: React.DragEvent) => {
+		event.preventDefault();
+		setDragging(false);
+		const items = Array.from(event.dataTransfer.items);
+		const sourceFiles = Array.from(event.dataTransfer.files);
+		setLoadingFileCount(0);
+		setIsLoadingFiles(true);
+		try {
+			try {
+				const handles = await Promise.all(items.map((item) => item.getAsFileSystemHandle?.()));
+				const available = handles.filter((h): h is FileSystemHandle => !!h);
+				if (available.length) {
+					await addHandles(available);
+					return;
+				}
+			} catch (error) {
+				console.warn("Cannot read dropped handles", error);
+			}
+			await onAddFiles(
+				sourceFiles.map((f) => f.name),
+				undefined,
+				undefined,
+				{ sourceFiles },
+			);
+		} finally {
+			setIsLoadingFiles(false);
+		}
+	};
+
+	const importForPreview = (event: React.ChangeEvent<HTMLInputElement>) => {
+		const sourceFiles = Array.from(event.currentTarget.files ?? []);
+		event.currentTarget.value = "";
+		void onAddFiles(
+			sourceFiles.map((f) => f.name),
+			undefined,
+			sourceFiles.map((f) => f.webkitRelativePath || f.name),
+			{ sourceFiles, folderPaths: true },
+		);
+	};
 
 	const applySamples = useCallback(() => {
 		const lines = sampleText
@@ -322,46 +300,51 @@ export function FilePanel({
 
 	return (
 		<div data-tour="files" className="flex h-full flex-col border-r">
+			<input ref={fileInput} type="file" multiple hidden onChange={importForPreview} />
+			<input
+				ref={folderInput}
+				type="file"
+				multiple
+				hidden
+				{...{ webkitdirectory: "" }}
+				onChange={importForPreview}
+			/>
 			{/* Panel Header + Import Buttons */}
 			<div className="border-b bg-muted/20 px-3 py-3 flex items-center gap-2">
 				<h2 className="text-sm font-medium text-foreground">{t("title")}</h2>
 				<div className="ml-auto flex items-center gap-1">
-					{apiSupported && (
-						<>
-							<Tooltip>
-								<TooltipTrigger asChild>
-									<Button
-										size="sm"
-										variant="outline"
-										className="h-7 w-7 p-0"
-										aria-label={t("importFiles")}
-										onClick={importFiles}
-									>
-										<FileUp className="h-3.5 w-3.5" />
-									</Button>
-								</TooltipTrigger>
-								<TooltipContent>
-									<p>{t("importFiles")}</p>
-								</TooltipContent>
-							</Tooltip>
-							<Tooltip>
-								<TooltipTrigger asChild>
-									<Button
-										size="sm"
-										variant="outline"
-										className="h-7 w-7 p-0"
-										onClick={importFolder}
-										aria-label={t("importFolder")}
-									>
-										<FolderOpen className="h-3.5 w-3.5" />
-									</Button>
-								</TooltipTrigger>
-								<TooltipContent>
-									<p>{t("importFolder")}</p>
-								</TooltipContent>
-							</Tooltip>
-						</>
-					)}
+					<Tooltip>
+						<TooltipTrigger asChild>
+							<Button
+								size="sm"
+								variant="outline"
+								className="h-7 w-7 p-0"
+								aria-label={t("importFiles")}
+								onClick={importFiles}
+							>
+								<FileUp className="h-3.5 w-3.5" />
+							</Button>
+						</TooltipTrigger>
+						<TooltipContent>
+							<p>{t("importFiles")}</p>
+						</TooltipContent>
+					</Tooltip>
+					<Tooltip>
+						<TooltipTrigger asChild>
+							<Button
+								size="sm"
+								variant="outline"
+								className="h-7 w-7 p-0"
+								onClick={importFolder}
+								aria-label={t("importFolder")}
+							>
+								<FolderOpen className="h-3.5 w-3.5" />
+							</Button>
+						</TooltipTrigger>
+						<TooltipContent>
+							<p>{t("importFolder")}</p>
+						</TooltipContent>
+					</Tooltip>
 					<Tooltip>
 						<TooltipTrigger asChild>
 							<Button
@@ -379,13 +362,14 @@ export function FilePanel({
 							<p>{t("sampleMode")}</p>
 						</TooltipContent>
 					</Tooltip>
-					{allFiles.length > 0 && onLoadMetadata && (
+					{allFiles.some((f) => f.handle && f.metadataState !== "loaded") && onLoadMetadata && (
 						<Tooltip>
 							<TooltipTrigger asChild>
 								<Button
 									size="sm"
 									variant={hasMetadata ? "default" : "outline"}
 									className="h-7 w-7 p-0"
+									aria-label={t("loadMetadata")}
 									onClick={onLoadMetadata}
 									disabled={metadataProgress?.state === "loading"}
 								>
@@ -412,6 +396,7 @@ export function FilePanel({
 									size="sm"
 									variant={hasScrapedData ? "default" : "outline"}
 									className="h-7 w-7 p-0"
+									aria-label={t("scrapeMedia")}
 									onClick={onOpenScraper}
 									disabled={scraperLoading}
 								>
@@ -588,7 +573,7 @@ export function FilePanel({
 										)}
 									</Button>
 								</PopoverTrigger>
-								<PopoverContent align="end" className="w-[600px]">
+								<PopoverContent align="end" className="w-[min(600px,calc(100vw-2rem))]">
 									<FilterPanel
 										conditions={filterConditions}
 										logic={filterLogic}
@@ -627,29 +612,25 @@ export function FilePanel({
 							<div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
 								<Upload className="h-6 w-6 text-primary" />
 							</div>
-							<p className="text-sm text-muted-foreground">
-								{apiSupported ? t("dropHint") : t("noFiles")}
-							</p>
-							{apiSupported && (
-								<div className="flex flex-wrap justify-center gap-2 mt-2">
-									<Button
-										size="sm"
-										variant="outline"
-										className="gap-1.5 text-xs"
-										onClick={importFiles}
-									>
-										<FileUp className="h-3.5 w-3.5" /> {t("importFiles")}
-									</Button>
-									<Button
-										size="sm"
-										variant="outline"
-										className="gap-1.5 text-xs"
-										onClick={importFolder}
-									>
-										<FolderOpen className="h-3.5 w-3.5" /> {t("importFolder")}
-									</Button>
-								</div>
-							)}
+							<p className="text-sm text-muted-foreground">{t("dropHint")}</p>
+							<div className="flex flex-wrap justify-center gap-2 mt-2">
+								<Button
+									size="sm"
+									variant="outline"
+									className="gap-1.5 text-xs"
+									onClick={importFiles}
+								>
+									<FileUp className="h-3.5 w-3.5" /> {t("importFiles")}
+								</Button>
+								<Button
+									size="sm"
+									variant="outline"
+									className="gap-1.5 text-xs"
+									onClick={importFolder}
+								>
+									<FolderOpen className="h-3.5 w-3.5" /> {t("importFolder")}
+								</Button>
+							</div>
 							{onTryDemo && (
 								<div className="w-full border-t pt-3 mt-1">
 									<Button

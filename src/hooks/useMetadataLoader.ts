@@ -19,7 +19,7 @@ export function useMetadataLoader() {
 		total: 0,
 		state: "idle",
 	});
-	const abortRef = useRef(false);
+	const generation = useRef(0);
 
 	const loadMetadata = useCallback(
 		async (
@@ -38,7 +38,7 @@ export function useMetadataLoader() {
 
 			if (toLoad.length === 0) return;
 
-			abortRef.current = false;
+			const current = ++generation.current;
 			setProgress({ current: 0, total: toLoad.length, state: "loading" });
 
 			// Mark all as loading
@@ -51,15 +51,17 @@ export function useMetadataLoader() {
 			const queue = [...toLoad];
 
 			const processNext = async (): Promise<void> => {
-				while (queue.length > 0 && !abortRef.current) {
+				while (queue.length > 0 && generation.current === current) {
 					const file = queue.shift();
 					if (!file?.handle) continue;
 
 					try {
 						const actualFile = await file.handle.getFile();
 						const metadata = await extractMetadata(actualFile);
+						if (generation.current !== current) return;
 						onUpdate(file.id, metadata, "loaded");
 					} catch (err) {
+						if (generation.current !== current) return;
 						onUpdate(file.id, null, "error", String(err));
 					}
 
@@ -74,13 +76,13 @@ export function useMetadataLoader() {
 			);
 			await Promise.all(workers);
 
-			setProgress((prev) => ({ ...prev, state: "done" }));
+			if (generation.current === current) setProgress((prev) => ({ ...prev, state: "done" }));
 		},
 		[],
 	);
 
 	const cancelLoad = useCallback(() => {
-		abortRef.current = true;
+		generation.current++;
 	}, []);
 
 	const resetProgress = useCallback(() => {

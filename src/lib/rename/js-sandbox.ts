@@ -7,7 +7,7 @@ type SandboxResult = {
 	error?: string;
 };
 
-const activeWorkers = new Set<Worker>();
+const activePreviews = new Set<() => void>();
 const SANDBOX_WORKER_VERSION = "20260522-strict-iife";
 const SANDBOX_WORKER_URL = `/js-sandbox-worker.js?v=${SANDBOX_WORKER_VERSION}`;
 
@@ -35,71 +35,83 @@ function createSandboxWorker(): WorkerHandle {
 	return { worker: new Worker(SANDBOX_WORKER_URL) };
 }
 
+// One worker per script within a preview. A timeout or error retires that worker.
+export function createPreviewSandbox(signal?: AbortSignal) {
+	const workers = new Map<string, WorkerHandle>();
+	let cancelPending: (() => void) | undefined;
+
+	function retire(code: string) {
+		const handle = workers.get(code);
+		if (!handle) return;
+		handle.worker.terminate();
+		if (handle.objectUrl) URL.revokeObjectURL(handle.objectUrl);
+		workers.delete(code);
+	}
+
+	function dispose() {
+		cancelPending?.();
+		for (const code of workers.keys()) retire(code);
+		activePreviews.delete(dispose);
+		signal?.removeEventListener("abort", dispose);
+	}
+
+	async function run(
+		code: string,
+		options: CustomJsOptions,
+		timeout = 1000,
+	): Promise<SandboxResult> {
+		if (typeof Worker === "undefined")
+			return { success: false, result: options.name, error: "Sandbox worker is not available" };
+		try {
+			let handle = workers.get(code);
+			if (!handle) {
+				handle = createSandboxWorker();
+				workers.set(code, handle);
+			}
+			const { worker } = handle;
+			return await new Promise<SandboxResult>((resolve) => {
+				function fail(error: string) {
+					retire(code);
+					finish({ success: false, result: options.name, error });
+				}
+				function finish(result: SandboxResult) {
+					clearTimeout(timer);
+					worker.onmessage = null;
+					worker.onerror = null;
+					cancelPending = undefined;
+					resolve(result);
+				}
+				const timer = setTimeout(() => fail("Execution timeout"), timeout);
+				cancelPending = () => fail("Cancelled");
+				worker.onmessage = (e) => finish(e.data);
+				worker.onerror = (e) => fail(e.message || "Worker error");
+				try {
+					worker.postMessage({ code, options });
+				} catch (error) {
+					fail(String(error));
+				}
+			});
+		} catch (error) {
+			return { success: false, result: options.name, error: String(error) };
+		}
+	}
+
+	activePreviews.add(dispose);
+	signal?.addEventListener("abort", dispose, { once: true });
+	return { run, dispose };
+}
+
 export async function executeSandboxedRename(
 	code: string,
 	options: CustomJsOptions,
 	timeout = 1000,
-): Promise<SandboxResult> {
-	if (typeof Worker === "undefined") {
-		return {
-			success: false,
-			result: options.name,
-			error: "Sandbox worker is not available",
-		};
+) {
+	const sandbox = createPreviewSandbox();
+	try {
+		return await sandbox.run(code, options, timeout);
+	} finally {
+		sandbox.dispose();
 	}
-
-	return new Promise((resolve) => {
-		let handle: WorkerHandle;
-		try {
-			handle = createSandboxWorker();
-		} catch (error) {
-			resolve({
-				success: false,
-				result: options.name,
-				error: error instanceof Error ? error.message : String(error),
-			});
-			return;
-		}
-
-		const { worker, objectUrl } = handle;
-		activeWorkers.add(worker);
-
-		let settled = false;
-
-		const settle = (result: SandboxResult) => {
-			if (settled) return;
-			settled = true;
-			clearTimeout(timeoutId);
-			worker.terminate();
-			activeWorkers.delete(worker);
-			if (objectUrl) {
-				URL.revokeObjectURL(objectUrl);
-			}
-			resolve(result);
-		};
-
-		const timeoutId = setTimeout(() => {
-			settle({
-				success: false,
-				result: options.name,
-				error: "Execution timeout",
-			});
-		}, timeout);
-
-		worker.onmessage = (e: MessageEvent<SandboxResult>) => {
-			settle(e.data);
-		};
-
-		worker.onerror = (e) => {
-			settle({
-				success: false,
-				result: options.name,
-				error: e.message || "Worker error",
-			});
-		};
-
-		worker.postMessage({ code, options });
-	});
 }
 
 export async function executeSandboxedJs(
@@ -124,17 +136,17 @@ export async function executeSandboxedJs(
 // Validate code syntax without executing
 export function validateJsCode(code: string): { valid: boolean; error?: string } {
 	try {
-		new Function("name", "ext", "index", code);
+		checkJsSyntax(code);
 		return { valid: true };
 	} catch (e) {
 		return { valid: false, error: e instanceof Error ? e.message : String(e) };
 	}
 }
 
-// Cleanup worker when no longer needed
+export function checkJsSyntax(code: string) {
+	new Function("options", 'return (() => { "use strict";\n' + code + "\n})();");
+}
+
 export function terminateSandbox(): void {
-	for (const worker of activeWorkers) {
-		worker.terminate();
-	}
-	activeWorkers.clear();
+	for (const dispose of activePreviews) dispose();
 }

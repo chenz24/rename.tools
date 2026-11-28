@@ -22,10 +22,10 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useTmdbConfig } from "@/hooks/useTmdbConfig";
+import type { useTmdbConfig } from "@/hooks/useTmdbConfig";
 import { usePathname, useRouter } from "@/i18n/navigation";
 
-export function RenameHeader() {
+export function RenameHeader({ tmdbConfig }: { tmdbConfig: ReturnType<typeof useTmdbConfig> }) {
 	const t = useTranslations("rename.app");
 	const locale = useLocale();
 	const router = useRouter();
@@ -34,7 +34,6 @@ export function RenameHeader() {
 	const [settingsOpen, setSettingsOpen] = useState(false);
 	const [apiKeyInput, setApiKeyInput] = useState("");
 	const [apiKeyError, setApiKeyError] = useState<string | null>(null);
-	const tmdbConfig = useTmdbConfig();
 
 	const switchLocale = (newLocale: string) => {
 		router.replace(pathname, { locale: newLocale });

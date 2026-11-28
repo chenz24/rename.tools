@@ -28,7 +28,7 @@ const VIDEO_EXTS = new Set([
  * This ensures files from different seasons are in separate groups.
  */
 export function buildParsedGroups(files: FileEntry[]): ParsedGroup[] {
-	const videoFiles = files.filter((f) => VIDEO_EXTS.has(f.extension.toLowerCase()));
+	const videoFiles = files.filter((f) => f.selected && VIDEO_EXTS.has(f.extension.toLowerCase()));
 
 	const groupMap = new Map<string, ParsedGroup>();
 
@@ -71,12 +71,8 @@ export async function searchGroups(
 	for (const group of groups) {
 		const key = group.title.toLowerCase();
 		if (!searched.has(key)) {
-			try {
-				const results = await searchTv(group.title, apiKey, language);
-				searched.set(key, results.slice(0, 5));
-			} catch {
-				searched.set(key, []);
-			}
+			const results = await searchTv(group.title, apiKey, language);
+			searched.set(key, results.slice(0, 5));
 		}
 		updated.push({
 			...group,
@@ -162,14 +158,9 @@ export async function matchFiles(
 		if (seasonCache.has(cacheKey)) {
 			return seasonCache.get(cacheKey) || null;
 		}
-		try {
-			const detail = await getSeasonDetail(tmdbId, season, apiKey, language);
-			seasonCache.set(cacheKey, detail);
-			return detail;
-		} catch {
-			seasonCache.set(cacheKey, null);
-			return null;
-		}
+		const detail = await getSeasonDetail(tmdbId, season, apiKey, language);
+		seasonCache.set(cacheKey, detail);
+		return detail;
 	};
 
 	for (const group of groups) {

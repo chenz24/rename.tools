@@ -11,10 +11,14 @@ export interface FileEntry {
 	modified?: number; // last modified timestamp
 	metadata?: import("@/lib/file-metadata/types").FileMetadata | null;
 	metadataState?: import("@/lib/file-metadata/types").MetadataLoadState;
+	importRoot?: string;
+	parentHandle?: FileSystemDirectoryHandle;
+	scrapedBaseName?: string;
 	scrapedInfo?: import("@/lib/media-scraper/types").ScrapedMediaInfo | null;
 }
 
 export interface RuleContext {
+	missingMetadata?: Set<string>;
 	index: number;
 	ext: string;
 	originalName: string;
@@ -150,7 +154,10 @@ export interface PreviewResult {
 	conflict: boolean;
 	error?: string;
 	errorDetail?: string;
+	errorRuleId?: string;
+	ambiguousSource?: boolean;
 	dirPath?: string;
+	importRoot?: string;
 }
 
 export function getDefaultConfig(type: RuleType): RuleConfig {

@@ -18,6 +18,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useCustomJsDraftStore } from "@/hooks/useCustomJsDraftStore";
+import { useRenameStore } from "@/hooks/useRenameStore";
+import { checkJsSyntax } from "@/lib/rename/js-sandbox";
 import type { CustomJsConfig } from "@/lib/rename/types";
 
 interface CustomJsEditorProps {
@@ -143,6 +145,9 @@ function ExpandedJsEditor({ ruleId }: { ruleId: string }) {
 export function CustomJsEditor({ ruleId, config, onChange }: CustomJsEditorProps) {
 	const t = useTranslations("rename.rules.customJs");
 	const locale = useLocale();
+	const runtimeError = useRenameStore(
+		(state) => state.preview.find((row) => row.errorRuleId === ruleId)?.errorDetail,
+	);
 	const [error, setError] = React.useState<string | null>(config.lastError ?? null);
 	const [isExpanded, setIsExpanded] = React.useState(false);
 	const onChangeRef = React.useRef(onChange);
@@ -155,7 +160,7 @@ export function CustomJsEditor({ ruleId, config, onChange }: CustomJsEditorProps
 	const handleCodeChange = React.useCallback((newCode: string) => {
 		let lastError: string | undefined;
 		try {
-			new Function("name", "ext", "index", newCode);
+			checkJsSyntax(newCode);
 		} catch (e) {
 			lastError = e instanceof Error ? e.message : String(e);
 		}
@@ -334,9 +339,9 @@ Return: new filename (string)`;
 					onValidate={handleValidate}
 					minHeight={140}
 				/>
-				{error && (
+				{(error || runtimeError) && (
 					<div className="text-[11px] text-destructive bg-destructive/10 px-2 py-1.5 rounded border border-destructive/20">
-						<span className="font-medium">{t("error")}:</span> {error}
+						<span className="font-medium">{t("error")}:</span> {error || runtimeError}
 					</div>
 				)}
 			</div>

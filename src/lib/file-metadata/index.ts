@@ -52,16 +52,19 @@ export function resolveMetadataVariable(
 		case "exif.date": {
 			if (metadata.kind !== "image" || !metadata.dateTime) return null;
 			const d = metadata.dateTime instanceof Date ? metadata.dateTime : new Date(metadata.dateTime);
+			if (Number.isNaN(d.getTime())) return null;
 			return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 		}
 		case "exif.time": {
 			if (metadata.kind !== "image" || !metadata.dateTime) return null;
 			const d = metadata.dateTime instanceof Date ? metadata.dateTime : new Date(metadata.dateTime);
+			if (Number.isNaN(d.getTime())) return null;
 			return `${String(d.getHours()).padStart(2, "0")}-${String(d.getMinutes()).padStart(2, "0")}-${String(d.getSeconds()).padStart(2, "0")}`;
 		}
 		case "exif.datetime": {
 			if (metadata.kind !== "image" || !metadata.dateTime) return null;
 			const d = metadata.dateTime instanceof Date ? metadata.dateTime : new Date(metadata.dateTime);
+			if (Number.isNaN(d.getTime())) return null;
 			return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}_${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}${String(d.getSeconds()).padStart(2, "0")}`;
 		}
 		case "exif.camera": {

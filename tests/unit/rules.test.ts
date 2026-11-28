@@ -707,8 +707,32 @@ describe("重命名规则测试", () => {
 			}
 		});
 
-		it("使用 index 参数", async () => {
+		it("passes the current filename and extension separately in all scopes", async () => {
 			const restoreWorker = installFakeSandboxWorker();
+			const files = [createMockFile("1", "book.txt", "book", ".txt")];
+			const rule: RenameRule = {
+				id: "js",
+				enabled: true,
+				ruleConfig: {
+					type: "customJs",
+					config: {
+						code: "function rename(options) { return [options.name, options.ext, options.fullName].join('_'); }",
+					},
+				},
+			};
+			try {
+				const extension = await computePreviewAsync(files, [rule], "extension");
+				const full = await computePreviewAsync(files, [rule], "full");
+				expect(extension[0].newName).toBe("book.book_txt_book.txt");
+				expect(full[0].newName).toBe("book_txt_book.txt");
+			} finally {
+				restoreWorker();
+			}
+		});
+
+		it("使用 index 参数", async () => {
+			const workerUrls: string[] = [];
+			const restoreWorker = installFakeSandboxWorker(workerUrls);
 			const rule: RenameRule = {
 				id: "1",
 				enabled: true,
@@ -729,6 +753,7 @@ describe("重命名规则测试", () => {
 				);
 				const results = await computePreviewAsync(files, [rule], "name");
 				expect(results[5].newName).toBe("006_file.txt");
+				expect(workerUrls).toHaveLength(1);
 			} finally {
 				restoreWorker();
 			}
