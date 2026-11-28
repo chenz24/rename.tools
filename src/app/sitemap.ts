@@ -7,7 +7,6 @@ import { SITE_URL } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
 	const routes = [
 		{ path: "", priority: 1.0, changeFrequency: "weekly" as const },
-		{ path: "/app", priority: 0.9, changeFrequency: "daily" as const },
 		{ path: "/features", priority: 0.8, changeFrequency: "weekly" as const },
 		{ path: "/about", priority: 0.7, changeFrequency: "monthly" as const },
 		{ path: "/privacy", priority: 0.5, changeFrequency: "monthly" as const },

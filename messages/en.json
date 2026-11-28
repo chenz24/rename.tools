@@ -3,16 +3,16 @@
 		"title": "Bulk Rename Files Online, 100% Local — Rename.Tools",
 		"description": "Bulk rename local files with regex, sequences and live preview. No uploads. Rename directly in supported browsers or export a script.",
 		"app": {
-			"title": "Rename.Tools | Bulk Rename Files Online - Free, Fast & Private",
-			"description": "Bulk rename thousands of files instantly in your browser with regex, sequences, and rule chains. Real-time preview, undo/redo support, metadata extraction. 100% local processing - your files never leave your device. Free forever."
+			"title": "Workspace — Rename.Tools",
+			"description": "Browser workspace for previewing and executing local batch file renames with rule chains, undo/redo, metadata extraction, and script export."
 		},
 		"about": {
 			"title": "About - Rename.Tools",
 			"description": "An open-source tool for previewing and applying bulk filename changes locally in your browser."
 		},
 		"features": {
-			"title": "Bulk File Renamer Features | Regex, Sequences, Live Preview - Rename.Tools",
-			"description": "Explore Rename.Tools features for bulk file renaming and batch rename workflows: regex replace, sequence numbering, case conversion, custom JavaScript, metadata extraction, live preview, undo, and script export."
+			"title": "Features & Rule Reference — Rename.Tools",
+			"description": "Complete reference of Rename.Tools capabilities: 7 rename rules, 16 template variables, live preview, conflict auto-fix, EXIF & audio tags, TMDb scraper, and Bash/PowerShell/JSON/CSV export."
 		},
 		"guides": {
 			"title": "File Renaming Guides & Tutorials | Rename.Tools",
@@ -56,20 +56,20 @@
 		"githubStars": "Open Source",
 		"onGithub": "on GitHub",
 		"highlightBadge": "Why Rename.Tools",
-		"highlightTitle": "Everything you need\nto bulk rename files",
-		"highlightDesc": "A focused bulk file renamer built to make batch renaming fast, safe, and predictable.",
+		"highlightTitle": "Everything you need,\nnothing in the way",
+		"highlightDesc": "Purpose-built for fast, predictable batch renaming right in your browser.",
 		"hl1Title": "Rule Chains",
-		"hl1Desc": "Chain 7 rule types — find & replace, regex, sequences, case styles, insert, remove, and custom JS — to bulk rename files in any order.",
+		"hl1Desc": "Combine 7 composable rule types — find & replace, regex, sequences, case styles, insert, remove, and custom JS — in any order.",
 		"hl2Title": "Live Preview",
-		"hl2Desc": "Check every filename change in real time so you can verify results before you rename files.",
+		"hl2Desc": "Every edit updates the diff preview instantly so you can verify each filename before applying changes.",
 		"hl3Title": "Conflict Detection",
-		"hl3Desc": "Automatically detects duplicate filenames before you batch rename files, preventing accidental overwrites.",
+		"hl3Desc": "Automatically flags duplicate target names and invalid characters before execution to prevent accidental overwrites.",
 		"hl4Title": "100% Local & Private",
-		"hl4Desc": "Rename files and extract metadata directly in your browser. Your files never leave your device — no cloud uploads, no server storage.",
+		"hl4Desc": "Renaming and metadata extraction run locally in your browser. Your files never leave your device — no uploads, no cloud storage.",
 		"hl5Title": "Undo & Script Export",
-		"hl5Desc": "Built-in undo/redo when you bulk rename files, plus Bash or PowerShell script export for offline batch renaming.",
+		"hl5Desc": "Built-in undo/redo after execution, plus Bash, PowerShell, JSON, and CSV export for terminal or team workflows.",
 		"hl6Title": "Free & Open Source",
-		"hl6Desc": "Bulk rename files for free with no sign-up, no trials, and no paywalls. Fully open-source on GitHub.",
+		"hl6Desc": "Free forever with no sign-up, no file limits, and no paywalls. Full source code available on GitHub.",
 		"ctaTitle": "Bulk rename files in seconds, not hours.",
 		"ctaDesc": "Use Rename.Tools to bulk rename thousands of files locally in your browser. Free, fast, and private — no downloads or uploads.",
 		"ctaButton": "Start Renaming Now",
@@ -124,7 +124,7 @@
 			},
 			"archives": {
 				"tab": "Document Archives",
-				"title": "Tame your document chaos",
+				"title": "Clean up messy documents",
 				"desc": "Add date prefixes, remove version suffixes, standardize naming across departments, or prepare files for archival."
 			},
 			"tryWorkflow": "Open in App",
@@ -230,11 +230,11 @@
 		"faq7Q": "Can I rename files using regex, EXIF dates, or music metadata?",
 		"faq7A": "Yes. You can chain regular expressions with capture groups, sequential numbering, case conversion, and metadata variables such as photo EXIF capture dates, camera models, and audio artist or track tags — all extracted locally in your browser without uploading files.",
 		"faq8Q": "What if I make a mistake while batch renaming files?",
-		"faq8A": "Every change is shown in a real-time diff preview with automatic duplicate conflict detection before any file is modified. After you bulk rename files directly in the browser, you can use built-in Undo or export a reverse Bash/PowerShell script to restore the original filenames."
+		"faq8A": "Every change appears in a real-time diff preview with automatic duplicate conflict detection before any file is modified. After renaming directly in the browser, you can click Undo to revert the batch or export a reverse Bash undo script (.sh) beforehand."
 	},
 	"features": {
 		"heroTitle": "Every feature,\nin full detail",
-		"heroDesc": "From powerful rule chains to intelligent automation, explore every capability that makes Rename.Tools the most complete browser-based bulk file renamer.",
+		"heroDesc": "From 7 composable rule types and live diff previews to EXIF metadata, TMDb matching, and script export — a complete reference to what Rename.Tools can do.",
 		"cta": "Start Renaming — Free",
 		"category": {
 			"rules": "Rule System",
@@ -256,8 +256,8 @@
 				"c4": "Replace from start or end of filename",
 				"c5": "Works on name, extension, or full filename"
 			},
-			"before": "IMG_20240315_vacation (1).jpg",
-			"after": "vacation_20240315.jpg",
+			"before": "IMG_20240315_vacation_01.jpg",
+			"after": "Photo_20240315_vacation_01.jpg",
 			"bestFor": "Quick text cleanup and standardization"
 		},
 		"insert": {
@@ -314,7 +314,7 @@
 				"c4": "Remove patterns: brackets, trailing numbers, special chars",
 				"c5": "Extract and restructure dates, IDs, and metadata"
 			},
-			"before": "2024-03-15 Trip to Paris [DRAFT].docx",
+			"before": "2024-03-15_Trip_to_Paris [DRAFT].docx",
 			"after": "Trip_to_Paris_2024-03-15.docx",
 			"bestFor": "Complex transformations needing pattern matching"
 		},
@@ -330,7 +330,7 @@
 				"c6": "Sandboxed execution for safety"
 			},
 			"before": "DSC_0042.CR2",
-			"after": "2024-03-15_sunset_042.CR2",
+			"after": "2024-03-15_DSC_0042.CR2",
 			"bestFor": "Unlimited flexibility for advanced users"
 		},
 		"removeCleanup": {
@@ -343,8 +343,8 @@
 				"c4": "Multi-select: combine cleanup types in one pass",
 				"c5": "Scope control: apply to name, extension, or full filename"
 			},
-			"before": "  [2024] report (final v3).pdf",
-			"after": "report.pdf",
+			"before": "[2024] report_final!!.pdf",
+			"after": "report_final.pdf",
 			"bestFor": "Stripping unwanted characters and file clutter"
 		},
 		"preview": {
@@ -416,7 +416,7 @@
 			},
 			"scriptExport": {
 				"title": "Script Export",
-				"desc": "Export your entire rename operation as Bash, PowerShell, or CSV. Generate undo scripts to reverse any operation. Perfect for CI/CD pipelines or remote servers."
+				"desc": "Export your rename plan as Bash (.sh), PowerShell (.ps1), JSON, or CSV, plus a Bash undo script (.sh) to reverse changes. Ideal for Firefox/Safari, CI/CD, or remote servers."
 			}
 		},
 		"privacy": {
@@ -446,7 +446,7 @@
 			},
 			"freeForever": {
 				"title": "Free Forever",
-				"desc": "No trials, no premium tiers, no paywalls. Every feature is available to everyone. No sign-up required."
+				"desc": "No trials, no premium tiers, no paywalls, and no sign-up. Every feature is free for everyone."
 			}
 		},
 		"ctaTitle": "Ready to rename smarter?",
@@ -457,7 +457,21 @@
 		"capabilities": "Key capabilities",
 		"example": "Example",
 		"before": "Before",
-		"after": "After"
+		"after": "After",
+		"heroBadge": "Complete Feature & Rule Reference",
+		"specRules": "7 composable rule types",
+		"specTemplates": "11 built-in templates",
+		"specVariables": "16 template variables",
+		"specLocal": "100% local in browser",
+		"browseGuides": "Browse Guides",
+		"navLabel": "Feature categories",
+		"tryInApp": "Try in workspace",
+		"variables": {
+			"title": "Supported Template Variables",
+			"desc": "Use dynamic placeholders inside Add / Insert Text and Auto Sequence templates. Load photo or audio metadata first to resolve EXIF and media tags.",
+			"commonLabel": "File, Date & Sequence Variables",
+			"metadataLabel": "EXIF & Audio Metadata Variables"
+		}
 	},
 	"rename": {
 		"app": {
@@ -827,7 +841,8 @@
 			"delete": "Delete preset",
 			"pin": "Pin preset",
 			"unpin": "Unpin preset",
-			"shareHint": "Copy this link to share the rules. It contains the preset text, but not your selected files."
+			"shareHint": "Copy this link to share the rules. It contains the preset text, but not your selected files.",
+			"ruleCount": "{count, plural, one {# rule} other {# rules}}"
 		},
 		"preview": {
 			"title": "Preview",
@@ -1044,7 +1059,7 @@
 		}
 	},
 	"about": {
-		"title": "About This Project",
+		"title": "About Rename.Tools",
 		"description": "An open-source tool for previewing and applying bulk filename changes locally in your browser.",
 		"techStack": "Tech Stack",
 		"items": {
@@ -1077,7 +1092,7 @@
 		"text": "Loading..."
 	},
 	"footer": {
-		"tagline": "A powerful browser-based bulk file renaming tool. Supports regex, rule chains, live preview — all processing done locally with complete privacy.",
+		"tagline": "Free, open-source bulk file renamer in your browser. Regex, rule chains, and live preview — 100% local with zero file uploads.",
 		"privacyBadge": "Local file processing · No file uploads",
 		"legalTitle": "Legal",
 		"resourcesTitle": "Resources",
@@ -1167,6 +1182,8 @@
 		"media": "Music and video naming guide",
 		"regex": "Regex renaming guide",
 		"sequence": "Sequence numbering guide",
-		"english": "English"
+		"english": "English",
+		"prefixSuffix": "Prefix & suffix guide",
+		"spaces": "Spaces & separators guide"
 	}
 }

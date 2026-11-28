@@ -225,10 +225,10 @@ const baseGuides: BaseGuide[] = [
 								"固定日期模板生成 2026-05-22_001.jpg 和 2026-05-22_002.jpg。滚动规则面板可查看每条规则。",
 						},
 						steps: [
-							"保持作用域为“名称”。添加查找替换：查找 IMG_，替换为空。第一步预览应为 0421.jpg。",
-							"在查找替换后添加序号：数字，起始值 1，步长 1，补零 3 位，全局作用域。本例关闭“保留原始编号”和“编号前排序”。",
-							"将序号模板设为 2026-05-22_{n}。非空模板会替换整个名称，因此移除原编号 0421；“名称”作用域会保留 .jpg。",
-							"示例日期是固定文字，方便在任何日期复现。使用 {date}_{n} 可取当前 UTC 日期；加载照片元数据后，使用 {exif.date}_{n} 可取拍摄日期。",
+							"保持作用域为「名称」。添加「查找替换」：查找 IMG_，替换留空，此时预览变为 0421.jpg。",
+							"在查找替换后添加「序号」：数字，起始值 1，步长 1，补零位数 3，全局作用域；关闭「保留原有序号」和「编号前先排序」。",
+							"将序号模板设为 2026-05-22_{n}。非空模板会替换整个名称，因此原编号 0421 会被覆盖，「名称」作用域则完整保留 .jpg。",
+							"示例日期为固定文本，方便随时复现。使用 {date}_{n} 可取当前 UTC 日期；加载照片元数据后，使用 {exif.date}_{n} 可取实际拍摄日期。",
 							"依次导入 IMG_0421.jpg、IMG_0422.jpg，确认预览结果分别为 2026-05-22_001.jpg、2026-05-22_002.jpg。",
 						],
 						examples: [
@@ -442,12 +442,12 @@ const baseGuides: BaseGuide[] = [
 							caption: "固定日期与 tokyo 模板替换名称，并保留 .JPG、.HEIC 扩展名。",
 						},
 						steps: [
-							"按顺序导入 DSC_0007.JPG、IMG_1842.HEIC，保持作用域为“名称”。",
-							"添加序号：数字，起始 1，步长 1，补零 3 位，全局作用域；关闭排序和“保留原始编号”。",
-							"模板设为 2026-05-22_{n}_tokyo。模板会替换整个名称，不需要再单独删除相机前缀。",
-							"预览应为 2026-05-22_001_tokyo.JPG、2026-05-22_002_tokyo.HEIC。日期和 tokyo 是固定的示例文字。",
-							"实际按拍摄日期命名时，先加载图像元数据，再将模板改为 {exif.date}_{n}_tokyo。{date} 代表当前 UTC 日期，不是拍摄日期。",
-							"缺少 EXIF 时，预览会保留字面量 {exif.date}。请将这些文件分批处理并填写已知日期，不要执行含未解析占位符的结果。",
+							"按顺序导入 DSC_0007.JPG、IMG_1842.HEIC，保持作用域为「名称」。",
+							"添加「序号」：数字，起始值 1，步长 1，补零位数 3，全局作用域；关闭「编号前先排序」和「保留原有序号」。",
+							"模板设为 2026-05-22_{n}_tokyo。模板会直接替换整个名称，不需要再单独删除相机前缀。",
+							"预览应为 2026-05-22_001_tokyo.JPG、2026-05-22_002_tokyo.HEIC。这里的日期和 tokyo 是固定示例文本。",
+							"实际按拍摄日期命名时，先加载照片元数据，再将模板改为 {exif.date}_{n}_tokyo。{date} 代表当前 UTC 日期，而非拍摄日期。",
+							"缺少 EXIF 时，预览会原样保留 {exif.date}。请将这些文件分批处理并填写已知日期，不要执行含未解析占位符的结果。",
 						],
 					},
 					{
@@ -497,7 +497,7 @@ const baseGuides: BaseGuide[] = [
 							{
 								before: "Edits/final_export_3.jpg",
 								after: "Edits/client-a_2026-05-22_v03.jpg",
-								note: "使用独立预设：名称作用域；序号补零 2 位，开启保留原始编号，提取模式 (\\d+)，模板 client-a_2026-05-22_v{n}。Edits 文件夹不变。",
+								note: "使用独立预设：名称作用域；序号补零 2 位，开启「保留原有序号」，提取模式 (\\d+)，模板 client-a_2026-05-22_v{n}。Edits 文件夹路径不变。",
 							},
 						],
 					},
@@ -653,12 +653,12 @@ const baseGuides: BaseGuide[] = [
 							caption: "日期捕获组加空格清理，生成 invoice_client-a_2026-05-22.pdf。",
 						},
 						steps: [
-							"保持作用域为“名称”。添加正则替换，模式两侧不加 /。以下配方分别使用，不是依次叠加的规则链。",
-							"移除方括号备注：模式 \\s*\\[[^\\]]+\\]，替换为空，标志 g。",
-							"把开头日期移到末尾：模式 ^(\\d{4}-\\d{2}-\\d{2})\\s+(.+)$，替换为 $2_$1，标志留空。如需全部使用下划线，再用查找替换处理空格。",
+							"保持作用域为「名称」。添加「正则替换」，模式两侧不要加 /。以下各条规则分别独立使用，无需叠加。",
+							"移除方括号备注：模式 \\s*\\[[^\\]]+\\]，替换留空，标志 g。",
+							"把开头日期移到末尾：模式 ^(\\d{4}-\\d{2}-\\d{2})\\s+(.+)$，替换为 $2_$1，标志留空。如需全部使用下划线，再加一条「查找替换」处理空格。",
 							"统一剧集大小写：模式 s(\\d+)e(\\d+)，替换为 S$1E$2，标志 gi。",
-							"压缩重复空白：模式 \\s+，替换为一个真实空格，标志 g。",
-							"预览匹配及不匹配的文件名，再将规则用于真实文件夹。",
+							"合并连续空白：模式 \\s+，替换为一个普通空格，标志 g。",
+							"先用匹配和不匹配的文件名一起预览，确认无误后再应用到真实文件夹。",
 						],
 					},
 					{
@@ -706,7 +706,7 @@ const baseGuides: BaseGuide[] = [
 							{
 								before: "My Vacation Photos.jpg",
 								after: "my-vacation-photos.jpg",
-								note: "这是大小写/风格转换任务，不需要正则。",
+								note: "这是「大小写/样式」转换任务，不需要写正则。",
 							},
 						],
 					},
@@ -846,7 +846,7 @@ const baseGuides: BaseGuide[] = [
 							{
 								before: "photo 1.jpg, photo 2.jpg, photo 10.jpg",
 								after: "001_photo.jpg, 002_photo.jpg, 010_photo.jpg",
-								note: "名称作用域；序号补零 3 位，开启保留原始编号，模式 (\\d+)，模板 {n}_photo。这里保留原编号 10，而不是给第三个文件重新编号。",
+								note: "名称作用域；序号补零 3 位，开启「保留原有序号」，提取模式 (\\d+)，模板 {n}_photo。这样会保留原编号 10，而不是把第三个文件重编为 003。",
 							},
 						],
 					},
@@ -874,7 +874,7 @@ const baseGuides: BaseGuide[] = [
 							{
 								before: "scan.jpg",
 								after: "archive_2026_001_scan.jpg",
-								note: "名称作用域；数字序号，起始 1，步长 1，补零 3 位，模板 archive_2026_{n}_{name}，关闭保留原始编号。",
+								note: "名称作用域；数字序号，起始值 1，步长 1，补零 3 位，模板 archive_2026_{n}_{name}，关闭「保留原有序号」。",
 							},
 						],
 					},
@@ -882,14 +882,14 @@ const baseGuides: BaseGuide[] = [
 						title: "原始编号有意义时不要重排",
 						body: [
 							"有些文件本来就带有重要编号：扫描页、导出帧、章节文件或连拍照片。这种情况下，不一定要按导入顺序重新生成序号。",
-							"当文件名里的数字就是顺序来源时，可以使用“保留原始编号”。Rename.Tools 会提取原编号，统一补零，并保持新旧文件名之间的关系清晰。",
+							"当文件名里的数字本身就是顺序依据时，请开启「保留原有序号」。Rename.Tools 会提取原编号并统一补零，让新旧文件名一一对应。",
 						],
 						steps: [
-							"在序号规则中开启“保留原始编号”。",
-							"简单文件名可以保留提取模式 (\\d+)。",
-							"如果文件名里有多个数字，使用更具体的模式，例如 page-(\\d+)。",
-							"下例补零设为 3 位，模板设为 page_{n}_scan，作用域保持为“名称”。",
-							"预览提取失败的文件；它们会回退到普通序号逻辑。",
+							"在序号规则中开启「保留原有序号」。",
+							"文件名里只有一个数字时，保留默认提取模式 (\\d+) 即可。",
+							"如果文件名包含多个数字，请写更具体的提取模式，例如 page-(\\d+)。",
+							"下例将补零设为 3 位、模板设为 page_{n}_scan，作用域保持为「名称」。",
+							"预览未能提取到数字的文件；它们会自动回退到普通递增序号。",
 						],
 						examples: [
 							{
@@ -906,16 +906,16 @@ const baseGuides: BaseGuide[] = [
 							"为了结果可预测，编号前应明确选择排序方式。相机文件通常适合按名称排序，文档批次可以按修改时间排序，按扩展名排序则适合不同文件类型分别编号。",
 						],
 						steps: [
-							"当导入顺序没有意义时，开启“编号前排序”。",
-							"相机类文件名通常选择按文件名排序。",
-							"按创建或导出顺序整理文档时，可选择修改时间。",
-							"检查预览中的第一个和最后一个编号，确认顺序正确。",
+							"当导入顺序不可靠时，开启「编号前先排序」。",
+							"相机类文件名通常适合按文件名排序。",
+							"按创建或导出顺序整理文档时，可按修改时间排序。",
+							"核对预览中的首尾编号，确认顺序符合预期。",
 						],
 						examples: [
 							{
 								before: "scan10.jpg, scan2.jpg, scan1.jpg",
 								after: "003_scan10.jpg, 002_scan2.jpg, 001_scan1.jpg",
-								note: "名称作用域；起始 1，步长 1，补零 3 位，模板 {n}_{name}，关闭保留原始编号；开启编号前排序，选择文件名、升序、自然排序。结果按原输入顺序列出，scan10 得到 003，而不是 010。",
+								note: "名称作用域；起始值 1，步长 1，补零 3 位，模板 {n}_{name}，关闭「保留原有序号」；开启「编号前先排序」，选择文件名、升序、自然排序。列表仍按原输入顺序显示，scan10 排在第 3 位因此得到 003。",
 							},
 						],
 					},
@@ -982,9 +982,9 @@ const baseGuides: BaseGuide[] = [
 						},
 						steps: [
 							"Keep Scope on Name. Add Regex Replace: ^(.+)\\.s(\\d+)e(\\d+).*$, replacement $1 S$2E$3, flags i.",
-							"Add Find & Replace: find a literal dot, replace with a space, Match all on. The .mkv extension is unchanged because Scope is Name.",
+							"Add Find & Replace: find a literal dot, replace with a space, Replace all on. The .mkv extension is unchanged because Scope is Name.",
 							"Add Case/Style: Title Case, style None. This makes the show name readable while preserving S01E03.",
-							"This recipe expects a dot before the episode code. Files with different separators need their own pattern; preview unmatched files.",
+							"This rule chain expects a dot before the episode code. Files with different separators need their own pattern; preview unmatched files.",
 							"Preview the full season before executing.",
 						],
 						examples: [
@@ -998,7 +998,7 @@ const baseGuides: BaseGuide[] = [
 						title: "Keep media server compatibility",
 						body: [
 							"Use consistent separators and avoid changing extensions unless you are intentionally converting files elsewhere. Rename.Tools changes names, not media formats.",
-							"For shared libraries, prefer predictable patterns over clever names. A boring format that sorts correctly is easier to maintain and easier for other tools to parse.",
+							"For shared libraries, prefer predictable patterns over clever wording. A consistent format that sorts cleanly is easier to maintain and easier for media servers to parse.",
 							"Before renaming a large library, test one album or one season. Media libraries often contain edge cases: bonus tracks, specials, trailers, commentary files, subtitles, and multi-part episodes.",
 						],
 					},
@@ -1063,22 +1063,22 @@ const baseGuides: BaseGuide[] = [
 					{
 						title: "视频与剧集清理",
 						body: [
-							"视频文件常包含点号、清晰度标签、发布组名称和不统一的集数大小写。可以用正则提取剧名和集数代码，再用查找替换清理分隔符。",
-							"如果你有 TMDb API Key，可以使用媒体刮削功能匹配剧集，并在生成最终名称前引入更准确的标题。如果不想使用 TMDb，也可以只用正则统一 S01E03 这类剧集格式。",
-							"对媒体服务器来说，一致性比聪明的命名更重要。给一个媒体库选择一种格式，并跨季复用。",
+							"视频文件常包含点号、清晰度标签、发布组名称和不统一的集数大小写。可以先用正则提取剧名和集数编号，再用查找替换把点号换成空格。",
+							"如果你配置了 TMDb API Key，可以用影视刮削功能匹配剧集并自动补全官方单集标题；不想使用 TMDb 时，单靠正则也能把 S01E03 这类剧集名整理得整整齐齐。",
+							"对媒体服务器而言，规范统一比花哨的命名更重要。选定一套格式后，跨季、跨剧集保持一致即可。",
 						],
 						image: {
 							src: "/guides/screenshots/media-zh.png",
-							alt: "正则、分隔符清理和标题式大小写生成 Show Name S01E03.mkv。滚动规则面板可查看全部三条规则。",
+							alt: "依次通过正则替换、点号转空格和首字母大写，生成 Show Name S01E03.mkv。滚动规则面板可查看全部三条规则。",
 							caption:
-								"正则、分隔符清理和标题式大小写生成 Show Name S01E03.mkv。滚动规则面板可查看全部三条规则。",
+								"依次通过正则替换、点号转空格和首字母大写，生成 Show Name S01E03.mkv。滚动规则面板可查看全部三条规则。",
 						},
 						steps: [
-							"保持作用域为“名称”。添加正则替换：模式 ^(.+)\\.s(\\d+)e(\\d+).*$，替换为 $1 S$2E$3，标志 i。",
-							"添加查找替换：查找一个点号，替换为一个空格，开启全部匹配。“名称”作用域会保留 .mkv 扩展名。",
-							"添加大小写/风格：标题式，风格选无。这样规范剧名并保留 S01E03。",
-							"该配方要求剧集编号前是点号；其他分隔符需要调整模式，请检查未匹配的文件。",
-							"执行前预览整季文件。",
+							"保持作用域为「名称」。添加「正则替换」：模式 ^(.+)\\.s(\\d+)e(\\d+).*$，替换为 $1 S$2E$3，标志 i。",
+							"添加「查找替换」：查找 .（英文点号），替换为一个空格，勾选「全部替换」。「名称」作用域会完整保留 .mkv 扩展名。",
+							"添加「大小写/样式」：模式选「首字母大写」，样式转换选「无」，既让剧名更整齐，又保留 S01E03。",
+							"这组规则默认集数编号前是点号；若原文件名使用其他分隔符，请相应调整正则并检查未匹配的文件。",
+							"正式执行前先完整预览整季文件。",
 						],
 						examples: [
 							{
@@ -1090,28 +1090,28 @@ const baseGuides: BaseGuide[] = [
 					{
 						title: "保持媒体服务器兼容",
 						body: [
-							"使用统一分隔符，除非你在其他工具里真正转换了格式，否则不要修改扩展名。Rename.Tools 只改文件名，不转换媒体格式。",
-							"共享媒体库更适合可预测的格式，而不是过于聪明的命名。能正确排序、容易被其他工具解析的普通格式，更适合长期维护。",
-							"大规模重命名前，先测试一个专辑或一季。媒体库经常有特殊情况：bonus track、特别篇、预告片、花絮、字幕、多段剧集等。",
+							"保持分隔符一致，不要随意改动扩展名——Rename.Tools 只修改文件名，不会转换媒体编码格式。",
+							"共享媒体库更看重稳定、可预测的命名规范，而不是花哨的写法。能正确排序、容易被播放器与媒体服务器解析的格式，长期维护最省心。",
+							"大规模整理前，先拿一张专辑或一季剧集试跑。媒体库中常见附赠曲目（Bonus Track）、特别篇、预告片、花絮、外挂字幕和多段剧集等特殊文件，提前预览最稳妥。",
 						],
 					},
 					{
 						title: "字幕和花絮要分开处理",
 						body: [
-							"字幕文件需要和视频文件保持相同基础名称，播放器才能自动识别。不要把只适合视频的清理规则直接套到 .srt 或 .ass 文件上，除非结果仍然和视频名称匹配。",
-							"预告片、访谈、sample、幕后花絮等 extras 通常不符合 S01E03 规则，建议筛选成单独批次处理。",
+							"外挂字幕必须与视频保持相同的基础名称，播放器才能自动挂载。不要把只针对视频的规则直接套用到 .srt 或 .ass 文件上，除非改完后名称仍与视频严格一致。",
+							"预告片、访谈、样片与幕后花絮等附赠视频通常不符合 S01E03 规则，建议筛选出来单独分批处理。",
 						],
 						steps: [
 							"视频和字幕规则不同时，分别筛选处理。",
 							"重命名剧集后，检查字幕基础名称是否仍和视频一致。",
-							"花絮文件可以放入单独文件夹，或添加 extras、trailer 等清晰后缀。",
-							"处理混合媒体文件夹前，先导出方案审查。",
+							"花絮文件可放入单独文件夹，或加上 extras、trailer 等清晰后缀。",
+							"处理混合媒体文件夹前，先导出方案核对。",
 						],
 						examples: [
 							{
 								before: "show.name.s01e03.1080p.en.srt",
 								after: "Show Name S01E03.en.srt",
-								note: "字幕使用独立规则链：名称作用域；正则 ^(.+)\\.s(\\d+)e(\\d+).*\\.([a-z]{2})$，替换为 $1 S$2E$3，标志 i；点号替换为空格；标题式；最后为这批英文字幕在末尾插入 .en。",
+								note: "字幕使用独立规则链：名称作用域；正则 ^(.+)\\.s(\\d+)e(\\d+).*\\.([a-z]{2})$，替换为 $1 S$2E$3，标志 i；点号替换为空格；首字母大写；最后在末尾插入 .en。",
 							},
 						],
 					},

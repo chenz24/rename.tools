@@ -3,16 +3,16 @@
 		"title": "Renommer des fichiers par lots, 100% local — Rename.Tools",
 		"description": "Renommez vos fichiers par lots avec expressions régulières, numérotation et aperçu. Gratuit, dans votre navigateur, sans téléverser vos fichiers.",
 		"app": {
-			"title": "Rename.Tools | Outil de Renommage de Fichiers par Lots en Ligne - Gratuit, Rapide et Privé",
-			"description": "Renommez des milliers de fichiers instantanément dans votre navigateur avec regex, séquences et chaînes de règles. Aperçu en temps réel, support annuler/refaire, extraction de métadonnées. Traitement 100% local - vos fichiers ne quittent jamais votre appareil. Gratuit pour toujours."
+			"title": "Espace de travail — Rename.Tools",
+			"description": "Espace de travail dans le navigateur pour prévisualiser et exécuter des renommages locaux par lots avec chaînes de règles, annulation et export de scripts."
 		},
 		"about": {
 			"title": "À propos - Rename.Tools",
 			"description": "Un outil libre pour prévisualiser et appliquer des renommages par lots dans votre navigateur."
 		},
 		"features": {
-			"title": "Fonctionnalités - Rename.Tools",
-			"description": "Explorez toutes les fonctionnalités : motifs regex, séquences, conversion de casse, JavaScript personnalisé, extraction de métadonnées et plus encore."
+			"title": "Fonctionnalités et référence des règles — Rename.Tools",
+			"description": "Référence complète de Rename.Tools : 7 types de règles, 16 variables dynamiques, aperçu en direct, résolution des conflits, métadonnées EXIF/audio, TMDb et export Bash/PowerShell/JSON/CSV."
 		},
 		"privacy": {
 			"title": "Politique de Confidentialité - Rename.Tools",
@@ -25,6 +25,10 @@
 		"disclaimer": {
 			"title": "Avertissement - Rename.Tools",
 			"description": "Avertissement important et informations de responsabilité pour les utilisateurs de Rename.Tools."
+		},
+		"guides": {
+			"title": "Guides pour renommer des fichiers | Rename.Tools",
+			"description": "Guides pratiques de renommage par lot : regex, numérotation, photos, musique, vidéos, préfixes et espaces."
 		}
 	},
 	"header": {
@@ -120,7 +124,7 @@
 			},
 			"archives": {
 				"tab": "Archives de Documents",
-				"title": "Maîtrisez le chaos de vos documents",
+				"title": "Mettre de l'ordre dans vos documents",
 				"desc": "Ajoutez des préfixes de date, supprimez les suffixes de version, standardisez le nommage entre les départements ou préparez les fichiers pour l'archivage."
 			},
 			"tryWorkflow": "Ouvrir dans l’app",
@@ -226,7 +230,7 @@
 		"faq7Q": "Puis-je utiliser des regex, dates EXIF ou tags audio ?",
 		"faq7A": "Oui. Vous pouvez combiner expressions régulières avec groupes de capture, numérotation, casse et métadonnées (date EXIF photo, modèle d’appareil, artiste ou numéro de piste), le tout extrait localement sans envoyer vos fichiers.",
 		"faq8Q": "Que faire en cas d’erreur lors du renommage par lots ?",
-		"faq8A": "Chaque modification s’affiche en direct avec détection automatique des doublons avant exécution. Après un renommage direct, utilisez la fonction Annuler intégrée ou exportez un script inverse Bash/PowerShell pour restaurer les noms d’origine."
+		"faq8A": "Chaque modification s’affiche en direct avec détection automatique des doublons avant exécution. Après un renommage direct, utilisez la fonction Annuler intégrée ou exportez à l’avance un script d’annulation Bash (.sh) pour restaurer les noms d’origine."
 	},
 	"features": {
 		"heroTitle": "Chaque fonctionnalité,\nen détail complet",
@@ -252,8 +256,8 @@
 				"c4": "Remplacer depuis le début ou la fin du nom de fichier",
 				"c5": "Fonctionne sur le nom, l'extension ou le nom complet"
 			},
-			"before": "IMG_20240315_vacation (1).jpg",
-			"after": "vacation_20240315.jpg",
+			"before": "IMG_20240315_vacation_01.jpg",
+			"after": "Photo_20240315_vacation_01.jpg",
 			"bestFor": "Nettoyage rapide de texte et standardisation"
 		},
 		"insert": {
@@ -310,7 +314,7 @@
 				"c4": "Supprimer les motifs : crochets, numéros de fin, caractères spéciaux",
 				"c5": "Extraire et restructurer les dates, ID et métadonnées"
 			},
-			"before": "2024-03-15 Trip to Paris [DRAFT].docx",
+			"before": "2024-03-15_Trip_to_Paris [DRAFT].docx",
 			"after": "Trip_to_Paris_2024-03-15.docx",
 			"bestFor": "Transformations complexes nécessitant une correspondance de motifs"
 		},
@@ -326,7 +330,7 @@
 				"c6": "Exécution en bac à sable pour la sécurité"
 			},
 			"before": "DSC_0042.CR2",
-			"after": "2024-03-15_sunset_042.CR2",
+			"after": "2024-03-15_DSC_0042.CR2",
 			"bestFor": "Flexibilité illimitée pour les utilisateurs avancés"
 		},
 		"removeCleanup": {
@@ -339,8 +343,8 @@
 				"c4": "Multi-sélection : combiner les types de nettoyage en une seule passe",
 				"c5": "Contrôle de portée : appliquer au nom, à l'extension ou au nom complet"
 			},
-			"before": "  [2024] report (final v3).pdf",
-			"after": "report.pdf",
+			"before": "[2024] report_final!!.pdf",
+			"after": "report_final.pdf",
 			"bestFor": "Suppression de caractères indésirables et désordre de fichiers"
 		},
 		"preview": {
@@ -412,7 +416,7 @@
 			},
 			"scriptExport": {
 				"title": "Exportation de Scripts",
-				"desc": "Exportez toute votre opération de renommage sous forme de Bash, PowerShell ou CSV. Générez des scripts d'annulation pour inverser toute opération. Parfait pour les pipelines CI/CD ou les serveurs distants."
+				"desc": "Exportez votre plan de renommage en Bash (.sh), PowerShell (.ps1), JSON ou CSV, avec un script d'annulation Bash (.sh) pour revenir en arrière. Idéal pour Firefox/Safari, CI/CD ou serveurs distants."
 			}
 		},
 		"privacy": {
@@ -453,7 +457,21 @@
 		"capabilities": "Capacités clés",
 		"example": "Exemple",
 		"before": "Avant",
-		"after": "Après"
+		"after": "Après",
+		"heroBadge": "Référence complète des fonctionnalités",
+		"specRules": "7 types de règles combinables",
+		"specTemplates": "11 modèles intégrés",
+		"specVariables": "16 variables dynamiques",
+		"specLocal": "100 % local dans le navigateur",
+		"browseGuides": "Parcourir les guides",
+		"navLabel": "Catégories de fonctionnalités",
+		"tryInApp": "Essayer dans l'espace de travail",
+		"variables": {
+			"title": "Variables de modèle prises en charge",
+			"desc": "Utilisez ces variables dynamiques dans les règles Ajouter / Insérer du texte et Séquence automatique. Chargez d'abord les métadonnées pour résoudre les balises EXIF et audio.",
+			"commonLabel": "Variables de fichier, date et séquence",
+			"metadataLabel": "Variables de métadonnées EXIF et audio"
+		}
 	},
 	"rename": {
 		"app": {
@@ -471,19 +489,19 @@
 			"preferences": "Préférences",
 			"preferencesDesc": "Configurez les paramètres et comportements globaux de l'application.",
 			"preferencesPlaceholder": "Plus de paramètres à venir...",
-			"kofiTooltip": "Small coffee, big motivation. Thanks for the support ☕",
+			"kofiTooltip": "Un petit café, une grande motivation. Merci pour votre soutien ☕",
 			"tmdb": {
-				"title": "TMDB API Key",
-				"configured": "✓ Configured",
-				"description": "Used for automatic movie/TV show metadata matching. You can get a free API Key at themoviedb.org.",
-				"placeholder": "Enter TMDB API Key",
-				"clear": "Clear",
-				"validating": "Validating...",
-				"save": "Save",
-				"errorInvalid": "API Key is invalid",
-				"errorNetwork": "Network error, please retry",
-				"errorTimeout": "Validation timed out",
-				"errorUnknown": "Unknown error"
+				"title": "Clé API TMDb",
+				"configured": "✓ Configurée",
+				"description": "Utilisée pour associer automatiquement les métadonnées de films et séries. Vous pouvez obtenir une clé gratuite sur themoviedb.org.",
+				"placeholder": "Saisir la clé API TMDb",
+				"clear": "Effacer",
+				"validating": "Validation...",
+				"save": "Enregistrer",
+				"errorInvalid": "Clé API invalide",
+				"errorNetwork": "Erreur réseau, veuillez réessayer",
+				"errorTimeout": "Délai de validation dépassé",
+				"errorUnknown": "Erreur inconnue"
 			},
 			"feedback": "Votre avis",
 			"feedbackTooltip": "Envoyer un problème ou une suggestion par e-mail",
@@ -542,10 +560,13 @@
 			"caseSensitive": "Sensible à la Casse",
 			"valuePlaceholder": "Entrez une valeur...",
 			"addCondition": "Ajouter une Condition",
-			"removeCondition": "Supprimer",
-			"apply": "Appliquer le Filtre",
-			"clear": "Effacer le Filtre",
-			"noConditions": "Aucune condition de filtre. Ajoutez-en une ci-dessus."
+			"noConditions": "Aucune condition de filtre. Ajoutez-en une ci-dessus.",
+			"placeholderName": "Saisir un nom de fichier...",
+			"placeholderExtension": "ex. jpg, png, pdf",
+			"placeholderSize": "ex. 100KB, 5MB, 1GB",
+			"placeholderModified": "Choisir une date",
+			"where": "Où",
+			"clearAll": "Tout effacer"
 		},
 		"rules": {
 			"title": "Chaîne de Règles",
@@ -820,7 +841,8 @@
 			"delete": "Supprimer le modèle",
 			"pin": "Épingler le modèle",
 			"unpin": "Désépingler le modèle",
-			"shareHint": "Copiez ce lien pour partager les règles. Il contient le texte du modèle, mais pas les fichiers sélectionnés."
+			"shareHint": "Copiez ce lien pour partager les règles. Il contient le texte du modèle, mais pas les fichiers sélectionnés.",
+			"ruleCount": "{count, plural, one {# règle} other {# règles}}"
 		},
 		"preview": {
 			"title": "Aperçu",
@@ -957,12 +979,7 @@
 			"exportReverse": "Exporter le Script d'Annulation",
 			"progress": "Progression",
 			"log": "Journal d'Exécution",
-			"renaming": "Renommage en cours...",
 			"success": "Succès",
-			"successDesc": "{count} fichiers renommés avec succès",
-			"error": "Erreur",
-			"errorDesc": "Échec du renommage de certains fichiers. Consultez la console pour plus de détails.",
-			"done": "Terminé",
 			"failed": "Échoué",
 			"skipped": "Ignoré",
 			"timestampWarning": "Je comprends : le renommage modifiera les horodatages de modification des fichiers",
@@ -1042,11 +1059,11 @@
 		}
 	},
 	"about": {
-		"title": "À propos de ce Projet",
+		"title": "À propos de Rename.Tools",
 		"description": "Un outil libre pour prévisualiser et appliquer des renommages par lots dans votre navigateur.",
 		"techStack": "Stack Technologique",
 		"items": {
-			"framework": "Framework: Next.js 16 with App Router",
+			"framework": "Framework : Next.js 16 avec App Router",
 			"styling": "Styles: Tailwind CSS 4",
 			"components": "Composants: shadcn/ui",
 			"i18n": "Internationalisation: next-intl",
@@ -1075,7 +1092,7 @@
 		"text": "Chargement..."
 	},
 	"footer": {
-		"tagline": "Un puissant outil de renommage par lots basé sur navigateur. Prend en charge regex, chaînes de règles, aperçu en direct — tout le traitement est effectué localement avec une confidentialité totale.",
+		"tagline": "Outil gratuit et open source de renommage de fichiers par lots dans le navigateur. Regex, chaînes de règles et aperçu en direct, 100 % en local.",
 		"privacyBadge": "Traitement local · Aucun téléversement de fichiers",
 		"legalTitle": "Légal",
 		"resourcesTitle": "Ressources",
@@ -1092,71 +1109,71 @@
 		"madeIn": "par des développeurs"
 	},
 	"legal": {
-		"backToHome": "Back to Home",
-		"lastUpdated": "Last Updated",
-		"termsTitle": "Terms of Service",
-		"termsIntro": "Welcome to Rename.Tools. Please read these terms carefully before using the service. By using this service, you agree to be bound by these terms.",
-		"termsAcceptance": "1. Acceptance of Terms",
-		"termsAcceptanceDesc": "By accessing and using Rename.Tools (hereinafter referred to as \"the Service\"), you agree to be bound by these Terms of Service. If you do not agree to any of these terms, please stop using the Service immediately. The Service is available to users worldwide, and you are responsible for ensuring that your use complies with applicable laws and regulations in your jurisdiction.",
-		"termsService": "2. Service Description",
+		"backToHome": "Retour à l'accueil",
+		"lastUpdated": "Dernière mise à jour",
+		"termsTitle": "Conditions d'utilisation",
+		"termsIntro": "Bienvenue sur Rename.Tools. Veuillez lire attentivement ces conditions avant d'utiliser le service. En utilisant ce service, vous acceptez d'être lié par ces conditions.",
+		"termsAcceptance": "1. Acceptation des conditions",
+		"termsAcceptanceDesc": "En accédant à Rename.Tools (ci-après « le Service ») et en l'utilisant, vous acceptez les présentes conditions d'utilisation. Si vous n'acceptez pas l'une de ces conditions, veuillez cesser immédiatement d'utiliser le Service. Vous êtes responsable du respect des lois applicables dans votre juridiction.",
+		"termsService": "2. Description du service",
 		"termsServiceDesc": "Le renommage et l’extraction des métadonnées se font dans votre navigateur sans envoyer les fichiers. Les recherches TMDb facultatives transmettent des termes de recherche à TMDb. Les statistiques du site sont distinctes du traitement des fichiers.",
-		"termsUserConduct": "3. User Conduct",
-		"termsUserConductDesc": "When using this Service, you agree to: not use the Service for any illegal purposes; not attempt to damage, interfere with, or bypass the security measures of the Service; not abuse the Service or harm other users' interests in any way; take full responsibility for your use of the Service and its outcomes.",
-		"termsIntellectual": "4. Intellectual Property",
-		"termsIntellectualDesc": "The source code of Rename.Tools is open source under the AGPL-3.0 License. You are free to use, modify, and distribute the source code, provided you retain the original copyright notice and comply with the AGPL-3.0 requirements for network use. Trademarks, logos, and brand names of this Service belong to their respective owners.",
-		"termsDisclaimer": "5. Limitation of Liability",
-		"termsDisclaimerDesc": "The Service is provided on an \"as is\" and \"as available\" basis without any express or implied warranties. To the maximum extent permitted by law, we are not liable for: any direct, indirect, incidental, special, or consequential damages arising from the use or inability to use the Service; any data loss, file corruption, or system failure; any actions or content of third parties.",
-		"termsLiability": "6. Assumption of Risk",
+		"termsUserConduct": "3. Comportement de l'utilisateur",
+		"termsUserConductDesc": "En utilisant ce Service, vous vous engagez à ne pas l'utiliser à des fins illégales, à ne pas tenter d'en perturber ou contourner la sécurité, à ne pas en abuser et à assumer l'entière responsabilité de votre utilisation et de ses résultats.",
+		"termsIntellectual": "4. Propriété intellectuelle",
+		"termsIntellectualDesc": "Le code source de Rename.Tools est distribué en open source sous licence AGPL-3.0. Vous pouvez l'utiliser, le modifier et le redistribuer librement dans le respect des mentions de droits d'auteur et des obligations AGPL-3.0 liées à l'usage en réseau. Les marques et logos restent la propriété de leurs détenteurs respectifs.",
+		"termsDisclaimer": "5. Limitation de responsabilité",
+		"termsDisclaimerDesc": "Le Service est fourni « en l'état » et « selon disponibilité », sans garantie expresse ou implicite. Dans toute la mesure permise par la loi, nous ne saurions être tenus responsables des dommages directs, indirects, accessoires ou consécutifs, ni d'aucune perte de données, corruption de fichiers ou panne système.",
+		"termsLiability": "6. Acceptation des risques",
 		"termsLiabilityDesc": "Batch renaming operations are typically irreversible. You expressly acknowledge and agree that: you use the Service entirely at your own risk; you are responsible for carefully verifying results through the preview feature before executing rename operations; we strongly recommend backing up important files before any operation; we are not liable for any losses resulting from operational errors.",
-		"termsChanges": "7. Changes to Terms",
-		"termsChangesDesc": "We reserve the right to modify these Terms of Service at any time without prior notice. Modified terms become effective immediately upon posting on this page. You are responsible for periodically reviewing this page for any changes. Continued use of the Service after modifications constitutes acceptance of the revised terms.",
-		"termsTermination": "8. Service Termination",
-		"termsTerminationDesc": "We reserve the right to suspend or terminate the Service at any time for any reason without prior notice. Upon termination, provisions regarding limitation of liability, intellectual property, and disclaimers shall remain in effect.",
-		"termsGoverning": "9. Governing Law",
-		"termsGoverningDesc": "These Terms of Service shall be governed by and construed in accordance with applicable laws. Any disputes arising from these terms shall first be resolved through friendly negotiation; if negotiation fails, either party may submit the dispute to a court of competent jurisdiction.",
-		"termsContact": "10. Contact Information",
-		"termsContactDesc": "If you have any questions or suggestions regarding these Terms of Service, please contact us via: GitHub Issues (recommended): https://github.com/chenz24/rename.tools/issues",
-		"privacyTitle": "Privacy Policy",
+		"termsChanges": "7. Modification des conditions",
+		"termsChangesDesc": "Nous nous réservons le droit de modifier ces conditions d'utilisation à tout moment sans préavis. Les conditions modifiées prennent effet dès leur publication sur cette page. La poursuite de l'utilisation du Service vaut acceptation des conditions révisées.",
+		"termsTermination": "8. Suspension ou arrêt du service",
+		"termsTerminationDesc": "Nous pouvons suspendre ou interrompre le Service à tout moment sans préavis. Les dispositions relatives à la propriété intellectuelle, à la limitation de responsabilité et aux avis de non-responsabilité restent applicables après cessation.",
+		"termsGoverning": "9. Droit applicable",
+		"termsGoverningDesc": "Les présentes conditions sont régies par les lois applicables. Tout différend sera d'abord réglé à l'amiable ; à défaut, il pourra être porté devant les juridictions compétentes.",
+		"termsContact": "10. Contact",
+		"termsContactDesc": "Pour toute question ou suggestion concernant ces conditions, contactez-nous via GitHub Issues (recommandé) : https://github.com/chenz24/rename.tools/issues",
+		"privacyTitle": "Politique de confidentialité",
 		"privacyIntro": "Le renommage et l’extraction des métadonnées se font dans votre navigateur sans envoyer les fichiers. Les recherches TMDb facultatives transmettent des termes de recherche à TMDb. Les statistiques du site sont distinctes du traitement des fichiers.",
-		"privacyLocalTitle": "1. Local Processing Principle",
+		"privacyLocalTitle": "1. Principe de traitement local",
 		"privacyLocalDesc": "Le renommage et l’extraction des métadonnées se font dans votre navigateur sans envoyer les fichiers. Les recherches TMDb facultatives transmettent des termes de recherche à TMDb. Les statistiques du site sont distinctes du traitement des fichiers.",
 		"privacyNoCollection": "2. Statistiques du site",
 		"privacyNoCollectionDesc": "Nous utilisons Google Analytics, Umami et Cloudflare Insights pour mesurer les visites et les performances. Ces services traitent des données de visite et des données techniques, séparément des opérations locales. Notre intégration ne transmet ni la liste des fichiers importés ni leur contenu. Google Analytics mesure aussi les pages vues, le défilement et les clics sur les liens externes ; ces événements peuvent inclure les URL des pages, les pages référentes et les liens de destination.",
-		"privacyNoStorage": "3. Data Storage",
+		"privacyNoStorage": "3. Stockage des données",
 		"privacyNoStorageDesc": "Les listes et aperçus restent dans la mémoire du navigateur. Les préférences, les préréglages et l’identifiant TMDb facultatif peuvent être conservés localement. Leur suppression n’efface pas les données déjà traitées par les services de mesure.",
-		"privacyCookies": "4. Use of Cookies",
+		"privacyCookies": "4. Utilisation des cookies",
 		"privacyCookiesDesc": "La préférence de langue utilise un cookie fonctionnel. Google Analytics peut utiliser des cookies pour mesurer les visites. Vous pouvez les limiter dans les réglages de confidentialité du navigateur.",
-		"privacyThirdParty": "5. Third-Party Services",
+		"privacyThirdParty": "5. Services tiers",
 		"privacyThirdPartyDesc": "Le site est hébergé par Cloudflare, qui traite les requêtes et journaux techniques. Google Analytics, Umami et Cloudflare Insights mesurent les visites ou les performances. Avec TMDb, les termes issus des noms de fichiers multimédias et votre identifiant sont envoyés directement à TMDb, sans le contenu des fichiers.",
-		"privacySecurity": "6. Security Measures",
+		"privacySecurity": "6. Mesures de sécurité",
 		"privacySecurityDesc": "Le site utilise HTTPS et publie son code pour inspection. Le renommage reste local ; les statistiques et les requêtes TMDb facultatives font appel à des services externes.",
-		"privacyChildren": "7. Children's Privacy",
+		"privacyChildren": "7. Vie privée des enfants",
 		"privacyChildrenDesc": "Cet outil de gestion de fichiers n’est pas spécialement conçu pour les enfants.",
-		"privacyChanges": "8. Changes to Policy",
-		"privacyChangesDesc": "We may update this Privacy Policy from time to time to reflect service changes or legal requirements. Any significant changes will be posted on this page. We recommend periodically reviewing this page to stay informed about our privacy practices.",
-		"privacyRights": "9. Your Rights",
+		"privacyChanges": "8. Modifications de la politique",
+		"privacyChangesDesc": "Nous pouvons mettre à jour cette politique de confidentialité pour refléter l'évolution du service ou des exigences légales. Toute modification importante sera publiée sur cette page.",
+		"privacyRights": "9. Vos droits",
 		"privacyRightsDesc": "Vous pouvez effacer les données locales, limiter les statistiques via votre navigateur et ne pas utiliser TMDb. Pour toute question sur les informations traitées, contactez les responsables via GitHub Issues. Ne publiez pas de noms de fichiers privés ni d’identifiants secrets.",
-		"privacyContact": "10. Contact Us",
-		"privacyContactDesc": "If you have any questions about this Privacy Policy, please contact us via GitHub Issues.",
-		"disclaimerTitle": "Disclaimer",
-		"disclaimerIntro": "Please read this disclaimer carefully before using Rename.Tools. By using this Service, you acknowledge that you understand and accept these terms.",
-		"disclaimerGeneral": "1. General Disclaimer",
+		"privacyContact": "10. Nous contacter",
+		"privacyContactDesc": "Pour toute question relative à cette politique de confidentialité, veuillez nous contacter via GitHub Issues.",
+		"disclaimerTitle": "Avertissement",
+		"disclaimerIntro": "Veuillez lire attentivement cet avertissement avant d'utiliser Rename.Tools. En utilisant ce Service, vous reconnaissez comprendre et accepter ces clauses.",
+		"disclaimerGeneral": "1. Avertissement général",
 		"disclaimerGeneralDesc": "Rename.Tools is a free open-source tool designed to help users efficiently batch rename files. This tool is provided \"as is,\" and we make no express or implied warranties regarding its completeness, accuracy, or suitability. Use of this tool is entirely at your own risk.",
-		"disclaimerRisk": "2. Operational Risk Warning",
+		"disclaimerRisk": "2. Risques liés aux opérations",
 		"disclaimerRiskDesc": "Batch file renaming is an operation with potential risks. Please note: rename operations are typically irreversible and may not be undone once executed; incorrect renaming rules may cause file name confusion or loss of original file organization; renaming certain system files or files that programs depend on may cause system or application failures; on some file systems, changing file names may affect file modification timestamps.",
-		"disclaimerBackup": "3. Data Backup Recommendation",
+		"disclaimerBackup": "3. Recommandation de sauvegarde",
 		"disclaimerBackupDesc": "We strongly recommend: performing a complete backup of target files before executing any batch renaming operation; using the preview feature provided by this tool to carefully check expected results; for important files, first verify rule correctness on a test file set; consider using the \"Export Undo Script\" feature provided by this tool to restore file names if needed.",
-		"disclaimerNoWarranty": "4. No Warranty Statement",
-		"disclaimerNoWarrantyDesc": "To the maximum extent permitted by law: this tool comes with no warranties of any kind, whether express or implied; we do not guarantee that this tool will meet your specific requirements; we do not guarantee that the operation of this tool will be uninterrupted, timely, secure, or error-free; we do not guarantee that results obtained using this tool will be accurate or reliable; we are not liable for any data loss, file corruption, system failure, or other damages.",
-		"disclaimerLiability": "5. Limitation of Liability",
-		"disclaimerLiabilityDesc": "Under no circumstances shall the developers and contributors of Rename.Tools be liable for: any direct, indirect, incidental, special, punitive, or consequential damages arising from the use or inability to use this tool; any loss of profits, data loss, or business interruption; any third-party claims. These limitations apply even if we have been advised of the possibility of such damages.",
-		"disclaimerOpenSource": "6. Open Source License",
-		"disclaimerOpenSourceDesc": "Rename.Tools is open source under the GNU Affero General Public License v3.0 (AGPL-3.0). This means: you are free to use, copy, modify, and distribute this software; you may use it for commercial or non-commercial purposes; you must retain the copyright notice and license notice in all copies; if you modify and run the software on a network server, you must provide the source code to the users; this software is provided \"as is\" without any warranty.",
-		"disclaimerThirdParty": "7. Third-Party Content",
-		"disclaimerThirdPartyDesc": "This tool may contain or link to third-party content, libraries, or services. We are not responsible for the accuracy, completeness, or availability of any third-party content. When using third-party services (such as TMDb API), you must also comply with the terms of service of those services.",
-		"disclaimerJurisdiction": "8. Jurisdiction",
-		"disclaimerJurisdictionDesc": "This disclaimer is governed by applicable laws. If any part of this statement is found to be invalid or unenforceable, the remaining parts shall remain in effect.",
-		"disclaimerAcknowledgment": "9. Acknowledgment",
+		"disclaimerNoWarranty": "4. Absence de garantie",
+		"disclaimerNoWarrantyDesc": "Dans toute la mesure permise par la loi, cet outil est fourni sans aucune garantie expresse ou implicite : nous ne garantissons ni son adéquation à un besoin particulier, ni un fonctionnement ininterrompu ou exempt d'erreurs, ni l'exactitude des résultats obtenus.",
+		"disclaimerLiability": "5. Limitation de responsabilité",
+		"disclaimerLiabilityDesc": "En aucun cas les développeurs et contributeurs de Rename.Tools ne pourront être tenus responsables des dommages directs, indirects, accessoires, spéciaux ou consécutifs, ni d'une perte de profits, perte de données, interruption d'activité ou réclamation de tiers.",
+		"disclaimerOpenSource": "6. Licence open source",
+		"disclaimerOpenSourceDesc": "Rename.Tools est publié sous licence GNU Affero General Public License v3.0 (AGPL-3.0). Vous pouvez utiliser, copier, modifier et distribuer ce logiciel en conservant les mentions de licence, et en rendant le code source accessible aux utilisateurs si vous déployez une version modifiée sur un serveur.",
+		"disclaimerThirdParty": "7. Contenus et services tiers",
+		"disclaimerThirdPartyDesc": "Cet outil peut référencer des services ou bibliothèques tiers dont nous ne garantissons ni l'exactitude ni la disponibilité. L'utilisation de services tiers tels que l'API TMDb reste soumise à leurs propres conditions.",
+		"disclaimerJurisdiction": "8. Juridiction",
+		"disclaimerJurisdictionDesc": "Cet avertissement est régi par les lois applicables. Si une clause est jugée invalide ou inapplicable, les autres dispositions restent pleinement en vigueur.",
+		"disclaimerAcknowledgment": "9. Reconnaissance",
 		"disclaimerAcknowledgmentDesc": "By using Rename.Tools, you acknowledge that: you have read and understood this disclaimer; you agree to be bound by this disclaimer; you understand the risks of batch renaming operations; you will be responsible for your use of this tool and its outcomes."
 	},
 	"guideLinks": {
@@ -1165,6 +1182,8 @@
 		"media": "Guide des noms de musique et vidéos",
 		"regex": "Guide des expressions régulières",
 		"sequence": "Guide de numérotation",
-		"english": "en anglais"
+		"english": "en anglais",
+		"prefixSuffix": "Guide préfixes et suffixes",
+		"spaces": "Guide espaces et séparateurs"
 	}
 }

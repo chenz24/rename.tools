@@ -69,7 +69,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 			<body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
 				<GoogleAnalytics />
 				<UmamiAnalytics />
-				<RegisterServiceWorker />
+				<RegisterServiceWorker locale={locale} />
 				<RecoveryReady />
 				<NextIntlClientProvider locale={locale} messages={getClientMessages(messages)}>
 					<ThemeProvider>

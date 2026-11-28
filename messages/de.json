@@ -3,16 +3,16 @@
 		"title": "Dateien stapelweise umbenennen, 100% lokal — Rename.Tools",
 		"description": "Dateien mit regulären Ausdrücken, Nummerierung und Vorschau stapelweise umbenennen. Kostenlos und lokal im Browser, ohne Datei-Upload.",
 		"app": {
-			"title": "Rename.Tools | Online Batch-Datei-Umbenennungs-Tool - Kostenlos, Schnell & Privat",
-			"description": "Benennen Sie Tausende von Dateien sofort in Ihrem Browser um mit Regex, Sequenzen und Regelketten. Echtzeit-Vorschau, Rückgängig/Wiederholen-Unterstützung, Metadaten-Extraktion. 100% lokale Verarbeitung - Ihre Dateien verlassen niemals Ihr Gerät. Für immer kostenlos."
+			"title": "Arbeitsbereich — Rename.Tools",
+			"description": "Browser-Arbeitsbereich zur lokalen Vorschau und Ausführung von Stapelumbenennungen mit Regelketten, Rückgängig/Wiederholen und Skriptexport."
 		},
 		"about": {
 			"title": "Über uns - Rename.Tools",
 			"description": "Ein quelloffenes Werkzeug zum Prüfen und Ausführen von Stapelumbenennungen lokal im Browser."
 		},
 		"features": {
-			"title": "Funktionen - Rename.Tools",
-			"description": "Entdecken Sie alle Funktionen: Regex-Muster, Sequenzen, Groß-/Kleinschreibung, benutzerdefiniertes JavaScript, Metadaten-Extraktion und mehr."
+			"title": "Funktionen & Regelreferenz — Rename.Tools",
+			"description": "Vollständige Referenz zu Rename.Tools: 7 Regeltypen, 16 Vorlagenvariablen, Live-Vorschau, Konfliktlösung, EXIF-/Audio-Metadaten, TMDb-Scraper und Bash-/PowerShell-/JSON-/CSV-Export."
 		},
 		"privacy": {
 			"title": "Datenschutzerklärung - Rename.Tools",
@@ -25,6 +25,10 @@
 		"disclaimer": {
 			"title": "Haftungsausschluss - Rename.Tools",
 			"description": "Wichtiger Haftungsausschluss und Haftungsinformationen für Rename.Tools-Benutzer."
+		},
+		"guides": {
+			"title": "Anleitungen zum Umbenennen von Dateien | Rename.Tools",
+			"description": "Praktische Anleitungen für Stapelumbenennung: Regex, Nummerierung, Fotos, Musik, Videos, Präfixe und Leerzeichen."
 		}
 	},
 	"header": {
@@ -120,7 +124,7 @@
 			},
 			"archives": {
 				"tab": "Dokumentarchive",
-				"title": "Bändigen Sie Ihr Dokumentenchaos",
+				"title": "Ordnung in chaotische Dokumente bringen",
 				"desc": "Fügen Sie Datumspräfixe hinzu, entfernen Sie Versionssuffixe, standardisieren Sie die Benennung über Abteilungen hinweg oder bereiten Sie Dateien für die Archivierung vor."
 			},
 			"tryWorkflow": "In der App öffnen",
@@ -226,7 +230,7 @@
 		"faq7Q": "Kann ich Dateien mit Regex, EXIF-Daten oder Musik-Tags umbenennen?",
 		"faq7A": "Ja. Sie können reguläre Ausdrücke mit Capture-Gruppen, Nummerierungen, Schreibweisen und Metadaten wie Foto-EXIF-Datum, Kameramodell oder Musik-Tags frei verketten — alles lokal im Browser ohne Datei-Upload.",
 		"faq8Q": "Was passiert, wenn mir beim Stapel-Umbenennen ein Fehler unterläuft?",
-		"faq8A": "Vor jeder Änderung sehen Sie eine Live-Diff-Vorschau samt automatischer Duplikat-Prüfung. Nach dem direkten Umbenennen im Browser können Sie die integrierte Rückgängig-Funktion nutzen oder ein Bash-/PowerShell-Undo-Skript exportieren."
+		"faq8A": "Vor jeder Änderung sehen Sie eine Live-Diff-Vorschau samt automatischer Duplikat-Prüfung. Nach dem direkten Umbenennen im Browser können Sie die integrierte Rückgängig-Funktion nutzen oder vorab ein Bash-Rückgängig-Skript (.sh) exportieren."
 	},
 	"features": {
 		"heroTitle": "Jede Funktion,\nim Detail",
@@ -252,8 +256,8 @@
 				"c4": "Ersetzen vom Anfang oder Ende des Dateinamens",
 				"c5": "Funktioniert bei Name, Erweiterung oder vollständigem Dateinamen"
 			},
-			"before": "IMG_20240315_vacation (1).jpg",
-			"after": "vacation_20240315.jpg",
+			"before": "IMG_20240315_vacation_01.jpg",
+			"after": "Photo_20240315_vacation_01.jpg",
 			"bestFor": "Schnelle Textbereinigung und Standardisierung"
 		},
 		"insert": {
@@ -310,7 +314,7 @@
 				"c4": "Muster entfernen: Klammern, nachgestellte Zahlen, Sonderzeichen",
 				"c5": "Extrahieren und Umstrukturieren von Daten, IDs und Metadaten"
 			},
-			"before": "2024-03-15 Trip to Paris [DRAFT].docx",
+			"before": "2024-03-15_Trip_to_Paris [DRAFT].docx",
 			"after": "Trip_to_Paris_2024-03-15.docx",
 			"bestFor": "Komplexe Transformationen mit Musterabgleich"
 		},
@@ -326,7 +330,7 @@
 				"c6": "Sandbox-Ausführung für Sicherheit"
 			},
 			"before": "DSC_0042.CR2",
-			"after": "2024-03-15_sunset_042.CR2",
+			"after": "2024-03-15_DSC_0042.CR2",
 			"bestFor": "Unbegrenzte Flexibilität für fortgeschrittene Benutzer"
 		},
 		"removeCleanup": {
@@ -339,8 +343,8 @@
 				"c4": "Mehrfachauswahl: Bereinigungstypen in einem Durchgang kombinieren",
 				"c5": "Bereichssteuerung: auf Name, Erweiterung oder vollständigen Dateinamen anwenden"
 			},
-			"before": "  [2024] report (final v3).pdf",
-			"after": "report.pdf",
+			"before": "[2024] report_final!!.pdf",
+			"after": "report_final.pdf",
 			"bestFor": "Entfernen unerwünschter Zeichen und Datei-Unordnung"
 		},
 		"preview": {
@@ -403,7 +407,7 @@
 				"desc": "Erkennt automatisch Dateitypen (Fotos, Musik, Videoserien, Dokumente) und schlägt optimale Umbenennungsregeln vor, die auf Ihre Dateien zugeschnitten sind."
 			},
 			"mediaScraper": {
-				"title": "TMDb Media Scraper",
+				"title": "TMDb Medien-Scraper",
 				"desc": "Ordnen Sie Videodateien TV-Serien-Informationen aus The Movie Database zu. Automatische Erkennung von Seriennamen, Staffeln und Episodentiteln für perfekte Medienbibliotheks-Benennung."
 			},
 			"metadataExtraction": {
@@ -412,7 +416,7 @@
 			},
 			"scriptExport": {
 				"title": "Skript-Export",
-				"desc": "Exportieren Sie Ihre gesamte Umbenennungsoperation als Bash, PowerShell oder CSV. Generieren Sie Rückgängig-Skripte, um jede Operation rückgängig zu machen. Perfekt für CI/CD-Pipelines oder Remote-Server."
+				"desc": "Exportieren Sie Ihren Umbenennungsplan als Bash (.sh), PowerShell (.ps1), JSON oder CSV – inklusive Bash-Rückgängig-Skript (.sh). Ideal für Firefox/Safari, CI/CD oder Remote-Server."
 			}
 		},
 		"privacy": {
@@ -453,7 +457,21 @@
 		"capabilities": "Hauptfunktionen",
 		"example": "Beispiel",
 		"before": "Vorher",
-		"after": "Nachher"
+		"after": "Nachher",
+		"heroBadge": "Vollständige Funktions- & Regelreferenz",
+		"specRules": "7 kombinierbare Regeltypen",
+		"specTemplates": "11 integrierte Vorlagen",
+		"specVariables": "16 Vorlagenvariablen",
+		"specLocal": "100 % lokal im Browser",
+		"browseGuides": "Anleitungen ansehen",
+		"navLabel": "Funktionskategorien",
+		"tryInApp": "Im Arbeitsbereich testen",
+		"variables": {
+			"title": "Unterstützte Vorlagenvariablen",
+			"desc": "Verwenden Sie dynamische Platzhalter in den Regeln Text hinzufügen/einfügen und Automatische Sequenz. Laden Sie zuerst die Metadaten, um EXIF- und Audio-Tags aufzulösen.",
+			"commonLabel": "Datei-, Datums- & Sequenzvariablen",
+			"metadataLabel": "EXIF- & Audio-Metadatenvariablen"
+		}
 	},
 	"rename": {
 		"app": {
@@ -660,7 +678,7 @@
 				"aiPromptDesc": "Kopieren Sie diese Vorlage, um sie an KI (wie ChatGPT, Claude) zu senden und Umbenennungscode zu generieren:",
 				"copyPrompt": "Prompt kopieren",
 				"examples": {
-					"datePrefix": "Date Prefix",
+					"datePrefix": "Datumspräfix",
 					"sequenceNumber": "Sequenznummer",
 					"extractNumbers": "Nummern extrahieren",
 					"cleanupName": "Name bereinigen",
@@ -823,7 +841,8 @@
 			"delete": "Vorlage löschen",
 			"pin": "Vorlage anheften",
 			"unpin": "Vorlage lösen",
-			"shareHint": "Kopiere diesen Link, um die Regeln zu teilen. Er enthält den Vorlagentext, aber keine ausgewählten Dateien."
+			"shareHint": "Kopiere diesen Link, um die Regeln zu teilen. Er enthält den Vorlagentext, aber keine ausgewählten Dateien.",
+			"ruleCount": "{count, plural, one {# Regel} other {# Regeln}}"
 		},
 		"preview": {
 			"title": "Vorschau",
@@ -1040,7 +1059,7 @@
 		}
 	},
 	"about": {
-		"title": "Über dieses Projekt",
+		"title": "Über Rename.Tools",
 		"description": "Ein quelloffenes Werkzeug zum Prüfen und Ausführen von Stapelumbenennungen lokal im Browser.",
 		"techStack": "Tech-Stack",
 		"items": {
@@ -1073,13 +1092,13 @@
 		"text": "Wird geladen..."
 	},
 	"footer": {
-		"tagline": "Ein leistungsstarkes browserbasiertes Batch-Umbenennungs-Tool. Unterstützt Regex, Regelketten, Live-Vorschau — alle Verarbeitung erfolgt lokal mit vollständigem Datenschutz.",
+		"tagline": "Kostenloses Open-Source-Tool zur Stapelumbenennung im Browser. Regex, Regelketten und Live-Vorschau – 100 % lokal ohne Uploads.",
 		"privacyBadge": "Lokale Dateiverarbeitung · Kein Datei-Upload",
 		"legalTitle": "Rechtliches",
 		"resourcesTitle": "Ressourcen",
 		"languagesTitle": "Sprachen",
 		"features": "Alle Funktionen",
-		"guides": "Guides",
+		"guides": "Anleitungen",
 		"terms": "Nutzungsbedingungen",
 		"privacyPolicy": "Datenschutzerklärung",
 		"disclaimer": "Haftungsausschluss",
@@ -1163,6 +1182,8 @@
 		"media": "Anleitung für Musik- und Videonamen",
 		"regex": "Anleitung für reguläre Ausdrücke",
 		"sequence": "Anleitung zur Nummerierung",
-		"english": "Englisch"
+		"english": "Englisch",
+		"prefixSuffix": "Anleitung für Präfix & Suffix",
+		"spaces": "Anleitung für Leerzeichen & Trenner"
 	}
 }

@@ -207,22 +207,26 @@ function applyFilter(file: FileEntry, filter: FileFilter): boolean {
 	return filter.logic === "AND" ? results.every((r) => r) : results.some((r) => r);
 }
 
+function naturalCompareName(a: string, b: string): number {
+	return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+}
+
 function sortFileEntries(files: FileEntry[], mode: SortMode): FileEntry[] {
 	const sorted = [...files];
 	if (mode === "import") {
 		return sorted.sort((a, b) => Number(a.id) - Number(b.id));
 	}
 	if (mode === "name-asc") {
-		return sorted.sort((a, b) => a.name.localeCompare(b.name));
+		return sorted.sort((a, b) => naturalCompareName(a.name, b.name));
 	}
 	if (mode === "name-desc") {
-		return sorted.sort((a, b) => b.name.localeCompare(a.name));
+		return sorted.sort((a, b) => naturalCompareName(b.name, a.name));
 	}
 	if (mode === "ext-asc") {
 		return sorted.sort((a, b) => {
 			const extA = a.extension || "";
 			const extB = b.extension || "";
-			if (extA === extB) return a.name.localeCompare(b.name);
+			if (extA === extB) return naturalCompareName(a.name, b.name);
 			return extA.localeCompare(extB);
 		});
 	}
@@ -230,7 +234,7 @@ function sortFileEntries(files: FileEntry[], mode: SortMode): FileEntry[] {
 		return sorted.sort((a, b) => {
 			const extA = a.extension || "";
 			const extB = b.extension || "";
-			if (extA === extB) return a.name.localeCompare(b.name);
+			if (extA === extB) return naturalCompareName(a.name, b.name);
 			return extB.localeCompare(extA);
 		});
 	}

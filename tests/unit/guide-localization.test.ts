@@ -89,7 +89,8 @@ describe.each(GUIDE_LOCALES)("%s guide publishing", (locale) => {
 });
 
 it("keeps canonical sitemap URLs unique and rejects unknown guides", () => {
-	expect(entries).toHaveLength(105);
+	expect(entries).toHaveLength(98);
+	expect(entries.some((e) => e.url.endsWith("/app"))).toBe(false);
 	expect(new Set(entries.map((e) => e.url)).size).toBe(entries.length);
 	for (const locale of GUIDE_LOCALES) expect(getGuideBySlug("missing-guide", locale)).toBeUndefined();
 });

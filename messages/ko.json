@@ -3,16 +3,16 @@
 		"title": "온라인 일괄 파일 이름 변경, 100% 로컬 처리 — Rename.Tools",
 		"description": "정규식, 일련번호와 미리보기로 파일 이름을 일괄 변경하세요. 무료로 브라우저에서 처리하며 파일 업로드가 필요 없습니다.",
 		"app": {
-			"title": "Rename.Tools | 온라인 일괄 파일 이름 변경 도구 - 무료, 빠름 & 안전",
-			"description": "정규식, 시퀀스, 규칙 체인으로 브라우저에서 수천 개의 파일을 즉시 이름 변경. 실시간 미리보기, 실행 취소/다시 실행 지원, 메타데이터 추출. 100% 로컬 처리 - 파일이 기기를 떠나지 않습니다. 영원히 무료."
+			"title": "워크스페이스 — Rename.Tools",
+			"description": "브라우저에서 규칙 체인, 실시간 미리보기, 실행 취소/다시 실행, 스크립트 내보내기로 로컬 파일 이름을 일괄 변경하는 워크스페이스입니다."
 		},
 		"about": {
 			"title": "소개 - Rename.Tools",
 			"description": "브라우저에서 파일 이름 일괄 변경을 미리 보고 실행하는 오픈 소스 도구입니다."
 		},
 		"features": {
-			"title": "기능 - Rename.Tools",
-			"description": "모든 기능 살펴보기: 정규식 패턴, 시퀀스, 대소문자 변환, 사용자 정의 JavaScript, 메타데이터 추출 등."
+			"title": "전체 기능 및 규칙 가이드 — Rename.Tools",
+			"description": "Rename.Tools의 전체 기능과 규칙 명세: 7가지 이름 변경 규칙, 16가지 템플릿 변수, 실시간 미리보기, 충돌 자동 수정, EXIF/오디오 메타데이터, TMDb 스크래퍼, Bash/PowerShell/JSON/CSV 내보내기."
 		},
 		"privacy": {
 			"title": "개인정보 보호정책 - Rename.Tools",
@@ -25,6 +25,10 @@
 		"disclaimer": {
 			"title": "면책 조항 - Rename.Tools",
 			"description": "Rename.Tools 사용자를 위한 중요한 면책 조항 및 책임 정보."
+		},
+		"guides": {
+			"title": "파일 이름 변경 가이드 | Rename.Tools",
+			"description": "일괄 이름 변경 실전 가이드: 정규식, 순번, 사진 정리, 음악·영상 라이브러리, 접두사와 공백 정리."
 		}
 	},
 	"header": {
@@ -120,7 +124,7 @@
 			},
 			"archives": {
 				"tab": "문서 아카이브",
-				"title": "문서 혼란을 정리",
+				"title": "뒤섞인 문서 파일명을 깔끔하게",
 				"desc": "날짜 접두사를 추가하거나, 버전 접미사를 제거하거나, 부서 간 명명을 표준화하거나, 보관용 파일을 준비하세요."
 			},
 			"tryWorkflow": "앱에서 열기",
@@ -226,7 +230,7 @@
 		"faq7Q": "정규식, EXIF 촬영 날짜 또는 음악 메타데이터로 이름을 바꿀 수 있나요?",
 		"faq7A": "네. 캡처 그룹을 지원하는 정규식, 일련번호, 대소문자 변환은 물론 사진 EXIF 날짜, 카메라 모델, 오디오 아티스트·트랙 태그까지 모두 파일을 업로드하지 않고 브라우저 로컬에서 추출해 활용할 수 있습니다.",
 		"faq8Q": "일괄 이름 변경 중 실수하면 어떻게 복구하나요?",
-		"faq8A": "파일을 수정하기 전에 실시간 차이점 미리보기와 중복 충돌 감지를 먼저 확인합니다. 브라우저에서 직접 변경한 뒤에는 내장 실행 취소 기능을 쓰거나 원래 이름으로 되돌리는 Bash/PowerShell 스크립트를 내보낼 수 있습니다."
+		"faq8A": "실행 전 실시간 차이점 미리보기와 자동 충돌 감지로 변경 사항을 확인할 수 있습니다. 브라우저에서 직접 변경한 뒤에는 내장 실행 취소로 되돌리거나, 복원용 Bash 스크립트(.sh)를 미리 내보낼 수 있습니다."
 	},
 	"features": {
 		"heroTitle": "모든 기능,\n완전한 세부 정보",
@@ -252,8 +256,8 @@
 				"c4": "파일 이름의 시작 또는 끝에서 바꾸기",
 				"c5": "이름, 확장자 또는 전체 파일 이름에 작동"
 			},
-			"before": "IMG_20240315_vacation (1).jpg",
-			"after": "vacation_20240315.jpg",
+			"before": "IMG_20240315_vacation_01.jpg",
+			"after": "Photo_20240315_vacation_01.jpg",
 			"bestFor": "빠른 텍스트 정리 및 표준화"
 		},
 		"insert": {
@@ -310,7 +314,7 @@
 				"c4": "패턴 제거: 괄호, 후행 숫자, 특수 문자",
 				"c5": "날짜, ID, 메타데이터 추출 및 재구성"
 			},
-			"before": "2024-03-15 Trip to Paris [DRAFT].docx",
+			"before": "2024-03-15_Trip_to_Paris [DRAFT].docx",
 			"after": "Trip_to_Paris_2024-03-15.docx",
 			"bestFor": "패턴 매칭이 필요한 복잡한 변환"
 		},
@@ -326,7 +330,7 @@
 				"c6": "안전을 위한 샌드박스 실행"
 			},
 			"before": "DSC_0042.CR2",
-			"after": "2024-03-15_sunset_042.CR2",
+			"after": "2024-03-15_DSC_0042.CR2",
 			"bestFor": "고급 사용자를 위한 무제한한 유연성"
 		},
 		"removeCleanup": {
@@ -339,8 +343,8 @@
 				"c4": "다중 선택: 한 번에 정리 유형 결합",
 				"c5": "범위 제어: 이름, 확장자 또는 전체 파일 이름에 적용"
 			},
-			"before": "  [2024] report (final v3).pdf",
-			"after": "report.pdf",
+			"before": "[2024] report_final!!.pdf",
+			"after": "report_final.pdf",
 			"bestFor": "원치 않는 문자 및 파일 잡동 제거"
 		},
 		"preview": {
@@ -412,7 +416,7 @@
 			},
 			"scriptExport": {
 				"title": "스크립트 내보내기",
-				"desc": "전체 이름 변경 작업을 Bash, PowerShell 또는 CSV로 내보내세요. 모든 작업을 되돌리기 위한 실행 취소 스크립트를 생성하세요. CI/CD 파이프라인 또는 원격 서버에 완벽합니다."
+				"desc": "이름 변경 계획을 Bash(.sh), PowerShell(.ps1), JSON 또는 CSV로 내보내고, 작업을 되돌리는 Bash 실행 취소 스크립트(.sh)도 생성합니다. Firefox/Safari, CI/CD 또는 원격 서버에 적합합니다."
 			}
 		},
 		"privacy": {
@@ -453,7 +457,21 @@
 		"capabilities": "주요 기능",
 		"example": "예제",
 		"before": "이전",
-		"after": "이후"
+		"after": "이후",
+		"heroBadge": "전체 기능 및 규칙 명세",
+		"specRules": "7가지 조합 가능한 규칙",
+		"specTemplates": "11개 내장 템플릿",
+		"specVariables": "16가지 템플릿 변수",
+		"specLocal": "100% 브라우저 로컬 처리",
+		"browseGuides": "가이드 둘러보기",
+		"navLabel": "기능 카테고리",
+		"tryInApp": "워크스페이스에서 사용해 보기",
+		"variables": {
+			"title": "지원되는 템플릿 변수",
+			"desc": "텍스트 추가/삽입 및 자동 일련번호 템플릿에서 동적 플레이스홀더를 사용할 수 있습니다. EXIF 및 오디오 태그 변수는 메타데이터를 먼저 불러온 뒤 적용됩니다.",
+			"commonLabel": "파일·날짜·순번 변수",
+			"metadataLabel": "EXIF 및 오디오 메타데이터 변수"
+		}
 	},
 	"rename": {
 		"app": {
@@ -823,7 +841,8 @@
 			"delete": "프리셋 삭제",
 			"pin": "프리셋 고정",
 			"unpin": "고정 해제",
-			"shareHint": "이 링크를 복사하여 규칙을 공유하세요. 프리셋 텍스트는 포함되지만 선택한 파일은 포함되지 않습니다."
+			"shareHint": "이 링크를 복사하여 규칙을 공유하세요. 프리셋 텍스트는 포함되지만 선택한 파일은 포함되지 않습니다.",
+			"ruleCount": "규칙 {count}개"
 		},
 		"preview": {
 			"title": "미리보기",
@@ -1040,7 +1059,7 @@
 		}
 	},
 	"about": {
-		"title": "프로젝트 소개",
+		"title": "Rename.Tools 소개",
 		"description": "브라우저에서 파일 이름 일괄 변경을 미리 보고 실행하는 오픈 소스 도구입니다.",
 		"techStack": "기술 스택",
 		"items": {
@@ -1073,13 +1092,13 @@
 		"text": "로드 중..."
 	},
 	"footer": {
-		"tagline": "강력한 브라우저 기반 일괄 이름 변경 도구. 정규식, 규칙 체인, 실시간 미리보기 지원 — 모든 처리는 완전한 개인정보 보호로 로컬에서 수행됩니다.",
+		"tagline": "브라우저에서 바로 실행되는 무료 오픈소스 일괄 파일 이름 변경 도구. 정규식, 규칙 체인, 실시간 미리보기를 100% 로컬에서 안전하게 처리합니다.",
 		"privacyBadge": "로컬 파일 처리 · 파일 업로드 없음",
 		"legalTitle": "법률",
 		"resourcesTitle": "리소스",
 		"languagesTitle": "언어",
 		"features": "모든 기능",
-		"guides": "Guides",
+		"guides": "가이드",
 		"terms": "서비스 약관",
 		"privacyPolicy": "개인정보 보호정책",
 		"disclaimer": "면책 조항",
@@ -1163,6 +1182,8 @@
 		"media": "음악 및 영상 이름 가이드",
 		"regex": "정규식 가이드",
 		"sequence": "일련번호 가이드",
-		"english": "영어"
+		"english": "영어",
+		"prefixSuffix": "접두사·접미사 추가 가이드",
+		"spaces": "공백 및 구분자 바꾸기 가이드"
 	}
 }

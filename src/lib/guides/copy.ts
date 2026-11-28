@@ -25,6 +25,7 @@ export const guideIndexCopy: Record<
 		before: string;
 		after: string;
 		reviewHint: string;
+		onThisPage: string;
 	}
 > = {
 	en: {
@@ -35,6 +36,7 @@ export const guideIndexCopy: Record<
 		before: "Before",
 		after: "After",
 		reviewHint: "Review the rules, then preview sample filenames without changing real files.",
+		onThisPage: "On this page",
 		title: "File Renaming Guides & Tutorials | Rename.Tools",
 		description:
 			"Practical guides for bulk file renaming with Rename.Tools: regex, sequences, photo organization, music libraries, and batch rename workflows.",
@@ -61,13 +63,14 @@ export const guideIndexCopy: Record<
 		tryExample: "试用这个示例",
 		before: "原文件名",
 		after: "新文件名",
-		reviewHint: "先确认规则，再用示例文件名预览；不会修改真实文件。",
+		reviewHint: "先核对规则，再用示例文件名预览效果，不会修改本地真实文件。",
+		onThisPage: "本页目录",
 		title: "批量文件重命名指南与教程 | Rename.Tools",
 		description:
 			"Rename.Tools 批量文件重命名实用指南：正则表达式、序号、照片整理、音乐库和剧集文件名整理。",
 		eyebrow: "使用指南",
-		heading: "实用的文件重命名指南",
-		intro: "学习如何用实时预览和本地处理工作流，安全整理照片、媒体库、下载文件和归档文件夹。",
+		heading: "文件批量重命名实用指南",
+		intro: "结合实时预览与本地处理，手把手教你安全整理照片、影音媒体库、下载文件和归档目录。",
 		allGuides: "全部指南",
 		featured: "精选工作流",
 		updated: "更新于",
@@ -76,8 +79,8 @@ export const guideIndexCopy: Record<
 		startRenaming: "开始重命名",
 		readGuide: "阅读指南",
 		backToGuides: "返回指南",
-		ctaTitle: "准备试试这个工作流？",
-		ctaDesc: "打开 Rename.Tools，先添加几个示例文件，用预览确认每条规则后再处理真实文件名。",
+		ctaTitle: "准备动手试一试？",
+		ctaDesc: "打开工作台，先用示例文件预览每条规则的效果，确认无误后再处理真实文件。",
 	},
 	de: {
 		title: "Anleitungen zum Umbenennen von Dateien | Rename.Tools",
@@ -106,6 +109,7 @@ export const guideIndexCopy: Record<
 		after: "Nachher",
 		reviewHint:
 			"Prüfen Sie die Regeln und testen Sie Beispieldateinamen, ohne echte Dateien zu ändern.",
+		onThisPage: "Auf dieser Seite",
 	},
 	fr: {
 		title: "Guides pour renommer des fichiers | Rename.Tools",
@@ -134,6 +138,7 @@ export const guideIndexCopy: Record<
 		after: "Après",
 		reviewHint:
 			"Vérifiez les règles puis testez les noms d’exemple sans modifier de vrais fichiers.",
+		onThisPage: "Sur cette page",
 	},
 	es: {
 		title: "Guías para renombrar archivos | Rename.Tools",
@@ -161,6 +166,7 @@ export const guideIndexCopy: Record<
 		before: "Antes",
 		after: "Después",
 		reviewHint: "Revisa las reglas y prueba los nombres de ejemplo sin modificar archivos reales.",
+		onThisPage: "En esta página",
 	},
 	ja: {
 		title: "ファイル名変更ガイド・チュートリアル | Rename.Tools",
@@ -186,6 +192,7 @@ export const guideIndexCopy: Record<
 		before: "変更前",
 		after: "変更後",
 		reviewHint: "ルールを確認してからサンプル名でプレビューします。実ファイルは変更しません。",
+		onThisPage: "目次",
 	},
 	ko: {
 		title: "파일 이름 변경 가이드 | Rename.Tools",
@@ -210,6 +217,7 @@ export const guideIndexCopy: Record<
 		before: "변경 전",
 		after: "변경 후",
 		reviewHint: "규칙을 검토한 뒤 샘플 이름으로 미리 봅니다. 실제 파일은 변경하지 않습니다.",
+		onThisPage: "이 페이지 목차",
 	},
 };
 

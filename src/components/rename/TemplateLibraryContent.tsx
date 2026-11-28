@@ -632,9 +632,7 @@ function PresetCard({
 							<p className="text-xs text-muted-foreground line-clamp-1">{description}</p>
 						)}
 						<div className="flex items-center gap-2 mt-1 text-[10px] text-muted-foreground/70">
-							<span>
-								{ruleCount} {ruleCount === 1 ? "rule" : "rules"}
-							</span>
+							<span>{tPresets("ruleCount", { count: ruleCount })}</span>
 							{usageCount !== undefined && usageCount > 0 && (
 								<>
 									<span>·</span>
