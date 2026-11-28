@@ -21,6 +21,7 @@ interface Props {
 	progress: { current: number; total: number } | null;
 	isExecuting: boolean;
 	needsUserActivation: boolean;
+	onCancel: () => void;
 	onClear: () => void;
 	onConfirmActivation: () => void;
 }
@@ -30,6 +31,7 @@ export function ExecutionLog({
 	progress,
 	isExecuting,
 	needsUserActivation,
+	onCancel,
 	onClear,
 	onConfirmActivation,
 }: Props) {
@@ -88,6 +90,11 @@ export function ExecutionLog({
 					)}
 				</div>
 
+				{isExecuting && (
+					<Button variant="outline" size="sm" onClick={onCancel}>
+						{t("cancel")}
+					</Button>
+				)}
 				{!isExecuting && log.length > 0 && (
 					<Button variant="ghost" size="sm" className="h-auto p-1" onClick={onClear}>
 						<X className="h-3.5 w-3.5" />

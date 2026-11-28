@@ -14,6 +14,7 @@ import { type Diagnostic, linter } from "@codemirror/lint";
 import { EditorState } from "@codemirror/state";
 import { EditorView, highlightActiveLine, keymap, lineNumbers } from "@codemirror/view";
 import { useEffect, useRef } from "react";
+import { checkJsSyntax } from "@/lib/rename/js-sandbox";
 
 interface JsCodeEditorProps {
 	value: string;
@@ -92,49 +93,49 @@ const renameCompletions: Completion[] = [
 	},
 	// Common string methods
 	{
-		label: "name.replace(",
+		label: "options.name.replace(",
 		type: "method",
 		info: "Replace part of the filename",
 		detail: "(search, replace) => string",
 	},
 	{
-		label: "name.slice(",
+		label: "options.name.slice(",
 		type: "method",
 		info: "Extract part of the filename",
 		detail: "(start, end?) => string",
 	},
 	{
-		label: "name.toLowerCase()",
+		label: "options.name.toLowerCase()",
 		type: "method",
 		info: "Convert to lowercase",
 		detail: "() => string",
 	},
 	{
-		label: "name.toUpperCase()",
+		label: "options.name.toUpperCase()",
 		type: "method",
 		info: "Convert to uppercase",
 		detail: "() => string",
 	},
 	{
-		label: "name.trim()",
+		label: "options.name.trim()",
 		type: "method",
 		info: "Remove whitespace from both ends",
 		detail: "() => string",
 	},
 	{
-		label: "name.split(",
+		label: "options.name.split(",
 		type: "method",
 		info: "Split filename into array",
 		detail: "(separator) => string[]",
 	},
 	{
-		label: "name.match(",
+		label: "options.name.match(",
 		type: "method",
 		info: "Match against regex pattern",
 		detail: "(regex) => string[] | null",
 	},
 	{
-		label: "name.padStart(",
+		label: "options.name.padStart(",
 		type: "method",
 		info: "Pad the start of string",
 		detail: "(length, char) => string",
@@ -178,7 +179,7 @@ function createJsLinter() {
 		const code = view.state.doc.toString();
 
 		try {
-			new Function("name", "ext", "index", code);
+			checkJsSyntax(code);
 		} catch (e) {
 			const errorMsg = e instanceof Error ? e.message : String(e);
 			// Try to extract line number from error
@@ -329,7 +330,7 @@ export function JsCodeEditor({
 						// Validate the code
 						if (onValidateRef.current) {
 							try {
-								new Function("name", "ext", "index", newValue);
+								checkJsSyntax(newValue);
 								onValidateRef.current(null);
 							} catch (e) {
 								onValidateRef.current(e instanceof Error ? e.message : String(e));

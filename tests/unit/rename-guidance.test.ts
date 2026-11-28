@@ -44,7 +44,7 @@ describe("Guided rename workflow", () => {
 		const rule = useRenameStore.getState().rules[0];
 		await useRenameStore.getState().addFiles([]);
 		expect(useRenameStore.getState().files).toHaveLength(3);
-		const handle = {} as FileSystemFileHandle;
+		const handle = {move: async () => {}} as unknown as FileSystemFileHandle;
 		await useRenameStore.getState().addFiles(["IMG_2048.jpg"], [handle]);
 		const state = useRenameStore.getState();
 		expect(state.files).toHaveLength(1);
@@ -93,7 +93,7 @@ describe("Guided rename workflow", () => {
 	});
 
 	it("identifies mixed access and blocks while computing or executing", async () => {
-		await useRenameStore.getState().addFiles(["real.jpg"], [{} as FileSystemFileHandle]);
+		await useRenameStore.getState().addFiles(["real.jpg"], [{move: async () => {}} as unknown as FileSystemFileHandle]);
 		await useRenameStore.getState().addFiles(["sample.jpg"]);
 		useRenameStore.getState().addRule("sequence");
 		expect(guidance()).toBe("mixed");

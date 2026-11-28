@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { Suspense, useCallback, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useShallow } from "zustand/react/shallow";
 import { FilePanel } from "@/components/rename/FilePanel";
@@ -146,9 +146,18 @@ export default function RenameAppPage() {
 	const [apiKeyDialogLoaded, setApiKeyDialogLoaded] = useState(false);
 	const [apiKeyDialogOpen, setApiKeyDialogOpen] = useState(false);
 
+	const [narrow, setNarrow] = useState(false);
+	useEffect(() => {
+		const media = window.matchMedia("(max-width: 767px)");
+		const update = () => setNarrow(media.matches);
+		update();
+		media.addEventListener("change", update);
+		return () => media.removeEventListener("change", update);
+	}, []);
+
 	const hasVideoFiles = useMemo(
-		() => files.some((f) => VIDEO_EXTS.has(f.extension.toLowerCase())),
-		[files],
+		() => filteredFiles.some((f) => f.selected && VIDEO_EXTS.has(f.extension.toLowerCase())),
+		[filteredFiles],
 	);
 
 	const handleOpenScraper = useCallback(() => {
@@ -163,13 +172,13 @@ export default function RenameAppPage() {
 
 	const handleApiKeySaved = useCallback(
 		async (key: string) => {
-			const valid = await tmdbConfig.saveApiKey(key);
-			if (valid) {
+			const result = await tmdbConfig.saveApiKey(key);
+			if (result.success) {
 				setApiKeyDialogOpen(false);
 				setScraperLoaded(true);
 				setScraperOpen(true);
 			}
-			return valid;
+			return result;
 		},
 		[tmdbConfig.saveApiKey],
 	);
@@ -185,48 +194,57 @@ export default function RenameAppPage() {
 	const isDemo = files.some((file) => file.isDemo);
 
 	return (
-		<div className="flex h-screen flex-col bg-background">
-			<RenameHeader />
+		<div className="flex h-dvh flex-col bg-background max-md:overflow-y-auto">
+			<RenameHeader tmdbConfig={tmdbConfig} />
 			<Suspense fallback={null}>
 				<PresetLinkDialog />
 				<TaskMeasurement />
 			</Suspense>
-			<ResizablePanelGroup orientation="horizontal" className="flex-1 min-h-0">
-				<ResizablePanel defaultSize={20} minSize={12}>
-					<FilePanel
-						allFiles={files}
-						onTryDemo={
-							files.length === 0 && rules.length === 0
-								? useRenameStore.getState().loadDemo
-								: undefined
-						}
-						isDemo={isDemo}
-						filteredFiles={filteredFiles}
-						onAddFiles={addFiles}
-						onToggle={toggleFileSelection}
-						onSelectAll={selectAll}
-						onClear={clearFiles}
-						onSortFiles={sortFiles}
-						sortMode={sortMode}
-						filterConditions={filter.conditions}
-						filterLogic={filter.logic}
-						onAddFilterCondition={addFilterCondition}
-						onUpdateFilterCondition={updateFilterCondition}
-						onRemoveFilterCondition={removeFilterCondition}
-						onSetFilterLogic={setFilterLogic}
-						onClearFilter={clearFilter}
-						onLoadMetadata={() => metadataLoader.loadMetadata(files, updateFileMetadata)}
-						metadataProgress={metadataLoader.progress}
-						hasMetadata={hasMetadata}
-						onOpenScraper={handleOpenScraper}
-						scraperLoading={scraper.state === "searching"}
-						hasScrapedData={scraper.matchResults.length > 0}
-						hasVideoFiles={hasVideoFiles}
-					/>
+			<ResizablePanelGroup
+				orientation={narrow ? "vertical" : "horizontal"}
+				className="flex-1 min-h-0 max-md:min-h-[80rem]"
+			>
+				<ResizablePanel defaultSize={narrow ? "24%" : "20%"} minSize="12%">
+					<div inert={isExecuting} className="h-full">
+						<FilePanel
+							allFiles={files}
+							onTryDemo={
+								files.length === 0 && rules.length === 0
+									? useRenameStore.getState().loadDemo
+									: undefined
+							}
+							isDemo={isDemo}
+							filteredFiles={filteredFiles}
+							onAddFiles={addFiles}
+							onToggle={toggleFileSelection}
+							onSelectAll={selectAll}
+							onClear={() => {
+								metadataLoader.cancelLoad();
+								metadataLoader.resetProgress();
+								clearFiles();
+							}}
+							onSortFiles={sortFiles}
+							sortMode={sortMode}
+							filterConditions={filter.conditions}
+							filterLogic={filter.logic}
+							onAddFilterCondition={addFilterCondition}
+							onUpdateFilterCondition={updateFilterCondition}
+							onRemoveFilterCondition={removeFilterCondition}
+							onSetFilterLogic={setFilterLogic}
+							onClearFilter={clearFilter}
+							onLoadMetadata={() => metadataLoader.loadMetadata(files, updateFileMetadata)}
+							metadataProgress={metadataLoader.progress}
+							hasMetadata={hasMetadata}
+							onOpenScraper={handleOpenScraper}
+							scraperLoading={scraper.state === "searching"}
+							hasScrapedData={files.some((f) => f.scrapedBaseName !== undefined)}
+							hasVideoFiles={hasVideoFiles}
+						/>
+					</div>
 				</ResizablePanel>
 				<ResizableHandle />
-				<ResizablePanel defaultSize={25} minSize={15}>
-					<div className="flex h-full flex-col">
+				<ResizablePanel defaultSize={narrow ? "36%" : "25%"} minSize="15%">
+					<div inert={isExecuting} className="flex h-full flex-col">
 						{!isDemo && (
 							<IntelligentSuggestions
 								files={filteredFiles}
@@ -236,6 +254,7 @@ export default function RenameAppPage() {
 						)}
 						<div className="flex-1 min-h-0">
 							<RulePanel
+								scrapedCount={files.filter((f) => f.scrapedBaseName !== undefined).length}
 								rules={rules}
 								extensionScope={extensionScope}
 								onAddRule={addRule}
@@ -262,8 +281,9 @@ export default function RenameAppPage() {
 					</div>
 				</ResizablePanel>
 				<ResizableHandle />
-				<ResizablePanel defaultSize={55} minSize={20}>
+				<ResizablePanel defaultSize={narrow ? "40%" : "55%"} minSize="20%">
 					<PreviewPanel
+						files={files}
 						preview={preview}
 						guidanceState={guidanceState}
 						isPreviewComputing={isPreviewComputing}
@@ -301,7 +321,7 @@ export default function RenameAppPage() {
 					files={filteredFiles}
 					scraper={scraper}
 					apiKey={tmdbConfig.apiKey}
-					onApplyResults={addRulesFromTemplate}
+					onApplyResults={useRenameStore.getState().setScrapedNames}
 				/>
 			)}
 		</div>

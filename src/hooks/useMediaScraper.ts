@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import {
 	buildParsedGroups,
 	type FileMatchResult,
@@ -34,12 +34,13 @@ export interface UseMediaScraperReturn {
 	toggleMatch: (fileId: string) => void;
 	toggleAllMatches: (selected: boolean) => void;
 	setSelectedTemplate: (template: string) => void;
-	getFormattedResults: () => Array<{ fileId: string; newName: string; extension: string }>;
+	getFormattedResults: (template: string) => Map<string, string>;
 	reset: () => void;
 }
 
 export function useMediaScraper(): UseMediaScraperReturn {
 	const [state, setState] = useState<ScraperState>("idle");
+	const generation = useRef(0);
 	const [groups, setGroups] = useState<ParsedGroup[]>([]);
 	const [matchResults, setMatchResults] = useState<FileMatchResult[]>([]);
 	const [progress, setProgress] = useState({ current: 0, total: 0 });
@@ -47,6 +48,7 @@ export function useMediaScraper(): UseMediaScraperReturn {
 	const [error, setError] = useState<string | null>(null);
 
 	const startParsing = useCallback((files: FileEntry[]) => {
+		generation.current++;
 		setState("parsing");
 		setError(null);
 		const parsed = buildParsedGroups(files);
@@ -57,6 +59,7 @@ export function useMediaScraper(): UseMediaScraperReturn {
 
 	const startSearching = useCallback(
 		async (apiKey: string, language = "en-US"): Promise<ParsedGroup[]> => {
+			const request = ++generation.current;
 			setState("searching");
 			setError(null);
 			try {
@@ -65,15 +68,17 @@ export function useMediaScraper(): UseMediaScraperReturn {
 
 				const updated = await searchGroups(groups, apiKey, language);
 
+				if (request !== generation.current) throw new Error("Cancelled");
 				setGroups(updated);
 				setProgress({ current: total, total });
-				setState("searching");
+				setState("parsing");
 				return updated;
 			} catch (err: unknown) {
+				if (request !== generation.current) throw err;
 				const message = err instanceof Error ? err.message : "Search failed";
 				setError(message);
 				setState("error");
-				return groups;
+				throw err;
 			}
 		},
 		[groups],
@@ -89,17 +94,21 @@ export function useMediaScraper(): UseMediaScraperReturn {
 
 	const fetchMatches = useCallback(
 		async (files: FileEntry[], apiKey: string, groupsToUse?: ParsedGroup[], language = "en-US") => {
+			const request = ++generation.current;
 			setState("searching");
 			setError(null);
 			try {
 				const effectiveGroups = groupsToUse ?? groups;
 				const results = await matchFiles(files, effectiveGroups, apiKey, language);
+				if (request !== generation.current) throw new Error("Cancelled");
 				setMatchResults(results);
 				setState("matched");
 			} catch (err: unknown) {
+				if (request !== generation.current) throw err;
 				const message = err instanceof Error ? err.message : "Match failed";
 				setError(message);
 				setState("error");
+				throw err;
 			}
 		},
 		[groups],
@@ -115,22 +124,20 @@ export function useMediaScraper(): UseMediaScraperReturn {
 		setMatchResults((prev) => prev.map((r) => (r.match ? { ...r, selected } : r)));
 	}, []);
 
-	const getFormattedResults = useCallback(() => {
-		return matchResults
-			.filter((r) => r.selected && r.match)
-			.map((r) => {
-				const newName = formatScrapedName(r.match!, selectedTemplate);
-				const lastDot = r.fileName.lastIndexOf(".");
-				const extension = lastDot > 0 ? r.fileName.slice(lastDot) : "";
-				return {
-					fileId: r.fileId,
-					newName: newName + extension,
-					extension,
-				};
-			});
-	}, [matchResults, selectedTemplate]);
+	const getFormattedResults = useCallback(
+		(template: string) => {
+			const names = new Map<string, string>();
+			for (const row of matchResults) {
+				if (row.selected && row.match)
+					names.set(row.fileId, formatScrapedName(row.match, template));
+			}
+			return names;
+		},
+		[matchResults],
+	);
 
 	const reset = useCallback(() => {
+		generation.current++;
 		setState("idle");
 		setGroups([]);
 		setMatchResults([]);

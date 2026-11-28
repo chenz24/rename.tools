@@ -50,6 +50,7 @@ interface Props {
 		name: string,
 		options: { description?: string; tags?: string[]; category?: PresetCategory },
 	) => void;
+	scrapedCount?: number;
 	hasMetadata?: boolean;
 }
 
@@ -65,8 +66,10 @@ export function RulePanel({
 	onSetExtensionScope,
 	onClearRules,
 	onSavePreset,
+	scrapedCount = 0,
 	hasMetadata,
 }: Props) {
+	const tScraper = useTranslations("rename.scraper");
 	const t = useTranslations("rename.rules");
 
 	return (
@@ -133,7 +136,12 @@ export function RulePanel({
 
 			{/* Rules List */}
 			<ScrollArea className="flex-1">
-				{rules.length === 0 ? (
+				{scrapedCount > 0 && (
+					<div className="px-3 py-2 text-xs">
+						{tScraper("title")} · {scrapedCount} {tScraper("files")}
+					</div>
+				)}
+				{rules.length === 0 && !scrapedCount ? (
 					<div className="flex flex-col items-center gap-3 py-10 text-center p-3">
 						<div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
 							<Layers className="h-6 w-6 text-muted-foreground" />
@@ -171,7 +179,7 @@ export function RulePanel({
 					size="sm"
 					className="gap-1 text-xs"
 					onClick={onClearRules}
-					disabled={rules.length === 0}
+					disabled={!rules.length && !scrapedCount}
 				>
 					<Trash2 className="h-3.5 w-3.5" /> {t("clear")}
 				</Button>

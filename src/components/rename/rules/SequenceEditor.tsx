@@ -14,6 +14,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { regexError } from "@/lib/rename/rules";
 import type { SequenceConfig } from "@/lib/rename/types";
 
 interface SequenceEditorProps {
@@ -109,6 +110,7 @@ export function SequenceEditor({ config, onChange, hasMetadata }: SequenceEditor
 			<div className="space-y-0.5">
 				<Label className="text-[11px] text-muted-foreground">{t("scope")}</Label>
 				<Select
+					disabled={config.preserveOriginal}
 					value={config.scope || "global"}
 					onValueChange={(v) => onChange({ scope: v as SequenceConfig["scope"] })}
 				>
@@ -128,13 +130,14 @@ export function SequenceEditor({ config, onChange, hasMetadata }: SequenceEditor
 			<div className="space-y-1">
 				<div className="flex items-center gap-1.5">
 					<Checkbox
+						disabled={config.preserveOriginal}
 						checked={config.sortBeforeNumbering ?? false}
 						onCheckedChange={(v) => onChange({ sortBeforeNumbering: !!v })}
 						className="h-3.5 w-3.5"
 					/>
 					<Label className="text-[11px] text-muted-foreground">{t("sortBeforeNumbering")}</Label>
 				</div>
-				{config.sortBeforeNumbering && (
+				{!config.preserveOriginal && config.sortBeforeNumbering && (
 					<div className="grid grid-cols-2 gap-x-1.5">
 						<div className="space-y-0.5">
 							<Label className="text-[11px] text-muted-foreground">{t("sortBy")}</Label>
@@ -197,19 +200,19 @@ export function SequenceEditor({ config, onChange, hasMetadata }: SequenceEditor
 						<Label className="text-[11px] text-muted-foreground">{t("preservePattern")}</Label>
 						<Input
 							className="h-7 text-xs font-mono"
-							value={config.preservePattern || "(\\d+)"}
+							value={config.preservePattern ?? "(\\d+)"}
 							onChange={(e) => onChange({ preservePattern: e.target.value })}
 							placeholder="(\\d+)"
 						/>
 						<p className="text-[10px] text-muted-foreground/70 leading-tight">
-							{t("preservePatternHint")}
+							{regexError(config.preservePattern, "", true) ?? t("preservePatternHint")}
 						</p>
 					</div>
 				)}
 			</div>
 
 			{/* Hierarchical numbering */}
-			{(config.scope || "global") !== "global" && (
+			{!config.preserveOriginal && (config.scope || "global") !== "global" && (
 				<div className="space-y-1">
 					<div className="flex items-center gap-1.5">
 						<Checkbox

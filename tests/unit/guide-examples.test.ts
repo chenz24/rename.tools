@@ -28,7 +28,7 @@ const kebabCase: RuleConfig = {
 };
 const episode = regex("^(.+)\\.s(\\d+)e(\\d+).*$", "$1 S$2E$3", "i");
 
-function preview(names: string[], configs: RuleConfig[], metadata?: FileEntry["metadata"][]) {
+function preview(names: string[], configs: RuleConfig[], metadata?: FileEntry["metadata"][], expectedError?: string) {
 	const files: FileEntry[] = names.map((path, i) => {
 		const name = path.split("/").at(-1)!;
 		const dot = name.lastIndexOf(".");
@@ -37,8 +37,8 @@ function preview(names: string[], configs: RuleConfig[], metadata?: FileEntry["m
 	});
 	const rules: RenameRule[] = configs.map((ruleConfig, i) => ({ id: String(i), enabled: true, ruleConfig }));
 	return computePreview(files, rules, "name").map((result, i) => {
-		expect(result.error).toBeUndefined();
-		expect(result.conflict).toBe(false);
+		expect(result.error).toBe(expectedError);
+		expect(result.conflict).toBe(!!expectedError);
 		const slash = names[i].lastIndexOf("/");
 		return names[i].slice(0, slash + 1) + result.newName;
 	});
@@ -91,8 +91,8 @@ it("distinguishes today's UTC date from a loaded capture date, and leaves missin
 	vi.setSystemTime(new Date("2026-09-21T01:00:00Z"));
 	expect(preview(["photo.jpg"], [sequence({ template: "{date}_{n}" })])).toEqual(["2026-09-21_001.jpg"]);
 	expect(preview(["photo.jpg"], [sequence({ template: "{exif.date}_{n}" })], [{ kind: "image", dateTime: new Date(2024, 2, 15, 12) }])).toEqual(["2024-03-15_001.jpg"]);
-	expect(preview(["photo.jpg"], [sequence({ template: "{exif.date}_{n}" })])).toEqual(["{exif.date}_001.jpg"]);
-	expect(preview(["track.mp3"], [sequence({ template: "{media.track}. {media.artist} - {media.title}" })])).toEqual(["{media.track}. {media.artist} - {media.title}.mp3"]);
+	expect(preview(["photo.jpg"], [sequence({ template: "{exif.date}_{n}" })], undefined, "metadata")).toEqual(["{exif.date}_001.jpg"]);
+	expect(preview(["track.mp3"], [sequence({ template: "{media.track}. {media.artist} - {media.title}" })], undefined, "metadata")).toEqual(["{media.track}. {media.artist} - {media.title}.mp3"]);
 });
 
 it("applies the independent regex recipes without touching extensions or unrelated names", () => {

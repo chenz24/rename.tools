@@ -12,6 +12,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { regexError } from "@/lib/rename/rules";
 import type { FilterCondition, FilterField, FilterOperator } from "@/lib/rename/types";
 
 interface Props {
@@ -109,7 +110,7 @@ export function FilterPanel({
 			<div className="space-y-2">
 				{conditions.map((condition, index) => (
 					<div key={condition.id} className="flex items-center gap-2">
-						<div className="flex items-center gap-2 flex-1 min-w-0">
+						<div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
 							{index === 0 ? (
 								<span className="text-xs text-muted-foreground w-[60px] shrink-0 text-center">
 									{t("where")}
@@ -172,9 +173,12 @@ export function FilterPanel({
 								onChange={(e) => onUpdateCondition(condition.id, { value: e.target.value })}
 								placeholder={getPlaceholder(condition.field)}
 								type={condition.field === "modified" ? "date" : "text"}
-								className="h-8 text-xs flex-1 min-w-[120px]"
+								className="h-8 text-xs flex-1 min-w-24"
 							/>
 
+							{condition.operator === "regex" && (
+								<output className="text-xs text-destructive">{regexError(condition.value)}</output>
+							)}
 							{(condition.field === "name" || condition.field === "extension") && (
 								<div className="flex items-center gap-1 px-2 border-l">
 									<Checkbox

@@ -639,7 +639,7 @@
 				"naturalSort": "Ordre naturel (1, 2, 10 pas 1, 10, 2)",
 				"preserveOriginal": "Préserver les numéros originaux",
 				"preservePattern": "Extraire le motif (regex)",
-				"preservePatternHint": "Utilisez un groupe de capture pour extraire le numéro, ex. (\\d+)",
+				"preservePatternHint": "Utilisez un groupe de capture pour extraire le numéro, ex. (\\d+). Si aucun numéro ne correspond, la numérotation utilise la valeur de départ et le pas.",
 				"hierarchical": "Numérotation hiérarchique (ex. 1.1, 1.2)",
 				"hierarchySeparator": "Séparateur"
 			},

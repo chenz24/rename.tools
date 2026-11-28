@@ -37,7 +37,7 @@ import {
 import type { UseMediaScraperReturn } from "@/hooks/useMediaScraper";
 import { formatScrapedName } from "@/lib/media-scraper/matcher";
 import { DEFAULT_NAMING_TEMPLATES } from "@/lib/media-scraper/types";
-import type { FileEntry, RuleConfig } from "@/lib/rename/types";
+import type { FileEntry } from "@/lib/rename/types";
 
 type Step = "groups" | "matching" | "results";
 
@@ -47,7 +47,7 @@ interface Props {
 	files: FileEntry[];
 	scraper: UseMediaScraperReturn;
 	apiKey: string;
-	onApplyResults: (rules: RuleConfig[]) => void;
+	onApplyResults: (names: Map<string, string>, reviewedIds: Set<string>) => void;
 }
 
 export function MediaScraperDialog({
@@ -60,6 +60,7 @@ export function MediaScraperDialog({
 }: Props) {
 	const t = useTranslations("rename.scraper");
 	const [step, setStep] = useState<Step>("groups");
+	const [searched, setSearched] = useState(false);
 	const [editingGroup, setEditingGroup] = useState<string | null>(null);
 	const [editTitle, setEditTitle] = useState("");
 	const [customTemplate, setCustomTemplate] = useState("");
@@ -69,6 +70,7 @@ export function MediaScraperDialog({
 	useEffect(() => {
 		if (open) {
 			scraper.startParsing(files);
+			setSearched(false);
 			setStep("groups");
 		} else {
 			scraper.reset();
@@ -79,58 +81,30 @@ export function MediaScraperDialog({
 	const handleSearch = useCallback(async () => {
 		setStep("matching");
 		try {
-			const updatedGroups = await scraper.startSearching(apiKey);
-			if (scraper.error) {
-				return; // Stay on matching step to show error
-			}
-			await scraper.fetchMatches(files, apiKey, updatedGroups);
-			if (!scraper.error) {
+			if (searched) {
+				await scraper.fetchMatches(files, apiKey);
 				setStep("results");
+			} else {
+				await scraper.startSearching(apiKey);
+				setSearched(true);
+				setStep("groups");
 			}
 		} catch {
 			// Error is handled by scraper.error
 		}
-	}, [apiKey, files, scraper]);
+	}, [apiKey, files, scraper, searched]);
 
 	const handleRetry = useCallback(() => {
 		setStep("groups");
 	}, []);
 
-	const handleApply = useCallback(() => {
-		const results = scraper.getFormattedResults();
-		if (results.length === 0) return;
-
-		// Generate find/replace rules for each matched file
-		const rules: RuleConfig[] = [];
-
-		for (const result of results) {
-			const file = files.find((f) => f.id === result.fileId);
-			if (!file) continue;
-
-			// Create a find-replace rule: replace the full original baseName with the new name
-			const lastDot = result.newName.lastIndexOf(".");
-			const newBase = lastDot > 0 ? result.newName.slice(0, lastDot) : result.newName;
-
-			rules.push({
-				type: "findReplace",
-				config: {
-					find: file.baseName,
-					replace: newBase,
-					caseSensitive: true,
-					matchAll: false,
-					usePosition: false,
-					fromEnd: false,
-					positionStart: 0,
-					positionCount: 1,
-				},
-			});
-		}
-
-		if (rules.length > 0) {
-			onApplyResults(rules);
-		}
+	const activeTemplate = templateMode === "custom" ? customTemplate : scraper.selectedTemplate;
+	const handleApply = () => {
+		const names = scraper.getFormattedResults(activeTemplate);
+		if (!names.size) return;
+		onApplyResults(names, new Set(scraper.matchResults.map((row) => row.fileId)));
 		onOpenChange(false);
-	}, [scraper, files, onApplyResults, onOpenChange]);
+	};
 
 	const startEditGroup = useCallback(
 		(groupId: string) => {
@@ -146,6 +120,7 @@ export function MediaScraperDialog({
 	const saveEditGroup = useCallback(() => {
 		if (editingGroup && editTitle.trim()) {
 			scraper.updateGroupTitle(editingGroup, editTitle.trim());
+			setSearched(false);
 		}
 		setEditingGroup(null);
 	}, [editingGroup, editTitle, scraper.updateGroupTitle]);
@@ -159,8 +134,6 @@ export function MediaScraperDialog({
 		() => scraper.matchResults.filter((r) => r.match).length,
 		[scraper.matchResults],
 	);
-
-	const activeTemplate = templateMode === "custom" ? customTemplate : scraper.selectedTemplate;
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
@@ -297,15 +270,23 @@ export function MediaScraperDialog({
 					{step === "groups" && (
 						<Button onClick={handleSearch} disabled={scraper.groups.length === 0}>
 							<Search className="mr-2 h-3.5 w-3.5" />
-							{t("startSearch")}
+							{searched ? t("steps.confirm") : t("startSearch")}
 						</Button>
 					)}
 
 					{step === "results" && (
-						<Button onClick={handleApply} disabled={selectedCount === 0}>
-							<Check className="mr-2 h-3.5 w-3.5" />
-							{t("apply")} ({selectedCount})
-						</Button>
+						<>
+							<Button variant="outline" onClick={() => setStep("groups")}>
+								{t("selectShow")}
+							</Button>
+							<Button
+								onClick={handleApply}
+								disabled={selectedCount === 0 || !activeTemplate.trim()}
+							>
+								<Check className="mr-2 h-3.5 w-3.5" />
+								{t("apply")} ({selectedCount})
+							</Button>
+						</>
 					)}
 				</DialogFooter>
 			</DialogContent>

@@ -28,6 +28,7 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import { METADATA_VARIABLES as supportedMetadata } from "@/lib/file-metadata";
 
 export interface TemplateBlock {
 	id: string;
@@ -38,7 +39,7 @@ export interface TemplateBlock {
 interface TemplateEditorProps {
 	value: string;
 	onChange: (value: string) => void;
-	variables: { key: string; labelKey: string; category?: string }[];
+	variables: { key: string; labelKey?: string; example?: string; category?: string }[];
 	placeholder?: string;
 }
 
@@ -106,8 +107,8 @@ function SortableBlock({
 	};
 
 	const handleSave = () => {
-		if (editValue.trim() && editValue !== block.value) {
-			onEdit(editValue.trim());
+		if (editValue.length > 0 && editValue !== block.value) {
+			onEdit(editValue);
 		} else {
 			setEditValue(block.value);
 		}
@@ -251,7 +252,7 @@ export function TemplateEditor({ value, onChange, variables, placeholder }: Temp
 	);
 
 	const handleAddText = useCallback(() => {
-		if (newText.trim()) {
+		if (newText.length) {
 			const newBlock: TemplateBlock = {
 				id: `text-${Date.now()}`,
 				type: "text",
@@ -353,7 +354,9 @@ export function TemplateEditor({ value, onChange, variables, placeholder }: Temp
 									onClick={() => handleAddVariable(v.key)}
 									className="flex items-center justify-between gap-2 cursor-pointer"
 								>
-									<span className="text-xs">{t(`variables.${v.labelKey}`)}</span>
+									<span className="text-xs">
+										{v.labelKey ? t(`variables.${v.labelKey}`) : (v.example ?? v.key)}
+									</span>
 									<Badge variant="secondary" className="text-[10px] font-mono px-1.5 py-0">
 										{`{${v.key}}`}
 									</Badge>
@@ -382,7 +385,9 @@ export function TemplateEditor({ value, onChange, variables, placeholder }: Temp
 									onClick={() => handleAddVariable(v.key)}
 									className="flex items-center justify-between gap-2 cursor-pointer"
 								>
-									<span className="text-xs">{t(`variables.${v.labelKey}`)}</span>
+									<span className="text-xs">
+										{v.labelKey ? t(`variables.${v.labelKey}`) : (v.example ?? v.key)}
+									</span>
 									<Badge variant="secondary" className="text-[10px] font-mono px-1.5 py-0">
 										{`{${v.key}}`}
 									</Badge>
@@ -413,12 +418,20 @@ export const COMMON_VARIABLES = [
 	{ key: "folderName", labelKey: "folderName", category: "common" },
 ];
 
-export const METADATA_VARIABLES = [
-	{ key: "exif.date", labelKey: "exifDate", category: "metadata" },
-	{ key: "exif.camera", labelKey: "exifCamera", category: "metadata" },
-	{ key: "media.artist", labelKey: "mediaArtist", category: "metadata" },
-	{ key: "media.title", labelKey: "mediaTitle", category: "metadata" },
-	{ key: "media.album", labelKey: "mediaAlbum", category: "metadata" },
-	{ key: "media.year", labelKey: "mediaYear", category: "metadata" },
-	{ key: "media.track", labelKey: "mediaTrack", category: "metadata" },
-];
+const metadataLabels: Record<string, string> = {
+	"exif.date": "exifDate",
+	"exif.camera": "exifCamera",
+	"media.artist": "mediaArtist",
+	"media.title": "mediaTitle",
+	"media.album": "mediaAlbum",
+	"media.year": "mediaYear",
+	"media.track": "mediaTrack",
+};
+export const METADATA_VARIABLES = [...supportedMetadata.image, ...supportedMetadata.media].map(
+	({ key, example }) => ({
+		key,
+		example,
+		labelKey: metadataLabels[key],
+		category: "metadata",
+	}),
+);

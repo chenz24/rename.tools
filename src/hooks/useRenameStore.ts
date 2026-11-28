@@ -1,6 +1,13 @@
 import { create } from "zustand";
 import type { FileMetadata, MetadataLoadState } from "@/lib/file-metadata/types";
 import {
+	canMove,
+	entryKey,
+	moveFile,
+	renamedFile,
+	splitFilename,
+} from "@/lib/rename/file-operations";
+import {
 	autoFixConflicts,
 	computePreview,
 	computePreviewAsync,
@@ -31,7 +38,6 @@ export interface UndoableRename {
 	fileId: string;
 	original: string;
 	newName: string;
-	handle: FileSystemFileHandle;
 }
 
 export interface UndoableBatch {
@@ -54,9 +60,7 @@ async function parseFileEntry(
 	handle?: FileSystemFileHandle,
 	relativePath?: string,
 ): Promise<FileEntry> {
-	const lastDot = name.lastIndexOf(".");
-	const baseName = lastDot > 0 ? name.slice(0, lastDot) : name;
-	const extension = lastDot > 0 ? name.slice(lastDot) : "";
+	const { baseName, extension } = splitFilename(name);
 
 	let size: number | undefined;
 	let modified: number | undefined;
@@ -112,7 +116,7 @@ function parseSizeValue(value: string): number | null {
 function parseDateValue(value: string): number | null {
 	const trimmed = value.trim();
 	if (!trimmed) return null;
-	const ts = Date.parse(trimmed);
+	const ts = Date.parse(trimmed + "T00:00:00");
 	if (Number.isNaN(ts)) return null;
 	return ts;
 }
@@ -121,11 +125,10 @@ function parseDateValue(value: string): number | null {
 function applyFilter(file: FileEntry, filter: FileFilter): boolean {
 	if (filter.conditions.length === 0) return true;
 
-	const results = filter.conditions.map((condition) => {
+	const active = filter.conditions.filter((condition) => condition.value.trim());
+	if (!active.length) return true;
+	const results = active.map((condition) => {
 		const { field, operator, value, caseSensitive } = condition;
-
-		// 空值不过滤
-		if (!value.trim()) return true;
 
 		if (field === "size") {
 			const numericValue = parseSizeValue(value);
@@ -146,7 +149,9 @@ function applyFilter(file: FileEntry, filter: FileFilter): boolean {
 		if (field === "modified") {
 			const dateValue = parseDateValue(value);
 			if (dateValue === null) return true;
-			const fileModified = file.modified || 0;
+			if (file.modified === undefined) return false;
+			const day = new Date(file.modified);
+			const fileModified = day.setHours(0, 0, 0, 0);
 			switch (operator) {
 				case "greaterThan":
 					return fileModified > dateValue;
@@ -176,7 +181,8 @@ function applyFilter(file: FileEntry, filter: FileFilter): boolean {
 				return true;
 		}
 
-		const compareValue = caseSensitive ? value : value.toLowerCase();
+		const input = field === "extension" && operator !== "regex" ? value.replace(/^\./, "") : value;
+		const compareValue = caseSensitive ? input : input.toLowerCase();
 		const compareField = caseSensitive ? fieldValue : fieldValue.toLowerCase();
 
 		switch (operator) {
@@ -248,14 +254,6 @@ function deriveFilteredFiles(files: FileEntry[], filter: FileFilter): FileEntry[
 	return files.filter((file) => applyFilter(file, filter));
 }
 
-function derivePreview(
-	filteredFiles: FileEntry[],
-	rules: RenameRule[],
-	extensionScope: ExtensionScope,
-): PreviewResult[] {
-	return computePreview(filteredFiles, rules, extensionScope);
-}
-
 function deriveHasMetadata(files: FileEntry[]): boolean {
 	return files.some((f) => f.metadataState === "loaded" && f.metadata != null);
 }
@@ -275,7 +273,6 @@ interface RenameState {
 	hasMetadata: boolean;
 
 	// Preview override (auto-fix)
-	_previewOverride: PreviewResult[] | null;
 	_basePreview: PreviewResult[];
 	hasAutoFix: boolean;
 
@@ -302,8 +299,15 @@ interface RenameState {
 		names: string[],
 		handles?: FileSystemFileHandle[],
 		relativePaths?: string[],
+		options?: {
+			folderPaths?: boolean;
+			parents?: (FileSystemDirectoryHandle | undefined)[];
+			demo?: boolean;
+			sourceFiles?: File[];
+		},
 	) => Promise<void>;
 	clearFiles: () => void;
+	setScrapedNames: (names: Map<string, string>, reviewedIds?: Set<string>) => void;
 	loadDemo: () => Promise<void>;
 	toggleFileSelection: (id: string) => void;
 	selectAll: (selected: boolean, filteredIds?: string[]) => void;
@@ -342,6 +346,7 @@ interface RenameState {
 	execute: () => Promise<void>;
 	clearExecutionLog: () => void;
 	confirmUserActivation: () => void;
+	cancelExecution: () => void;
 	undo: () => Promise<void>;
 	redo: () => Promise<void>;
 }
@@ -349,15 +354,21 @@ interface RenameState {
 // ── Recompute derived state ──
 
 function recomputeDerived(
-	state: Pick<RenameState, "files" | "filter" | "rules" | "extensionScope" | "_previewOverride">,
+	state: Pick<RenameState, "files" | "filter" | "rules" | "extensionScope">,
 ) {
 	const filteredFiles = deriveFilteredFiles(state.files, state.filter);
-	const basePreview = derivePreview(filteredFiles, state.rules, state.extensionScope);
-	const preview = state._previewOverride || basePreview;
+	const preview = computePreview(filteredFiles, state.rules, state.extensionScope, state.files);
 	const hasMetadata = deriveHasMetadata(state.files);
 	const isPreviewComputing =
 		hasEnabledCustomJsRule(state.rules) && filteredFiles.some((f) => f.selected);
-	return { filteredFiles, _basePreview: basePreview, preview, hasMetadata, isPreviewComputing };
+	return {
+		filteredFiles,
+		hasAutoFix: false,
+		_basePreview: preview,
+		preview,
+		hasMetadata,
+		isPreviewComputing,
+	};
 }
 
 // Batch UI update interval for execute / undo / redo
@@ -370,6 +381,9 @@ let _activationResolver: (() => void) | null = null;
 
 export const useRenameStore = create<RenameState>()((set, get) => {
 	let previewGeneration = 0;
+	let previewController: AbortController | undefined;
+	let importGeneration = 0;
+	let importQueue = Promise.resolve();
 	let previewTimer: ReturnType<typeof setTimeout> | null = null;
 
 	const queueSandboxedPreview = () => {
@@ -377,6 +391,7 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 		const needsSandbox =
 			hasEnabledCustomJsRule(snapshot.rules) && snapshot.filteredFiles.some((f) => f.selected);
 		const generation = ++previewGeneration;
+		previewController?.abort();
 
 		if (previewTimer) {
 			clearTimeout(previewTimer);
@@ -399,27 +414,23 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 			const rules = JSON.parse(JSON.stringify(latest.rules)) as RenameRule[];
 			const { extensionScope } = latest;
 
-			void computePreviewAsync(files, rules, extensionScope)
+			previewController = new AbortController();
+			void computePreviewAsync(files, rules, extensionScope, latest.files, previewController.signal)
 				.then((basePreview) => {
 					if (generation !== previewGeneration) return;
-					set((state) => {
-						const previewOverride = state.hasAutoFix
-							? autoFixConflicts(basePreview, state.extensionScope)
-							: null;
-						return {
-							_basePreview: basePreview,
-							_previewOverride: previewOverride,
-							preview: previewOverride ?? basePreview,
-							isPreviewComputing: false,
-						};
-					});
+					set({ _basePreview: basePreview, preview: basePreview, isPreviewComputing: false });
 				})
-				.catch(() => {
-					if (generation === previewGeneration) {
-						set({ isPreviewComputing: false });
-					}
+				.catch((error) => {
+					if (generation !== previewGeneration) return;
+					const failed = get()._basePreview.map((row) => ({
+						...row,
+						conflict: true,
+						error: "customJs",
+						errorDetail: String(error),
+					}));
+					set({ _basePreview: failed, preview: failed, isPreviewComputing: false });
 				});
-		}, 50);
+		}, 150);
 	};
 
 	type StoreUpdate =
@@ -427,10 +438,145 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 		| Partial<RenameState>
 		| ((state: RenameState) => RenameState | Partial<RenameState>);
 
-	const setAndQueuePreview = (updater: StoreUpdate) => {
+	const setAndQueuePreview = (updater: StoreUpdate, allowDuringExecution = false) => {
+		if (get().isExecuting && !allowDuringExecution) return;
 		set(updater);
 		queueSandboxedPreview();
 	};
+
+	async function runBatch(mode: "execute" | "undo" | "redo") {
+		const state = get();
+		if (state.isExecuting) return;
+		const undo = mode === "undo";
+		const history = (undo ? state.undoStack : state.redoStack).at(-1);
+		const fileMap = new Map(state.files.map((file) => [file.id, file]));
+		let entries: UndoableRename[];
+		if (mode === "execute") {
+			if (state.isPreviewComputing || state.preview.some((row) => row.conflict)) return;
+			const selected = new Set(state.filteredFiles.filter((f) => f.selected).map((f) => f.id));
+			entries = state.preview
+				.filter((row) => row.hasChange && selected.has(row.fileId))
+				.map(({ fileId, original, newName }) => ({ fileId, original, newName }));
+		} else {
+			if (!history) return;
+			entries = undo ? [...history.entries].reverse() : history.entries;
+		}
+		if (!entries.length) return;
+		importGeneration++;
+		set({
+			isExecuting: true,
+			_abortExecution: false,
+			needsUserActivation: false,
+			executionLog: [],
+			executionProgress: { current: 0, total: entries.length },
+		});
+		const log: LogEntry[] = [];
+		const changed = new Map<string, string>();
+		const occupied = new Map<string, number>();
+		for (const file of state.files) {
+			const key = entryKey(file);
+			occupied.set(key, (occupied.get(key) ?? 0) + 1);
+		}
+		for (const entry of entries) {
+			if (get()._abortExecution) break;
+			const file = fileMap.get(entry.fileId);
+			const original = undo ? entry.newName : entry.original;
+			const newName = undo ? entry.original : entry.newName;
+			const row = { fileId: entry.fileId, original, newName };
+			if (!file || !canMove(file.handle)) {
+				log.push({ ...row, status: "skipped", reason: "No writable file handle" });
+			} else {
+				while (!get()._abortExecution) {
+					try {
+						if (file.name !== original) throw new Error("Source name has changed");
+						const source = entryKey(file);
+						const target = entryKey(file, newName);
+						if ((occupied.get(target) ?? 0) > Number(source === target))
+							throw new Error("Destination already exists");
+						await moveFile(file, newName);
+						occupied.set(source, occupied.get(source)! - 1);
+						occupied.set(target, (occupied.get(target) ?? 0) + 1);
+						changed.set(file.id, newName);
+						log.push({ ...row, status: "success" });
+						break;
+					} catch (error) {
+						const reason = error instanceof Error ? error.message : String(error);
+						if (reason.includes("not allowed by the user agent") && !get()._abortExecution) {
+							await new Promise<void>((resolve) => {
+								_activationResolver = resolve;
+								set({
+									needsUserActivation: true,
+									executionLog: [...log],
+									executionProgress: { current: log.length, total: entries.length },
+								});
+							});
+							continue;
+						}
+						log.push({ ...row, status: "failed", reason });
+						break;
+					}
+				}
+			}
+			if (log.length % EXEC_UI_UPDATE_INTERVAL === 0)
+				set({
+					executionLog: [...log],
+					executionProgress: { current: log.length, total: entries.length },
+				});
+		}
+
+		let undoStack = state.undoStack;
+		let redoStack = state.redoStack;
+		const ordered = mode === "execute" ? entries : history!.entries;
+		const done = ordered.filter((entry) => changed.has(entry.fileId));
+		if (done.length) {
+			const batch = { timestamp: Date.now(), entries: done };
+			const remaining = ordered.filter((entry) => !changed.has(entry.fileId));
+			const rest = remaining.length
+				? [{ timestamp: history?.timestamp ?? batch.timestamp, entries: remaining }]
+				: [];
+			if (undo) {
+				undoStack = [...undoStack.slice(0, -1), ...rest];
+				redoStack = [...redoStack, batch];
+			} else {
+				undoStack = [...undoStack, batch];
+				redoStack = mode === "redo" ? [...redoStack.slice(0, -1), ...rest] : [];
+			}
+		}
+		if (mode === "execute") {
+			const executionMode = taskMode(entries.map((e) => fileMap.get(e.fileId)!));
+			if (executionMode !== "sample" && executionMode !== "empty")
+				trackTaskEvent("rename_complete", {
+					mode: executionMode,
+					result: get()._abortExecution
+						? "cancelled"
+						: done.length === entries.length
+							? "success"
+							: done.length
+								? "partial"
+								: "failure",
+				});
+		}
+		set((state) => {
+			const updated = state.files.map((file) =>
+				changed.has(file.id) ? renamedFile(file, changed.get(file.id)!) : file,
+			);
+			const files =
+				state.sortMode === "import" ? updated : sortFileEntries(updated, state.sortMode);
+			return {
+				files,
+				...recomputeDerived({ ...state, files }),
+				undoStack,
+				redoStack,
+				canUndo: !!undoStack.length,
+				canRedo: !!redoStack.length,
+				executionLog: log,
+				executionProgress: { current: log.length, total: entries.length },
+				isExecuting: false,
+				needsUserActivation: false,
+			};
+		});
+		queueSandboxedPreview();
+	}
 
 	return {
 		// ── Initial state ──
@@ -443,7 +589,6 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 		isPreviewComputing: false,
 		hasMetadata: false,
 
-		_previewOverride: null,
 		_basePreview: [],
 		hasAutoFix: false,
 
@@ -483,51 +628,110 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 					extensionScope: "name" as const,
 					filter: { conditions: [], logic: "AND" as const },
 					sortMode: "import" as const,
-					_previewOverride: null,
+
 					hasAutoFix: false,
 				};
 				return { ...next, ...recomputeDerived(next) };
 			});
 		},
 
-		addFiles: async (names, handles?, relativePaths?) => {
-			try {
-				const newEntries = await Promise.all(
-					names.map((n, i) => parseFileEntry(n, handles?.[i], relativePaths?.[i])),
+		addFiles: (names, handles, relativePaths, options) => {
+			const generation = importGeneration;
+			const add = async () => {
+				if (!names.length || generation !== importGeneration || get().isExecuting) return;
+				const entries = await Promise.all(
+					names.map(async (name, i) => {
+						const entry = await parseFileEntry(name, handles?.[i], relativePaths?.[i]);
+						entry.parentHandle = options?.parents?.[i];
+						if (options?.folderPaths && entry.relativePath?.includes("/"))
+							entry.importRoot = entry.relativePath.split("/")[0];
+						if (options?.demo) entry.isDemo = true;
+						const source = options?.sourceFiles?.[i];
+						if (source) {
+							entry.size = source.size;
+							entry.modified = source.lastModified;
+						}
+						return entry;
+					}),
 				);
+				const byName = new Map<string, FileEntry[]>();
+				function index(file: FileEntry) {
+					const group = byName.get(file.name) ?? [];
+					group.push(file);
+					byName.set(file.name, group);
+				}
+				get()
+					.files.filter((f) => !f.isDemo)
+					.forEach(index);
+				const unique: FileEntry[] = [];
+				const locations = new Map<
+					string,
+					Pick<FileEntry, "parentHandle" | "importRoot" | "relativePath">
+				>();
+				for (const entry of entries) {
+					let duplicate = false;
+					for (const other of byName.get(entry.name) ?? []) {
+						if (entry.handle && other.handle) {
+							duplicate =
+								entry.handle === other.handle || !!(await entry.handle.isSameEntry?.(other.handle));
+						} else if (
+							!entry.handle &&
+							!other.handle &&
+							(!options?.sourceFiles || entry.importRoot)
+						) {
+							duplicate = (entry.relativePath || entry.name) === (other.relativePath || other.name);
+						}
+						if (duplicate) {
+							if (entry.parentHandle && !other.parentHandle)
+								locations.set(other.id, {
+									parentHandle: entry.parentHandle,
+									relativePath: entry.relativePath,
+									importRoot: entry.importRoot,
+								});
+							break;
+						}
+					}
+					if (!duplicate) {
+						index(entry);
+						unique.push(entry);
+					}
+				}
+				if (generation !== importGeneration) return;
 				setAndQueuePreview((state) => {
-					if (newEntries.length === 0) return state;
-					const existingFiles = state.files.filter((file) => !file.isDemo);
-					const existingKeys = new Set(existingFiles.map((f) => f.relativePath || f.name));
-					const uniqueEntries = newEntries.filter((entry) => {
-						const key = entry.relativePath || entry.name;
-						if (existingKeys.has(key)) return false;
-						existingKeys.add(key);
-						return true;
-					});
-					const files = [...existingFiles, ...uniqueEntries];
-					const replacingDemo = existingFiles.length !== state.files.length;
-					const next = {
-						...state,
-						files,
-						_previewOverride: replacingDemo ? null : state._previewOverride,
-						hasAutoFix: replacingDemo ? false : state.hasAutoFix,
-					};
-					return { ...next, ...recomputeDerived(next) };
+					const files = [...state.files.filter((f) => !f.isDemo), ...unique].map((file) =>
+						locations.has(file.id) ? { ...file, ...locations.get(file.id) } : file,
+					);
+					return { files, ...recomputeDerived({ ...state, files }) };
 				});
-			} catch (error) {
-				console.error("Failed to add files:", error);
-			}
+			};
+			const pending = importQueue.then(add);
+			importQueue = pending.catch(() => {});
+			return pending;
 		},
+
+		setScrapedNames: (names, reviewedIds) =>
+			setAndQueuePreview((state) => {
+				const files = state.files.map((file) =>
+					(reviewedIds ?? names).has(file.id)
+						? { ...file, scrapedBaseName: names.get(file.id) }
+						: file,
+				);
+				return { files, ...recomputeDerived({ ...state, files }) };
+			}),
 
 		clearFiles: () =>
 			setAndQueuePreview((state) => {
+				importGeneration++;
 				const files: FileEntry[] = [];
 				return {
+					undoStack: [],
+					redoStack: [],
+					canUndo: false,
+					canRedo: false,
+					executionLog: [],
+					executionProgress: null,
 					files,
-					_previewOverride: null,
-					hasAutoFix: false,
-					...recomputeDerived({ ...state, files, _previewOverride: null }),
+					...recomputeDerived({ ...state, files }),
 				};
 			}),
 
@@ -560,9 +764,7 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 				const rules = [...state.rules, rule];
 				return {
 					rules,
-					_previewOverride: null,
-					hasAutoFix: false,
-					...recomputeDerived({ ...state, rules, _previewOverride: null }),
+					...recomputeDerived({ ...state, rules }),
 				};
 			}),
 
@@ -580,9 +782,7 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 				return {
 					rules,
 					extensionScope,
-					_previewOverride: null,
-					hasAutoFix: false,
-					...recomputeDerived({ ...state, rules, extensionScope, _previewOverride: null }),
+					...recomputeDerived({ ...state, rules, extensionScope }),
 				};
 			}),
 
@@ -591,9 +791,7 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 				const rules = state.rules.map((r) => (r.id === id ? { ...r, ...updates } : r));
 				return {
 					rules,
-					_previewOverride: null,
-					hasAutoFix: false,
-					...recomputeDerived({ ...state, rules, _previewOverride: null }),
+					...recomputeDerived({ ...state, rules }),
 				};
 			}),
 
@@ -602,9 +800,7 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 				const rules = state.rules.filter((r) => r.id !== id);
 				return {
 					rules,
-					_previewOverride: null,
-					hasAutoFix: false,
-					...recomputeDerived({ ...state, rules, _previewOverride: null }),
+					...recomputeDerived({ ...state, rules }),
 				};
 			}),
 
@@ -613,9 +809,7 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 				const rules = newOrder;
 				return {
 					rules,
-					_previewOverride: null,
-					hasAutoFix: false,
-					...recomputeDerived({ ...state, rules, _previewOverride: null }),
+					...recomputeDerived({ ...state, rules }),
 				};
 			}),
 
@@ -633,20 +827,18 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 				rules.splice(idx + 1, 0, cloned);
 				return {
 					rules,
-					_previewOverride: null,
-					hasAutoFix: false,
-					...recomputeDerived({ ...state, rules, _previewOverride: null }),
+					...recomputeDerived({ ...state, rules }),
 				};
 			}),
 
 		clearRules: () =>
 			setAndQueuePreview((state) => {
 				const rules: RenameRule[] = [];
+				const files = state.files.map((f) => ({ ...f, scrapedBaseName: undefined }));
 				return {
+					files,
 					rules,
-					_previewOverride: null,
-					hasAutoFix: false,
-					...recomputeDerived({ ...state, rules, _previewOverride: null }),
+					...recomputeDerived({ ...state, files, rules }),
 				};
 			}),
 
@@ -654,9 +846,8 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 			setAndQueuePreview((state) => {
 				return {
 					extensionScope: scope,
-					_previewOverride: null,
-					hasAutoFix: false,
-					...recomputeDerived({ ...state, extensionScope: scope, _previewOverride: null }),
+
+					...recomputeDerived({ ...state, extensionScope: scope }),
 				};
 			}),
 
@@ -668,7 +859,7 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 					f.id === id ? { ...f, metadata: metadata ?? f.metadata, metadataState: state_arg } : f,
 				);
 				return { files, ...recomputeDerived({ ...state, files }) };
-			}),
+			}, true),
 
 		// ── Filter actions ──
 
@@ -724,317 +915,31 @@ export const useRenameStore = create<RenameState>()((set, get) => {
 
 		applyAutoFix: () =>
 			set((state) => {
-				const fixed = autoFixConflicts(state._basePreview, state.extensionScope);
-				return { _previewOverride: fixed, preview: fixed, hasAutoFix: true };
+				if (state.isExecuting || state.isPreviewComputing) return state;
+				const fixed = autoFixConflicts(state._basePreview, state.extensionScope, state.files);
+				return { preview: fixed, hasAutoFix: true };
 			}),
 
 		resetAutoFix: () =>
 			set((state) => ({
-				_previewOverride: null,
 				preview: state._basePreview,
 				hasAutoFix: false,
 			})),
 
-		// ── Execution (optimized: Map index + batched UI updates) ──
-
-		execute: async () => {
-			const { preview, filteredFiles, isPreviewComputing } = get();
-			if (isPreviewComputing) return;
-			const toRename = preview.filter((r) => r.hasChange);
-			if (toRename.length === 0) return;
-
-			set({
-				isExecuting: true,
-				executionLog: [],
-				executionProgress: { current: 0, total: toRename.length },
-				_abortExecution: false,
-				needsUserActivation: false,
-			});
-
-			const log: LogEntry[] = [];
-			const undoableEntries: UndoableRename[] = [];
-
-			// 预建 Map 索引，避免 O(n²) 查找
-			const fileMap = new Map(filteredFiles.map((f) => [f.id, f]));
-
-			for (let i = 0; i < toRename.length; i++) {
-				if (get()._abortExecution) break;
-				const result = toRename[i];
-				const file = fileMap.get(result.fileId);
-
-				if (!file?.handle) {
-					log.push({
-						fileId: result.fileId,
-						original: result.original,
-						newName: result.newName,
-						status: "skipped",
-						reason: "No file handle",
-					});
-				} else {
-					try {
-						await (file.handle as any).move(result.newName);
-						log.push({
-							fileId: result.fileId,
-							original: result.original,
-							newName: result.newName,
-							status: "success",
-						});
-						undoableEntries.push({
-							fileId: result.fileId,
-							original: result.original,
-							newName: result.newName,
-							handle: file.handle,
-						});
-					} catch (err: any) {
-						const msg = err?.message || "Unknown error";
-						// 检测浏览器 transient user activation 过期
-						if (msg.includes("not allowed by the user agent")) {
-							set({
-								needsUserActivation: true,
-								executionLog: [...log],
-								executionProgress: { current: i, total: toRename.length },
-							});
-							// 暂停，等待用户点击刷新激活状态
-							await new Promise<void>((resolve) => {
-								_activationResolver = resolve;
-							});
-							// 用户已点击，重试当前文件
-							i--;
-							continue;
-						}
-						log.push({
-							fileId: result.fileId,
-							original: result.original,
-							newName: result.newName,
-							status: "failed",
-							reason: msg,
-						});
-					}
-				}
-
-				// 批量更新 UI：每 N 个文件或最后一个才更新
-				if ((i + 1) % EXEC_UI_UPDATE_INTERVAL === 0 || i === toRename.length - 1) {
-					set({
-						executionLog: [...log],
-						executionProgress: { current: i + 1, total: toRename.length },
-					});
-				}
-			}
-
-			const affectedIds = new Set(toRename.map((row) => row.fileId));
-			const executionMode = taskMode(filteredFiles.filter((file) => affectedIds.has(file.id)));
-			if (executionMode === "real" || executionMode === "mixed") {
-				const successes = log.filter((entry) => entry.status === "success").length;
-				trackTaskEvent("rename_complete", {
-					mode: executionMode,
-					result: get()._abortExecution
-						? "cancelled"
-						: successes === toRename.length
-							? "success"
-							: successes > 0
-								? "partial"
-								: "failure",
-				});
-			}
-
-			// 保存可撤销批次
-			set((state) => {
-				const newUndoStack =
-					undoableEntries.length > 0
-						? [...state.undoStack, { timestamp: Date.now(), entries: undoableEntries }]
-						: state.undoStack;
-				const newRedoStack = undoableEntries.length > 0 ? [] : state.redoStack;
-				return {
-					isExecuting: false,
-					undoStack: newUndoStack,
-					redoStack: newRedoStack,
-					canUndo: newUndoStack.length > 0,
-					canRedo: newRedoStack.length > 0,
-				};
-			});
+		execute: () => runBatch("execute"),
+		undo: () => runBatch("undo"),
+		redo: () => runBatch("redo"),
+		clearExecutionLog: () => {
+			if (!get().isExecuting) set({ executionLog: [], executionProgress: null });
 		},
-
-		clearExecutionLog: () =>
-			set({ executionLog: [], executionProgress: null, needsUserActivation: false }),
-
 		confirmUserActivation: () => {
 			set({ needsUserActivation: false });
-			if (_activationResolver) {
-				_activationResolver();
-				_activationResolver = null;
-			}
+			_activationResolver?.();
+			_activationResolver = null;
 		},
-
-		// Undo: 撤销上一次批量重命名
-		undo: async () => {
-			const { undoStack, isExecuting } = get();
-			if (undoStack.length === 0 || isExecuting) return;
-
-			const batch = undoStack[undoStack.length - 1];
-			set({
-				isExecuting: true,
-				executionLog: [],
-				executionProgress: { current: 0, total: batch.entries.length },
-				needsUserActivation: false,
-			});
-
-			const log: LogEntry[] = [];
-			const redoEntries: UndoableRename[] = [];
-			const failedEntries: UndoableRename[] = [];
-
-			// 反向执行：newName -> original
-			for (let i = 0; i < batch.entries.length; i++) {
-				const entry = batch.entries[i];
-				try {
-					await (entry.handle as any).move(entry.original);
-					log.push({
-						fileId: entry.fileId,
-						original: entry.newName,
-						newName: entry.original,
-						status: "success",
-					});
-					redoEntries.push(entry);
-				} catch (err: any) {
-					const msg = err?.message || "Unknown error";
-					if (msg.includes("not allowed by the user agent")) {
-						set({
-							needsUserActivation: true,
-							executionLog: [...log],
-							executionProgress: { current: i, total: batch.entries.length },
-						});
-						await new Promise<void>((resolve) => {
-							_activationResolver = resolve;
-						});
-						i--;
-						continue;
-					}
-					failedEntries.push(entry);
-					log.push({
-						fileId: entry.fileId,
-						original: entry.newName,
-						newName: entry.original,
-						status: "failed",
-						reason: msg,
-					});
-				}
-
-				if ((i + 1) % EXEC_UI_UPDATE_INTERVAL === 0 || i === batch.entries.length - 1) {
-					set({
-						executionLog: [...log],
-						executionProgress: { current: i + 1, total: batch.entries.length },
-					});
-				}
-			}
-
-			// 拆分批次：成功的移到 redoStack，失败的留在 undoStack 供重试
-			set((state) => {
-				// 移除原批次
-				let newUndoStack = state.undoStack.slice(0, -1);
-				let newRedoStack = state.redoStack;
-
-				// 失败的条目留在 undoStack 供重试
-				if (failedEntries.length > 0) {
-					newUndoStack = [...newUndoStack, { timestamp: batch.timestamp, entries: failedEntries }];
-				}
-				// 成功的条目移到 redoStack
-				if (redoEntries.length > 0) {
-					newRedoStack = [...state.redoStack, { timestamp: Date.now(), entries: redoEntries }];
-				}
-
-				return {
-					isExecuting: false,
-					undoStack: newUndoStack,
-					redoStack: newRedoStack,
-					canUndo: newUndoStack.length > 0,
-					canRedo: newRedoStack.length > 0,
-				};
-			});
-		},
-
-		// Redo: 重做上一次撤销的操作
-		redo: async () => {
-			const { redoStack, isExecuting } = get();
-			if (redoStack.length === 0 || isExecuting) return;
-
-			const batch = redoStack[redoStack.length - 1];
-			set({
-				isExecuting: true,
-				executionLog: [],
-				executionProgress: { current: 0, total: batch.entries.length },
-				needsUserActivation: false,
-			});
-
-			const log: LogEntry[] = [];
-			const undoEntries: UndoableRename[] = [];
-			const failedEntries: UndoableRename[] = [];
-
-			// 正向执行：original -> newName
-			for (let i = 0; i < batch.entries.length; i++) {
-				const entry = batch.entries[i];
-				try {
-					await (entry.handle as any).move(entry.newName);
-					log.push({
-						fileId: entry.fileId,
-						original: entry.original,
-						newName: entry.newName,
-						status: "success",
-					});
-					undoEntries.push(entry);
-				} catch (err: any) {
-					const msg = err?.message || "Unknown error";
-					if (msg.includes("not allowed by the user agent")) {
-						set({
-							needsUserActivation: true,
-							executionLog: [...log],
-							executionProgress: { current: i, total: batch.entries.length },
-						});
-						await new Promise<void>((resolve) => {
-							_activationResolver = resolve;
-						});
-						i--;
-						continue;
-					}
-					failedEntries.push(entry);
-					log.push({
-						fileId: entry.fileId,
-						original: entry.original,
-						newName: entry.newName,
-						status: "failed",
-						reason: msg,
-					});
-				}
-
-				if ((i + 1) % EXEC_UI_UPDATE_INTERVAL === 0 || i === batch.entries.length - 1) {
-					set({
-						executionLog: [...log],
-						executionProgress: { current: i + 1, total: batch.entries.length },
-					});
-				}
-			}
-
-			// 拆分批次：成功的移到 undoStack，失败的留在 redoStack 供重试
-			set((state) => {
-				// 移除原批次
-				let newRedoStack = state.redoStack.slice(0, -1);
-				let newUndoStack = state.undoStack;
-
-				// 失败的条目留在 redoStack 供重试
-				if (failedEntries.length > 0) {
-					newRedoStack = [...newRedoStack, { timestamp: batch.timestamp, entries: failedEntries }];
-				}
-				// 成功的条目移到 undoStack
-				if (undoEntries.length > 0) {
-					newUndoStack = [...state.undoStack, { timestamp: Date.now(), entries: undoEntries }];
-				}
-
-				return {
-					isExecuting: false,
-					undoStack: newUndoStack,
-					redoStack: newRedoStack,
-					canUndo: newUndoStack.length > 0,
-					canRedo: newRedoStack.length > 0,
-				};
-			});
+		cancelExecution: () => {
+			set({ _abortExecution: true });
+			get().confirmUserActivation();
 		},
 	};
 });

@@ -264,7 +264,7 @@ export const testCases: TestCase[] = [
 				step: 1,
 				padding: 2,
 				position: "start",
-				template: "{n}_",
+				template: "{n}_{name}",
 				scope: "perFolder",
 				sortBeforeNumbering: false,
 				sortBy: "name",
@@ -302,7 +302,7 @@ export const testCases: TestCase[] = [
 				step: 1,
 				padding: 2,
 				position: "start",
-				template: "{n}_",
+				template: "{n}_{name}",
 				scope: "perExtension",
 				sortBeforeNumbering: false,
 				sortBy: "name",
@@ -327,7 +327,7 @@ export const testCases: TestCase[] = [
 	{
 		id: "TC012",
 		name: "复杂规则链 - 清理+小写+序列号",
-		description: "测试多规则组合: IMG_2024@#$.jpg → 001_img2024.jpg",
+		description: "测试多规则组合: IMG_2024@#$.jpg → 001_img_2024.jpg",
 		files: [createFile("1", "IMG_2024@#$.jpg"), createFile("2", "IMG_2025@#$.jpg")],
 		rules: [
 			createRule("r1", "removeCleanup", {
@@ -352,7 +352,7 @@ export const testCases: TestCase[] = [
 				step: 1,
 				padding: 3,
 				position: "start",
-				template: "{n}_",
+				template: "{n}_{name}",
 				scope: "global",
 				sortBeforeNumbering: false,
 				sortBy: "name",
@@ -366,8 +366,8 @@ export const testCases: TestCase[] = [
 		],
 		extensionScope: "name",
 		expectedResults: [
-			{ fileId: "1", expectedName: "001_img2024.jpg" },
-			{ fileId: "2", expectedName: "002_img2025.jpg" },
+			{ fileId: "1", expectedName: "001_img_2024.jpg" },
+			{ fileId: "2", expectedName: "002_img_2025.jpg" },
 		],
 	},
 
@@ -519,7 +519,7 @@ export const testCases: TestCase[] = [
 				step: 1,
 				padding: 3,
 				position: "start",
-				template: "{n}_",
+				template: "{n}_{name}",
 				scope: "global",
 				sortBeforeNumbering: true,
 				sortBy: "name",

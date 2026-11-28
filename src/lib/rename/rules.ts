@@ -1,5 +1,5 @@
 import { resolveMetadataVariable } from "@/lib/file-metadata";
-import { executeSandboxedRename } from "@/lib/rename/js-sandbox";
+import { createPreviewSandbox } from "@/lib/rename/js-sandbox";
 import type {
 	CaseStyleConfig,
 	CustomJsOptions,
@@ -14,14 +14,15 @@ import type {
 	RuleContext,
 	SequenceConfig,
 } from "@/lib/rename/types";
+import { directory, pathKey, splitFilename } from "./file-operations";
 
 function formatDate(date: Date, format: string): string {
-	const year = date.getFullYear();
-	const month = String(date.getMonth() + 1).padStart(2, "0");
-	const day = String(date.getDate()).padStart(2, "0");
-	const hour = String(date.getHours()).padStart(2, "0");
-	const minute = String(date.getMinutes()).padStart(2, "0");
-	const second = String(date.getSeconds()).padStart(2, "0");
+	const year = date.getUTCFullYear();
+	const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+	const day = String(date.getUTCDate()).padStart(2, "0");
+	const hour = String(date.getUTCHours()).padStart(2, "0");
+	const minute = String(date.getUTCMinutes()).padStart(2, "0");
+	const second = String(date.getUTCSeconds()).padStart(2, "0");
 
 	return format
 		.replace(/YYYY/g, String(year))
@@ -32,27 +33,42 @@ function formatDate(date: Date, format: string): string {
 		.replace(/ss/g, second);
 }
 
-function resolveVariables(text: string, context: RuleContext): string {
+function resolveVariables(
+	text: string,
+	context: RuleContext,
+	seq = String(context.index + 1),
+): string {
 	const now = new Date();
-
-	return text
-		.replace(/\{date\}/g, now.toISOString().slice(0, 10))
-		.replace(/\{date:([^}]+)\}/g, (_, fmt) => formatDate(now, fmt))
-		.replace(/\{time\}/g, now.toTimeString().slice(0, 8))
-		.replace(/\{datetime\}/g, now.toISOString().slice(0, 19).replace("T", "_"))
-		.replace(/\{timestamp\}/g, String(now.getTime()))
-		.replace(/\{n\}/g, String(context.index + 1))
-		.replace(/\{name\}/g, context.currentName ?? context.originalName)
-		.replace(/\{folderName\}/g, context.folderName || "")
-		.replace(/\{relativePath\}/g, context.relativePath || "")
-		.replace(/\{(exif\.[a-z]+)\}/g, (match, key) => {
-			const val = resolveMetadataVariable(key, context.metadata);
-			return val ?? match;
-		})
-		.replace(/\{(media\.[a-z]+)\}/g, (match, key) => {
-			const val = resolveMetadataVariable(key, context.metadata);
-			return val ?? match;
-		});
+	return text.replace(
+		/\{(date:[^}]+|date|time|datetime|timestamp|n|name|folderName|relativePath|(?:exif|media)\.[a-z]+)\}/g,
+		(_, key: string) => {
+			switch (key) {
+				case "date":
+					return formatDate(now, "YYYY-MM-DD");
+				case "time":
+					return formatDate(now, "HH-mm-ss");
+				case "datetime":
+					return formatDate(now, "YYYY-MM-DD_HH-mm-ss");
+				case "timestamp":
+					return String(now.getTime());
+				case "n":
+					return seq;
+				case "name":
+					return context.currentName ?? context.originalName;
+				case "folderName":
+					return context.folderName ?? "";
+				case "relativePath":
+					return context.relativePath ?? "";
+				default: {
+					if (key.startsWith("date:")) return formatDate(now, key.slice(5));
+					const value = resolveMetadataVariable(key, context.metadata);
+					if (value != null) return value;
+					context.missingMetadata?.add(key);
+					return "{" + key + "}";
+				}
+			}
+		},
+	);
 }
 
 function toAlpha(n: number): string {
@@ -162,7 +178,10 @@ function computeSequenceData(
 				const match = file.baseName.match(re);
 				if (match?.[1]) {
 					const extractedNum = Number.parseInt(match[1], 10);
-					if (!Number.isNaN(extractedNum) && extractedNum > 0) {
+					if (
+						!Number.isNaN(extractedNum) &&
+						(extractedNum > 0 || (extractedNum === 0 && config.seqType === "numeric"))
+					) {
 						let seqValue: string;
 						switch (config.seqType) {
 							case "numeric":
@@ -274,13 +293,13 @@ function applyFindReplace(name: string, c: FindReplaceConfig): string {
 		const start = c.fromEnd
 			? Math.max(0, name.length - c.positionStart - c.positionCount)
 			: c.positionStart;
-		const end = start + c.positionCount;
+		const end = c.fromEnd ? Math.max(0, name.length - c.positionStart) : start + c.positionCount;
 		return name.slice(0, start) + c.replace + name.slice(end);
 	}
 	if (!c.find) return name;
 	if (c.matchAll) {
 		const flags = c.caseSensitive ? "g" : "gi";
-		return name.replace(new RegExp(escapeRegex(c.find), flags), c.replace);
+		return name.replace(new RegExp(escapeRegex(c.find), flags), () => c.replace);
 	}
 	if (c.caseSensitive) {
 		const idx = name.indexOf(c.find);
@@ -334,8 +353,7 @@ function applySequence(
 	}
 
 	if (c.template) {
-		const withSeq = c.template.replace(/\{n\}/g, seqValue);
-		return resolveVariables(withSeq, context);
+		return resolveVariables(c.template, context, seqValue);
 	}
 
 	switch (c.position) {
@@ -420,7 +438,7 @@ function applyCaseStyle(name: string, c: CaseStyleConfig): string {
 function applyRegex(name: string, c: RegexConfig): string {
 	if (!c.pattern) return name;
 	try {
-		const re = new RegExp(c.pattern, c.flags || "g");
+		const re = new RegExp(c.pattern, c.flags ?? "g");
 		return name.replace(re, c.replacement);
 	} catch {
 		return name;
@@ -438,7 +456,7 @@ export function createCustomJsOptions(
 	return {
 		name,
 		ext: normalizedExt,
-		fullName: suffix && !name.endsWith(suffix) ? `${name}${suffix}` : name,
+		fullName: suffix ? `${name}${suffix}` : name,
 		index,
 		size: context.size,
 		modifiedTime: context.modified,
@@ -521,232 +539,181 @@ export function applyRule(
 	}
 }
 
-export function computePreview(
-	files: FileEntry[],
-	rules: RenameRule[],
-	extensionScope: ExtensionScope,
-): PreviewResult[] {
-	const selectedFiles = files.filter((f) => f.selected);
-	const results: PreviewResult[] = [];
-	// Conflict key = directory + newName, so files in different directories don't conflict
-	const nameCount = new Map<string, number>();
-	const conflictKeys: string[] = [];
-
-	const getDirKey = (file: FileEntry) => {
-		if (!file.relativePath) return "";
-		const lastSlash = file.relativePath.lastIndexOf("/");
-		return lastSlash > 0 ? file.relativePath.slice(0, lastSlash) : "";
-	};
-
-	// Pre-compute sequence data for each enabled sequence rule
-	const sequenceDataMap = new Map<string, Map<string, SequenceFileData>>();
-	for (const rule of rules) {
-		if (!rule.enabled || rule.ruleConfig.type !== "sequence") continue;
-		const seqConfig = rule.ruleConfig.config as SequenceConfig;
-		sequenceDataMap.set(rule.id, computeSequenceData(selectedFiles, seqConfig, getDirKey));
+export function regexError(
+	pattern: string,
+	flags = "",
+	requireCapture = false,
+): string | undefined {
+	try {
+		const re = new RegExp(pattern, flags);
+		// An empty alternative exposes the capture slots even when the pattern doesn't match.
+		if (requireCapture && new RegExp("(?:" + re.source + ")|").exec("")?.length === 1) {
+			return "Expected a capture group for the original number";
+		}
+	} catch (error) {
+		return error instanceof Error ? error.message : String(error);
 	}
+}
 
-	// Helper to apply a single rule with sequence-aware index lookup
-	const applyRuleWithSeqData = (
-		rule: RenameRule,
-		currentName: string,
-		ext: string,
-		globalIndex: number,
-		fileId: string,
-		context: RuleContext,
-	): string => {
-		let effectiveIndex = globalIndex;
-		let precomputedSeqValue: string | undefined;
-		if (rule.ruleConfig.type === "sequence" && sequenceDataMap.has(rule.id)) {
-			const fileData = sequenceDataMap.get(rule.id)!.get(fileId);
-			if (fileData) {
-				effectiveIndex = fileData.index;
-				precomputedSeqValue = fileData.seqValue;
-			}
-		}
-		return applyRule(rule, currentName, ext, effectiveIndex, context, precomputedSeqValue);
-	};
-
-	for (let i = 0; i < selectedFiles.length; i++) {
-		const file = selectedFiles[i];
-		let name: string;
-		let ext: string;
-
-		const folderName = file.relativePath ? file.relativePath.split("/").slice(-2, -1)[0] || "" : "";
-
-		const context: RuleContext = {
-			index: i,
-			ext: file.extension,
-			originalName: file.baseName,
-			currentName: file.baseName,
-			folderName,
-			relativePath: file.relativePath,
-			size: file.size,
-			modified: file.modified,
-			metadata: file.metadata,
-		};
-
-		switch (extensionScope) {
-			case "name":
-				name = file.baseName;
-				ext = file.extension;
-				for (const rule of rules) {
-					name = applyRuleWithSeqData(rule, name, ext, i, file.id, context);
-					context.currentName = name;
-				}
-				break;
-			case "extension":
-				name = file.baseName;
-				ext = file.extension.startsWith(".") ? file.extension.slice(1) : file.extension;
-				for (const rule of rules) {
-					ext = applyRuleWithSeqData(rule, ext, "", i, file.id, context);
-					context.currentName = ext;
-				}
-				ext = ext ? `.${ext}` : "";
-				break;
-			case "full":
-				name = file.name;
-				ext = "";
-				for (const rule of rules) {
-					name = applyRuleWithSeqData(rule, name, file.extension, i, file.id, context);
-					context.currentName = name;
-				}
-				break;
-		}
-
-		const fullName = extensionScope === "full" ? name : name + ext;
-		const validationTarget = extensionScope === "name" ? name : fullName;
-		const conflictKey = `${getDirKey(file)}/${fullName}`;
-		nameCount.set(conflictKey, (nameCount.get(conflictKey) || 0) + 1);
-		conflictKeys.push(conflictKey);
-		const dirPath = getDirKey(file);
-		const error = getFilenameError(fullName, validationTarget);
-		results.push({
-			fileId: file.id,
-			original: file.name,
-			newName: fullName,
-			hasChange: fullName !== file.name,
-			conflict: !!error,
-			error,
-			dirPath: dirPath || undefined,
+function prepareRules(files: FileEntry[], rules: RenameRule[]) {
+	const selected = files.filter((file) => file.selected);
+	let invalidPattern: string | undefined;
+	const steps = rules
+		.filter((rule) => rule.enabled)
+		.map((rule) => {
+			const rc = rule.ruleConfig;
+			if (rc.type === "regex")
+				invalidPattern ??= regexError(rc.config.pattern, rc.config.flags ?? "g");
+			if (rc.type === "sequence" && rc.config.preserveOriginal)
+				invalidPattern ??= regexError(rc.config.preservePattern, "", true);
+			return {
+				rule,
+				sequence:
+					rc.type === "sequence" ? computeSequenceData(selected, rc.config, directory) : undefined,
+			};
 		});
-	}
+	return { selected, steps, invalidPattern };
+}
 
-	// Mark conflicts (only within the same directory)
-	for (let i = 0; i < results.length; i++) {
-		const r = results[i];
-		if ((nameCount.get(conflictKeys[i]) || 0) > 1) {
-			r.conflict = true;
-		}
-		const error = getFilenameError(r.newName);
-		if (error) {
-			r.conflict = true;
-			r.error = error;
-		}
-	}
+function initialName(file: FileEntry, scope: ExtensionScope) {
+	const base = file.scrapedBaseName ?? file.baseName;
+	if (scope === "extension") return file.extension.slice(1);
+	return scope === "full" ? base + file.extension : base;
+}
 
-	// Add non-selected files
-	for (const file of files) {
-		if (!file.selected) {
-			const dirPath = getDirKey(file);
-			results.push({
+function makeContext(file: FileEntry, index: number, name: string): RuleContext {
+	return {
+		index,
+		missingMetadata: new Set(),
+		originalName: file.baseName,
+		currentName: name,
+		ext: file.extension,
+		folderName: directory(file).split("/").pop(),
+		relativePath: file.relativePath,
+		size: file.size,
+		modified: file.modified,
+		metadata: file.metadata,
+	};
+}
+
+function previewRow(
+	file: FileEntry,
+	scope: ExtensionScope,
+	value: string,
+	context: RuleContext,
+	ruleError?: string,
+	detail?: string,
+): PreviewResult {
+	const base = file.scrapedBaseName ?? file.baseName;
+	const newName =
+		scope === "name"
+			? value + file.extension
+			: scope === "extension"
+				? base + (value ? "." + value : "")
+				: value;
+	const missing = Array.from(context.missingMetadata ?? []).filter((key) =>
+		newName.includes("{" + key + "}"),
+	);
+	const error =
+		ruleError ??
+		(missing.length ? "metadata" : undefined) ??
+		getFilenameError(newName, scope === "name" ? value : newName);
+	return {
+		fileId: file.id,
+		original: file.name,
+		newName,
+		hasChange: newName !== file.name,
+		conflict: !!error,
+		error,
+		errorDetail: detail ?? (missing.length ? missing.join(", ") : undefined),
+		importRoot: file.importRoot,
+		dirPath: directory(file) || undefined,
+	};
+}
+
+function finalizePreview(rows: PreviewResult[], visible: FileEntry[], allFiles: FileEntry[]) {
+	const occupied = new Map<string, Set<string>>();
+	for (const file of allFiles) {
+		const key = pathKey(directory(file), file.name);
+		if (!occupied.has(key)) occupied.set(key, new Set());
+		occupied.get(key)!.add(file.id);
+	}
+	const counts = new Map<string, number>();
+	for (const row of rows) {
+		const key = pathKey(row.dirPath, row.newName);
+		counts.set(key, (counts.get(key) ?? 0) + 1);
+	}
+	for (const row of rows) {
+		const key = pathKey(row.dirPath, row.newName);
+		row.ambiguousSource = (occupied.get(pathKey(row.dirPath, row.original))?.size ?? 0) > 1;
+		const owners = occupied.get(key);
+		if (
+			row.hasChange &&
+			((counts.get(key) ?? 0) > 1 || (owners && (owners.size > 1 || !owners.has(row.fileId))))
+		)
+			row.conflict = true;
+	}
+	for (const file of visible) {
+		if (!file.selected)
+			rows.push({
 				fileId: file.id,
 				original: file.name,
 				newName: file.name,
 				hasChange: false,
 				conflict: false,
-				dirPath: dirPath || undefined,
+				importRoot: file.importRoot,
+				dirPath: directory(file) || undefined,
 			});
-		}
 	}
+	return rows;
+}
 
-	return results;
+export function computePreview(
+	files: FileEntry[],
+	rules: RenameRule[],
+	scope: ExtensionScope,
+	allFiles = files,
+): PreviewResult[] {
+	const { selected, steps, invalidPattern } = prepareRules(files, rules);
+	const rows = selected.map((file, index) => {
+		let value = initialName(file, scope);
+		const context = makeContext(file, index, value);
+		for (const { rule, sequence } of steps) {
+			const seq = sequence?.get(file.id);
+			value = applyRule(rule, value, file.extension, seq?.index ?? index, context, seq?.seqValue);
+			context.currentName = value;
+		}
+		return previewRow(file, scope, value, context, invalidPattern && "regex", invalidPattern);
+	});
+	return finalizePreview(rows, files, allFiles);
 }
 
 export function autoFixConflicts(
-	results: PreviewResult[],
-	extensionScope: ExtensionScope,
+	rows: PreviewResult[],
+	scope: ExtensionScope,
+	allFiles: FileEntry[] = [],
 ): PreviewResult[] {
-	const conflictGroups = new Map<string, PreviewResult[]>();
-
-	for (const result of results) {
-		if (!result.conflict || result.error) continue;
-
-		const getDirPath = () => result.dirPath || "";
-		const key = `${getDirPath()}/${result.newName}`;
-
-		if (!conflictGroups.has(key)) {
-			conflictGroups.set(key, []);
-		}
-		conflictGroups.get(key)!.push(result);
+	const reserved = new Set(allFiles.map((file) => pathKey(directory(file), file.name)));
+	const suffixes = new Map<string, number>();
+	for (const row of rows) {
+		reserved.add(pathKey(row.dirPath, row.original));
+		reserved.add(pathKey(row.dirPath, row.newName));
 	}
-
-	const nameCount = new Map<string, number>();
-	const fixedResults = results.map((r) => ({ ...r }));
-
-	for (const group of conflictGroups.values()) {
-		if (group.length <= 1) continue;
-
-		for (let i = 0; i < group.length; i++) {
-			const result = group[i];
-			const fixed = fixedResults.find((fr) => fr.fileId === result.fileId);
-			if (!fixed) continue;
-
-			let baseName = fixed.newName;
-			let ext = "";
-
-			if (extensionScope !== "full") {
-				const lastDot = baseName.lastIndexOf(".");
-				if (lastDot > 0) {
-					ext = baseName.slice(lastDot);
-					baseName = baseName.slice(0, lastDot);
-				}
-			}
-
-			const suffix = ` (${i + 1})`;
-			fixed.newName = baseName + suffix + ext;
-			fixed.hasChange = fixed.newName !== fixed.original;
-			fixed.conflict = false;
-			fixed.error = undefined;
-		}
-	}
-
-	const getDirKey = (result: PreviewResult) => result.dirPath || "";
-
-	for (const result of fixedResults) {
-		if (!result.hasChange) continue;
-		const conflictKey = `${getDirKey(result)}/${result.newName}`;
-		nameCount.set(conflictKey, (nameCount.get(conflictKey) || 0) + 1);
-	}
-
-	const conflictKeys: string[] = [];
-	for (const result of fixedResults) {
-		if (!result.hasChange) {
-			conflictKeys.push("");
-			continue;
-		}
-		const conflictKey = `${getDirKey(result)}/${result.newName}`;
-		conflictKeys.push(conflictKey);
-	}
-
-	for (let i = 0; i < fixedResults.length; i++) {
-		const r = fixedResults[i];
-		if (!r.hasChange) continue;
-
-		if ((nameCount.get(conflictKeys[i]) || 0) > 1) {
-			r.conflict = true;
-		} else {
-			const error = getFilenameError(r.newName);
-			if (error) {
-				r.conflict = true;
-				r.error = error;
-			} else {
-				r.conflict = false;
-			}
-		}
-	}
-
-	return fixedResults;
+	return rows.map((row) => {
+		if (!row.hasChange || !row.conflict || row.error) return row;
+		const { baseName, extension } =
+			scope === "full" ? { baseName: row.newName, extension: "" } : splitFilename(row.newName);
+		const group = pathKey(row.dirPath, row.newName);
+		let n = suffixes.get(group) ?? 0;
+		let newName: string;
+		do {
+			n++;
+			newName = `${baseName} (${n})${extension}`;
+		} while (reserved.has(pathKey(row.dirPath, newName)));
+		suffixes.set(group, n);
+		reserved.add(pathKey(row.dirPath, newName));
+		return { ...row, newName, conflict: false };
+	});
 }
 
 export function hasEnabledCustomJsRule(rules: RenameRule[]): boolean {
@@ -756,150 +723,64 @@ export function hasEnabledCustomJsRule(rules: RenameRule[]): boolean {
 export async function computePreviewAsync(
 	files: FileEntry[],
 	rules: RenameRule[],
-	extensionScope: ExtensionScope,
+	scope: ExtensionScope,
+	allFiles = files,
+	signal?: AbortSignal,
 ): Promise<PreviewResult[]> {
-	const selectedFiles = files.filter((f) => f.selected);
-	const results: PreviewResult[] = [];
-	const nameCount = new Map<string, number>();
-	const conflictKeys: string[] = [];
-	const customJsErrors = new Map<string, string>();
-
-	const getDirKey = (file: FileEntry) => {
-		if (!file.relativePath) return "";
-		const lastSlash = file.relativePath.lastIndexOf("/");
-		return lastSlash > 0 ? file.relativePath.slice(0, lastSlash) : "";
-	};
-
-	const sequenceDataMap = new Map<string, Map<string, SequenceFileData>>();
-	for (const rule of rules) {
-		if (!rule.enabled || rule.ruleConfig.type !== "sequence") continue;
-		const seqConfig = rule.ruleConfig.config as SequenceConfig;
-		sequenceDataMap.set(rule.id, computeSequenceData(selectedFiles, seqConfig, getDirKey));
-	}
-
-	const applyRuleWithSeqData = async (
-		rule: RenameRule,
-		currentName: string,
-		ext: string,
-		globalIndex: number,
-		fileId: string,
-		context: RuleContext,
-	): Promise<string> => {
-		let effectiveIndex = globalIndex;
-		let precomputedSeqValue: string | undefined;
-		if (rule.ruleConfig.type === "sequence" && sequenceDataMap.has(rule.id)) {
-			const fileData = sequenceDataMap.get(rule.id)!.get(fileId);
-			if (fileData) {
-				effectiveIndex = fileData.index;
-				precomputedSeqValue = fileData.seqValue;
+	const { selected, steps, invalidPattern } = prepareRules(files, rules);
+	const rows: PreviewResult[] = [];
+	const sandbox = createPreviewSandbox(signal);
+	try {
+		for (const [index, file] of selected.entries()) {
+			let value = initialName(file, scope);
+			const context = makeContext(file, index, value);
+			let jsError: string | undefined;
+			let errorRuleId: string | undefined;
+			for (const { rule, sequence } of steps) {
+				signal?.throwIfAborted();
+				const rc = rule.ruleConfig;
+				if (rc.type === "customJs") {
+					const { baseName, extension } =
+						scope === "full"
+							? splitFilename(value)
+							: {
+									baseName: scope === "extension" ? (file.scrapedBaseName ?? file.baseName) : value,
+									extension: scope === "extension" ? value : file.extension,
+								};
+					const options = createCustomJsOptions(baseName, extension, index, context);
+					const result = await sandbox.run(rc.config.code, options);
+					if (result.success) value = result.result;
+					else {
+						jsError = result.error || "Custom JS execution failed";
+						errorRuleId = rule.id;
+						break;
+					}
+				} else {
+					const seq = sequence?.get(file.id);
+					value = applyRule(
+						rule,
+						value,
+						file.extension,
+						seq?.index ?? index,
+						context,
+						seq?.seqValue,
+					);
+				}
+				context.currentName = value;
 			}
+			const row = previewRow(
+				file,
+				scope,
+				value,
+				context,
+				jsError ? "customJs" : invalidPattern && "regex",
+				jsError ?? invalidPattern,
+			);
+			row.errorRuleId = errorRuleId;
+			rows.push(row);
 		}
-
-		if (rule.ruleConfig.type === "customJs") {
-			const options = createCustomJsOptions(currentName, ext, effectiveIndex, context);
-			const result = await executeSandboxedRename(rule.ruleConfig.config.code, options);
-			if (result.success) {
-				return result.result;
-			}
-			customJsErrors.set(fileId, result.error || "Custom JS execution failed");
-			return currentName;
-		}
-
-		return applyRule(rule, currentName, ext, effectiveIndex, context, precomputedSeqValue);
-	};
-
-	for (let i = 0; i < selectedFiles.length; i++) {
-		const file = selectedFiles[i];
-		let name: string;
-		let ext: string;
-
-		const folderName = file.relativePath ? file.relativePath.split("/").slice(-2, -1)[0] || "" : "";
-
-		const context: RuleContext = {
-			index: i,
-			ext: file.extension,
-			originalName: file.baseName,
-			currentName: file.baseName,
-			folderName,
-			relativePath: file.relativePath,
-			size: file.size,
-			modified: file.modified,
-			metadata: file.metadata,
-		};
-
-		switch (extensionScope) {
-			case "name":
-				name = file.baseName;
-				ext = file.extension;
-				for (const rule of rules) {
-					name = await applyRuleWithSeqData(rule, name, ext, i, file.id, context);
-					context.currentName = name;
-				}
-				break;
-			case "extension":
-				name = file.baseName;
-				ext = file.extension.startsWith(".") ? file.extension.slice(1) : file.extension;
-				for (const rule of rules) {
-					ext = await applyRuleWithSeqData(rule, ext, "", i, file.id, context);
-					context.currentName = ext;
-				}
-				ext = ext ? `.${ext}` : "";
-				break;
-			case "full":
-				name = file.name;
-				ext = "";
-				for (const rule of rules) {
-					name = await applyRuleWithSeqData(rule, name, file.extension, i, file.id, context);
-					context.currentName = name;
-				}
-				break;
-		}
-
-		const fullName = extensionScope === "full" ? name : name + ext;
-		const validationTarget = extensionScope === "name" ? name : fullName;
-		const conflictKey = `${getDirKey(file)}/${fullName}`;
-		nameCount.set(conflictKey, (nameCount.get(conflictKey) || 0) + 1);
-		conflictKeys.push(conflictKey);
-		const dirPath = getDirKey(file);
-		const customJsError = customJsErrors.get(file.id);
-		const error = customJsError ? "customJs" : getFilenameError(fullName, validationTarget);
-		results.push({
-			fileId: file.id,
-			original: file.name,
-			newName: fullName,
-			hasChange: fullName !== file.name,
-			conflict: !!error,
-			error,
-			errorDetail: customJsError,
-			dirPath: dirPath || undefined,
-		});
+		return finalizePreview(rows, files, allFiles);
+	} finally {
+		sandbox.dispose();
 	}
-
-	for (let i = 0; i < results.length; i++) {
-		const r = results[i];
-		if ((nameCount.get(conflictKeys[i]) || 0) > 1) {
-			r.conflict = true;
-		}
-		const error = r.error ?? getFilenameError(r.newName);
-		if (error) {
-			r.conflict = true;
-			r.error = error;
-		}
-	}
-
-	for (const file of files) {
-		if (!file.selected) {
-			const dirPath = getDirKey(file);
-			results.push({
-				fileId: file.id,
-				original: file.name,
-				newName: file.name,
-				hasChange: false,
-				conflict: false,
-				dirPath: dirPath || undefined,
-			});
-		}
-	}
-
-	return results;
 }

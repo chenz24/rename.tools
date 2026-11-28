@@ -16,7 +16,7 @@ import {
 	Undo2,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { ExecutionLog } from "@/components/rename/ExecutionLog";
 import {
 	AlertDialog,
@@ -43,12 +43,14 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import type { LogEntry } from "@/hooks/useRenameStore";
 import { useRenameStore } from "@/hooks/useRenameStore";
 import { charDiff, type DiffSegment } from "@/lib/rename/diff";
+import { exportCsv, exportRows, exportScript, scriptable } from "@/lib/rename/export";
 import type { GuidanceState } from "@/lib/rename/guidance";
-import type { PreviewResult } from "@/lib/rename/types";
+import type { FileEntry, PreviewResult } from "@/lib/rename/types";
 import { taskMode, trackTaskEvent } from "@/lib/task-analytics";
 
 interface Props {
 	guidanceState: GuidanceState;
+	files: FileEntry[];
 	preview: PreviewResult[];
 	isPreviewComputing?: boolean;
 	applyAutoFix?: () => void;
@@ -208,7 +210,7 @@ const PreviewFileItem = React.memo(function PreviewFileItem({
 
 	return (
 		<div
-			className={`grid grid-cols-[auto_minmax(200px,1fr)_auto_minmax(200px,1fr)] gap-2 items-center py-1.5 px-2 text-xs transition-colors ${
+			className={`grid grid-cols-[auto_minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 items-center py-1.5 px-2 text-xs transition-colors ${
 				item.conflict ? "bg-destructive/5 border-l-2 border-l-destructive" : "hover:bg-muted/30"
 			}`}
 		>
@@ -348,10 +350,6 @@ function FolderContentsView({ node, depth }: { node: PreviewTreeNode; depth: num
 	);
 }
 
-function esc(s: string) {
-	return s.replace(/"/g, '\\"');
-}
-
 function downloadBlob(content: string, filename: string, type: string) {
 	const blob = new Blob([content], { type });
 	const url = URL.createObjectURL(blob);
@@ -364,6 +362,7 @@ function downloadBlob(content: string, filename: string, type: string) {
 
 export function PreviewPanel({
 	guidanceState,
+	files,
 	preview,
 	isPreviewComputing = false,
 	applyAutoFix,
@@ -416,52 +415,20 @@ export function PreviewPanel({
 						`status.${guidanceState === "ready" || guidanceState === "mixed" ? "noChanges" : guidanceState}`,
 						{ count: conflicts.length },
 					);
-	const affectedItems = affected;
-
-	const exportJSON = useCallback(() => {
-		const data = affectedItems.map((r) => ({
-			oldName: r.original,
-			newName: r.newName,
-			conflict: r.conflict,
-		}));
-		downloadBlob(JSON.stringify(data, null, 2), "rename-plan.json", "application/json");
-	}, [affectedItems]);
-
-	const exportBash = useCallback(() => {
-		const lines = affectedItems.map((r) => `mv "${esc(r.original)}" "${esc(r.newName)}"`);
-		downloadBlob(lines.join("\n"), "rename.sh", "text/plain");
+	const plan = exportRows(preview, files);
+	const planAllowed = plan.length > 0 && !isPreviewComputing && !isExecuting;
+	const scriptsAllowed = planAllowed && scriptable(plan, preview);
+	const downloadScript = (format: "bash" | "powershell" | "undo") => {
+		if (!scriptsAllowed || !scriptable(plan, preview, format)) return;
+		const filename = { bash: "rename.sh", powershell: "rename.ps1", undo: "rename-undo.sh" }[
+			format
+		];
+		downloadBlob(exportScript(plan, format), filename, "text/plain");
 		trackTaskEvent("script_export", {
 			mode: taskMode(useRenameStore.getState().filteredFiles),
-			platform: "bash",
+			platform: format,
 		});
-	}, [affectedItems]);
-
-	const exportPowerShell = useCallback(() => {
-		const lines = affectedItems.map(
-			(r) => `Rename-Item -LiteralPath "${esc(r.original)}" -NewName "${esc(r.newName)}"`,
-		);
-		downloadBlob(lines.join("\n"), "rename.ps1", "text/plain");
-		trackTaskEvent("script_export", {
-			mode: taskMode(useRenameStore.getState().filteredFiles),
-			platform: "powershell",
-		});
-	}, [affectedItems]);
-
-	const exportCSV = useCallback(() => {
-		const header = "oldName,newName";
-		const rows = affectedItems.map((r) => `"${esc(r.original)}","${esc(r.newName)}"`);
-		downloadBlob([header, ...rows].join("\n"), "rename-mapping.csv", "text/csv");
-	}, [affectedItems]);
-
-	const exportReverse = useCallback(() => {
-		const lines = affectedItems.map((r) => `mv "${esc(r.newName)}" "${esc(r.original)}"`);
-		downloadBlob(lines.join("\n"), "rename-undo.sh", "text/plain");
-		trackTaskEvent("script_export", {
-			mode: taskMode(useRenameStore.getState().filteredFiles),
-			platform: "undo",
-		});
-	}, [affectedItems]);
-
+	};
 	const showLog = progress !== null || log.length > 0;
 
 	return (
@@ -471,13 +438,14 @@ export function PreviewPanel({
 				<div className="flex items-center gap-2">
 					<Eye className="h-4 w-4 text-primary" />
 					<h2 className="text-foreground">{t("title")}</h2>
-					{conflicts.length > 0 && applyAutoFix && (
+					{(hasAutoFix || conflicts.some((row) => row.hasChange && !row.error)) && applyAutoFix && (
 						<div className="flex gap-1.5 ml-1">
 							{!hasAutoFix ? (
 								<Button
 									type="button"
 									variant="outline"
 									size="sm"
+									disabled={isExecuting || isPreviewComputing}
 									onClick={applyAutoFix}
 									className="h-6 px-2 text-xs gap-1.5"
 								>
@@ -489,6 +457,7 @@ export function PreviewPanel({
 									type="button"
 									variant="ghost"
 									size="sm"
+									disabled={isExecuting || isPreviewComputing}
 									onClick={resetAutoFix}
 									className="h-6 px-2 text-xs gap-1.5"
 								>
@@ -528,7 +497,7 @@ export function PreviewPanel({
 
 			{/* Table Header */}
 			<div className="border-b bg-muted/30 sticky top-0 z-10">
-				<div className="grid grid-cols-[auto_minmax(200px,1fr)_auto_minmax(200px,1fr)] gap-2 px-2 py-3 text-xs font-medium text-muted-foreground">
+				<div className="grid grid-cols-[auto_minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 px-2 py-3 text-xs font-medium text-muted-foreground">
 					<div className="flex items-center gap-1">
 						<span className="w-3.5" />
 					</div>
@@ -568,6 +537,7 @@ export function PreviewPanel({
 			{/* Execution Log */}
 			{showLog && (
 				<ExecutionLog
+					onCancel={useRenameStore.getState().cancelExecution}
 					log={log}
 					progress={progress}
 					isExecuting={isExecuting}
@@ -643,19 +613,22 @@ export function PreviewPanel({
 								variant="ghost"
 								size="sm"
 								className="gap-1 text-xs"
-								disabled={affectedCount === 0 || isPreviewComputing}
+								disabled={!scriptsAllowed}
 							>
 								<Download className="h-3.5 w-3.5" /> {tExecute("exportScript")}
 							</Button>
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="end">
-							<DropdownMenuItem onClick={exportBash}>
+							<DropdownMenuItem onClick={() => downloadScript("bash")}>
 								<Terminal className="h-3.5 w-3.5 mr-2" /> Bash (.sh)
 							</DropdownMenuItem>
-							<DropdownMenuItem onClick={exportPowerShell}>
+							<DropdownMenuItem
+								disabled={!scriptable(plan, preview, "powershell")}
+								onClick={() => downloadScript("powershell")}
+							>
 								<Terminal className="h-3.5 w-3.5 mr-2" /> PowerShell (.ps1)
 							</DropdownMenuItem>
-							<DropdownMenuItem onClick={exportReverse}>
+							<DropdownMenuItem onClick={() => downloadScript("undo")}>
 								<RotateCcw className="h-3.5 w-3.5 mr-2" /> Undo Script (.sh)
 							</DropdownMenuItem>
 						</DropdownMenuContent>
@@ -663,18 +636,29 @@ export function PreviewPanel({
 
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
-							<Button
-								variant="ghost"
-								size="sm"
-								className="gap-1 text-xs"
-								disabled={affectedCount === 0 || isPreviewComputing}
-							>
+							<Button variant="ghost" size="sm" className="gap-1 text-xs" disabled={!planAllowed}>
 								<FileText className="h-3.5 w-3.5" /> {tExecute("exportPlan")}
 							</Button>
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="end">
-							<DropdownMenuItem onClick={exportJSON}>JSON (.json)</DropdownMenuItem>
-							<DropdownMenuItem onClick={exportCSV}>CSV (.csv)</DropdownMenuItem>
+							<DropdownMenuItem
+								disabled={!planAllowed}
+								onClick={() =>
+									downloadBlob(
+										JSON.stringify(plan, null, 2),
+										"rename-plan.json",
+										"application/json",
+									)
+								}
+							>
+								JSON (.json)
+							</DropdownMenuItem>
+							<DropdownMenuItem
+								disabled={!planAllowed}
+								onClick={() => downloadBlob(exportCsv(plan), "rename-mapping.csv", "text/csv")}
+							>
+								CSV (.csv)
+							</DropdownMenuItem>
 						</DropdownMenuContent>
 					</DropdownMenu>
 
