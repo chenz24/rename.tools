@@ -1,27 +1,27 @@
 import { Github, Heart, Languages, Shield } from "lucide-react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+
+const LANGUAGES = [
+	{ code: "en", nativeName: "English" },
+	{ code: "zh", nativeName: "中文" },
+	{ code: "ja", nativeName: "日本語" },
+	{ code: "es", nativeName: "Español" },
+	{ code: "fr", nativeName: "Français" },
+	{ code: "ko", nativeName: "한국어" },
+	{ code: "de", nativeName: "Deutsch" },
+];
 
 export function Footer() {
 	const t = useTranslations("footer");
 	const locale = useLocale();
 	const tHeader = useTranslations("header");
-	const guidesLocale = locale;
 	const year = new Date().getFullYear();
-
-	const _languages = [
-		{ code: "en", name: "English", nativeName: "English" },
-		{ code: "zh", name: "Chinese", nativeName: "中文" },
-		{ code: "ja", name: "Japanese", nativeName: "日本語" },
-		{ code: "es", name: "Spanish", nativeName: "Español" },
-		{ code: "fr", name: "French", nativeName: "Français" },
-		{ code: "ko", name: "Korean", nativeName: "한국어" },
-		{ code: "de", name: "German", nativeName: "Deutsch" },
-	];
 
 	return (
 		<footer className="border-t bg-muted/30">
-			<div className="mx-auto max-w-5xl px-6 py-12">
+			<div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
 				{/* Main Footer Content */}
 				<div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
 					{/* Brand Column */}
@@ -31,16 +31,20 @@ export function Footer() {
 							href="/"
 							className="inline-flex items-center gap-2 text-lg font-semibold text-foreground"
 						>
-							<span className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground text-background text-sm font-bold">
-								R
-							</span>
+							<Image
+								src="/logo.svg"
+								alt="Rename.Tools Logo"
+								width={28}
+								height={28}
+								className="h-7 w-7 rounded-lg"
+							/>
 							Rename.Tools
 						</Link>
 						<p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
 							{t("tagline")}
 						</p>
 						{/* Privacy Badge */}
-						<div className="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+						<div className="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
 							<Shield className="h-3.5 w-3.5" />
 							{t("privacyBadge")}
 						</div>
@@ -48,7 +52,7 @@ export function Footer() {
 
 					{/* Legal Links */}
 					<div>
-						<h4 className="mb-4 text-sm font-semibold text-foreground">{t("legalTitle")}</h4>
+						<p className="mb-4 text-sm font-semibold text-foreground">{t("legalTitle")}</p>
 						<ul className="space-y-2.5 text-sm">
 							<li>
 								<Link
@@ -82,7 +86,7 @@ export function Footer() {
 
 					{/* Resources */}
 					<div>
-						<h4 className="mb-4 text-sm font-semibold text-foreground">{t("resourcesTitle")}</h4>
+						<p className="mb-4 text-sm font-semibold text-foreground">{t("resourcesTitle")}</p>
 						<ul className="space-y-2.5 text-sm">
 							<li>
 								<Link
@@ -91,6 +95,15 @@ export function Footer() {
 									className="text-muted-foreground transition-colors hover:text-foreground"
 								>
 									{tHeader("about")}
+								</Link>
+							</li>
+							<li>
+								<Link
+									prefetch={false}
+									href="/rename-pdf"
+									className="text-muted-foreground transition-colors hover:text-foreground"
+								>
+									{t("renamePdf")}
 								</Link>
 							</li>
 							<li>
@@ -106,7 +119,7 @@ export function Footer() {
 								<Link
 									prefetch={false}
 									href="/guides"
-									locale={guidesLocale}
+									locale={locale}
 									className="text-muted-foreground transition-colors hover:text-foreground"
 								>
 									{t("guides")}
@@ -148,12 +161,12 @@ export function Footer() {
 
 					{/* Languages */}
 					<div>
-						<h4 className="mb-4 flex items-center gap-1.5 text-sm font-semibold text-foreground">
+						<p className="mb-4 flex items-center gap-1.5 text-sm font-semibold text-foreground">
 							<Languages className="h-4 w-4" />
 							{t("languagesTitle")}
-						</h4>
+						</p>
 						<ul className="space-y-2.5 text-sm">
-							{_languages.map((lang) => (
+							{LANGUAGES.map((lang) => (
 								<li key={lang.code}>
 									<Link
 										prefetch={false}
@@ -178,7 +191,8 @@ export function Footer() {
 				{/* Bottom Bar */}
 				<div className="mt-6 flex flex-col items-center justify-between gap-4 text-sm text-muted-foreground md:flex-row">
 					<p>
-						&copy; {year} Rename.Tools. {t("allRightsReserved")}
+						&copy; <span suppressHydrationWarning>{year}</span> Rename.Tools.{" "}
+						{t("allRightsReserved")}
 					</p>
 					<p className="inline-flex items-center gap-1">
 						{t("madeWith")} <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />{" "}

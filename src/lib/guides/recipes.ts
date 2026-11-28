@@ -167,6 +167,63 @@ export const guideRecipes: GuideRecipe[] = [
 			{ before: "draft  final.txt", after: "draft__final.txt" },
 		],
 	},
+	{
+		id: "pdf-scan-sequence",
+		guideSlug: "sequence-file-numbering",
+		name: {
+			de: "Gescannte PDFs mit Datum und Nummer umbenennen",
+			fr: "Numéroter des PDF scannés avec une date",
+			es: "Numerar PDF escaneados con fecha y secuencia",
+			ja: "スキャンした PDF に日付と連番を付ける",
+			ko: "스캔한 PDF에 날짜와 순번 붙이기",
+			en: "Number scanned PDFs with a date prefix",
+			zh: "给扫描件 PDF 批量添加日期和序号",
+		},
+		note: {
+			de: "Ersetzt generische Scanner-Namen durch ein einheitliches Datums- und Sequenzschema, während die Erweiterung .pdf erhalten bleibt.",
+			fr: "Remplace les noms de scanner génériques par une date et un numéro séquentiel propres tout en conservant l’extension .pdf.",
+			es: "Reemplaza nombres genéricos de escáner por una fecha y secuencia ordenadas manteniendo intacta la extensión .pdf.",
+			ja: "スキャナーの連番ファイル名を日付と分かりやすい連番に統一します。.pdf 拡張子はそのまま保持されます。",
+			ko: "스캐너 기본 파일명을 일관된 날짜와 순번으로 정리합니다. .pdf 확장자는 그대로 유지됩니다.",
+			en: "Replaces generic scanner names with a clean month, label, and padded sequence while keeping the .pdf extension intact.",
+			zh: "将扫描仪生成的杂乱文件名统一为日期、标签与补零序号，并完整保留 .pdf 扩展名。",
+		},
+		rules: [sequence({ template: "2026-11_invoice_{n}" })],
+		examples: [
+			{ before: "Scan_0001.pdf", after: "2026-11_invoice_001.pdf" },
+			{ before: "Scan_0002.pdf", after: "2026-11_invoice_002.pdf" },
+		],
+	},
+	{
+		id: "pdf-invoice-prefix",
+		guideSlug: "add-prefix-suffix-to-filenames",
+		name: {
+			de: "Präfix und Status an PDF-Rechnungen anhängen",
+			fr: "Ajouter un préfixe et un statut aux factures PDF",
+			es: "Añadir prefijo y estado a facturas PDF",
+			ja: "PDF 請求書に年やステータスを一括追加",
+			ko: "PDF 청구서에 연도 접두사와 상태 태그 추가",
+			en: "Add a year prefix and status tag to PDFs",
+			zh: "给发票与合同 PDF 批量加年份前缀与状态后缀",
+		},
+		note: {
+			de: "Fügt 2026_ am Anfang und _signed vor .pdf ein. Ursprüngliche Dokumentnamen bleiben unverändert.",
+			fr: "Ajoute 2026_ au début et _signed avant .pdf sans modifier le nom principal du document.",
+			es: "Inserta 2026_ al inicio y _signed antes de .pdf sin alterar el nombre original del documento.",
+			ja: "先頭に 2026_、.pdf の直前に _signed を追加します。元の文書名はそのまま残ります。",
+			ko: "앞에 2026_, .pdf 확장자 앞에 _signed를 붙입니다. 기존 문서 이름은 유지됩니다.",
+			en: "Inserts 2026_ at the start and _signed before .pdf so original document names stay readable.",
+			zh: "在开头添加 2026_，在 .pdf 扩展名前添加 _signed，保留原文档名称。",
+		},
+		rules: [
+			{ type: "insert", config: { text: "2026_", position: "start", index: 0 } },
+			{ type: "insert", config: { text: "_signed", position: "end", index: 0 } },
+		],
+		examples: [
+			{ before: "client-contract.pdf", after: "2026_client-contract_signed.pdf" },
+			{ before: "invoice-q4.pdf", after: "2026_invoice-q4_signed.pdf" },
+		],
+	},
 ];
 
 export function getGuideRecipe(id: string) {

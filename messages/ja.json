@@ -1,18 +1,18 @@
 {
 	"metadata": {
-		"title": "Rename.Tools - 無料オンライン一括ファイル名変更ツール | アップロード不要、プライバシー優先、ローカル処理",
+		"title": "オンライン一括ファイル名変更、100% ローカル処理 — Rename.Tools",
 		"description": "正規表現、連番、プレビューでファイル名を一括変更。無料でブラウザ内処理、ファイルのアップロードは不要です。",
 		"app": {
-			"title": "Rename.Tools | オンライン一括ファイル名変更ツール - 無料、高速、プライベート",
-			"description": "正規表現、シーケンス、ルールチェーンを使用してブラウザで数千のファイルを即座に名前変更。リアルタイムプレビュー、元に戻す/やり直しサポート、メタデータ抽出。100%ローカル処理 - ファイルはデバイスから離れません。永久無料。"
+			"title": "ワークベンチ — Rename.Tools",
+			"description": "ブラウザ内でルールチェーン、リアルタイムプレビュー、元に戻す/やり直し、スクリプト出力を使ってローカルファイルを一括リネームするワークベンチ。"
 		},
 		"about": {
 			"title": "概要 - Rename.Tools",
 			"description": "ブラウザ内でファイル名の一括変更をプレビューして実行できるオープンソースのツールです。"
 		},
 		"features": {
-			"title": "機能 - Rename.Tools",
-			"description": "すべての機能を探索：正規表現パターン、シーケンス、大文字小文字変換、カスタムJavaScript、メタデータ抽出など。"
+			"title": "機能一覧とルール仕様 — Rename.Tools",
+			"description": "Rename.Tools の全機能とルール仕様：7種類のルール、16個のテンプレート変数、リアルタイムプレビュー、競合自動修正、EXIF/音声タグ抽出、TMDb連携、Bash/PowerShell/JSON/CSV エクスポート。"
 		},
 		"privacy": {
 			"title": "プライバシーポリシー - Rename.Tools",
@@ -25,19 +25,28 @@
 		"disclaimer": {
 			"title": "免責事項 - Rename.Tools",
 			"description": "Rename.Toolsユーザー向けの重要な免責事項と責任情報。"
+		},
+		"guides": {
+			"title": "ファイル名変更ガイド・チュートリアル | Rename.Tools",
+			"description": "一括リネームの実践ガイド：正規表現、連番、写真整理、音楽・動画ライブラリ、接頭辞やスペースの整理方法。"
 		}
 	},
 	"header": {
 		"home": "ホーム",
 		"app": "アプリ",
 		"features": "機能",
-		"guides": "Guides",
+		"guides": "ガイド",
 		"about": "概要",
 		"theme": "テーマ切替",
-		"language": "言語"
+		"language": "言語",
+		"openApp": "アプリを開く",
+		"menu": "ナビゲーションメニュー",
+		"themeLight": "ライト",
+		"themeDark": "ダーク",
+		"themeSystem": "システム"
 	},
 	"home": {
-		"heroTitle": "数千のファイルを名前変更。\nブラウザですぐに。",
+		"heroTitle": "数千ファイルを一括リネーム、\nブラウザだけで完結。",
 		"heroFeature1": "7種類のルール",
 		"heroFeature2": "ライブプレビュー",
 		"heroFeature3": "アップロードゼロ",
@@ -47,8 +56,8 @@
 		"githubStars": "オープンソース",
 		"onGithub": "GitHub上",
 		"highlightBadge": "Rename.Toolsを選ぶ理由",
-		"highlightTitle": "必要なものすべて、\n不要なものは一切なし",
-		"highlightDesc": "一括名前変更を高速、安全、予測可能にするために設計された集中的な機能セット。",
+		"highlightTitle": "ファイル名を一括変更するための\n必要な機能をすべて",
+		"highlightDesc": "高速・安全・確実に一括リネームを行うための洗練されたコア機能。",
 		"hl1Title": "ルールチェーン",
 		"hl1Desc": "7種類のルール — 検索と置換、正規表現、シーケンス、大文字小文字変換、挿入、削除、カスタムJS — を任意の順序で組み合わせ",
 		"hl2Title": "ライブプレビュー",
@@ -56,17 +65,17 @@
 		"hl3Title": "競合検出",
 		"hl3Desc": "名前変更前に重複するファイル名を自動的に検出し、誤った上書きを防止",
 		"hl4Title": "100%ローカル&プライベート",
-		"hl4Desc": "ファイル名の変更とメタデータ抽出は、ファイルをアップロードせずブラウザ内で実行します。任意の TMDb 検索では検索語を TMDb に送信します。サイトのアクセス解析はファイル処理とは別です。",
+		"hl4Desc": "リネームとメタデータ抽出はすべてブラウザ内で完結。ファイルが外部に送信されたりサーバーに保存されることはありません。",
 		"hl5Title": "元に戻す&スクリプトエクスポート",
 		"hl5Desc": "内蔵の元に戻す/やり直しサポート、さらにBashまたはPowerShellスクリプトとしてエクスポートしてオフライン実行またはロールバックが可能",
 		"hl6Title": "無料&オープンソース",
 		"hl6Desc": "サインアップ不要、トライアルなし、有料制限なし。GitHub上で完全に透明なコード、コミュニティ主導",
-		"ctaTitle": "ファイルを1つずつ名前変更するのはやめましょう。",
-		"ctaDesc": "Rename.Toolsは、数千のファイルを正確かつ自信を持って名前変更する力を提供します。サインアップ不要、ダウンロード不要、アップロード不要。",
+		"ctaTitle": "手作業は卒業。数千ファイルを数秒で一括リネーム。",
+		"ctaDesc": "Rename.Tools ならブラウザ内で安全にファイル名を一括変更できます。登録不要・ダウンロード不要・アップロード不要。",
 		"ctaButton": "今すぐ名前変更を開始",
 		"ctaSubtext": "永久無料 • サインアップ不要 • オフラインで動作",
-		"faqTitle": "よくある質問",
-		"faqSubtitle": "Rename.Toolsについて知っておくべきことと、大規模なファイル名管理にどのように役立つか。",
+		"faqTitle": "一括ファイル名変更のよくある質問",
+		"faqSubtitle": "ブラウザで安全にファイル名を一括変更する方法についてのよくある質問。",
 		"faq1Q": "Rename.Toolsは本当に無料ですか？",
 		"faq1A": "はい、完全に無料でオープンソースです。プレミアム層、トライアル、隠れた料金は一切ありません。完全なソースコードはAGPL-3.0ライセンスの下でGitHubで入手できます。",
 		"faq2Q": "ファイルはサーバーにアップロードされますか？",
@@ -79,8 +88,8 @@
 		"faq5A": "Rename.Toolsは1回のバッチで数千のファイルを処理できます。ライブプレビューは大きなファイルセットでもリアルタイムで更新されます。パフォーマンスはブラウザとデバイスの機能に依存します。",
 		"useCases": {
 			"badge": "使用例",
-			"title": "あらゆるワークフローに最適",
-			"desc": "写真の整理、メディアライブラリの管理、プロジェクトファイルの整理など — Rename.Toolsはニーズに適応します。",
+			"title": "あらゆる作業に対応する一括ファイル名変更",
+			"desc": "写真・動画・音楽ライブラリやプロジェクトファイルの一括リネームに柔軟に対応します。",
 			"ruleChainLabel": "ルールチェーン",
 			"previewLabel": "プレビュー",
 			"originalLabel": "元の名前",
@@ -115,237 +124,353 @@
 			},
 			"archives": {
 				"tab": "ドキュメントアーカイブ",
-				"title": "ドキュメントの混乱を整理",
+				"title": "散らかったドキュメント名を整理",
 				"desc": "日付プレフィックスを追加、バージョンサフィックスを削除、部門間で命名を標準化、またはアーカイブ用にファイルを準備。"
-			}
+			},
+			"tryWorkflow": "アプリで開く",
+			"insertPrefixLabel": "先頭に {text} を挿入"
 		},
 		"browserNote": "対応するデスクトップ版 Chrome・Edge で直接リネームできます。他のブラウザではリネーム用スクリプトを出力できます。",
 		"examplesTitle": "変更結果を見て、サンプルで試す",
-		"examplesDescription": "タスクを選び、ルールを確認して変更をプレビュー。ファイルの読み込みや登録は不要です。サンプルとガイドは英語です。"
+		"examplesDescription": "タスクを選び、ルールを確認して変更をプレビュー。ファイルの読み込みや登録は不要です。サンプルとガイドは英語です。",
+		"heroBadge": "100% ローカル処理 · 無料オープンソース",
+		"exploreFeatures": "すべての機能を見る",
+		"screenshotAlt": "ファイル一覧、ルールチェーン、リアルタイムプレビューを表示する Rename.Tools ワークスペース",
+		"workbench": {
+			"interactiveBadge": "インタラクティブ体験",
+			"rulesHeading": "ルールチェーン",
+			"previewHeading": "ライブプレビュー",
+			"toggleHint": "ルールを切り替えて結果をリアルタイム確認",
+			"filesChanged": "{changed}/{total} 件を変更",
+			"noConflicts": "重複 0 件",
+			"unchanged": "変更なし",
+			"tryInApp": "アプリで試す",
+			"readGuide": "ガイドを読む",
+			"ruleLabels": {
+				"photoDateSeq": "テンプレート 2026-05-22_'{n}'_tokyo · 001, 002…",
+				"insertPrefix": "先頭に \"client-a_\" を追加",
+				"insertSuffix": "拡張子の前に \"_review\" を追加",
+				"replaceSpaces": "スペース \" \" を \"_\" に置換",
+				"regexMoveDate": "先頭の YYYY-MM-DD を末尾へ移動",
+				"preserveNumber": "元の数字を保持して 3 桁にゼロ埋め"
+			},
+			"tabs": {
+				"photo-date-sequence": "写真連番",
+				"prefix-suffix": "接頭・接尾辞",
+				"spaces-to-underscores": "空白置換",
+				"regex-date": "正規表現",
+				"sequence-preserve": "ゼロ埋め",
+				"pdf-scan-sequence": "スキャン連番",
+				"pdf-invoice-prefix": "請求書タグ"
+			},
+			"reset": "リセット",
+			"filterAll": "すべて",
+			"filterAffected": "変更あり",
+			"filterConflicts": "重複",
+			"scopeLabel": "対象範囲",
+			"scopeName": "ファイル名のみ",
+			"fields": {
+				"datePrefix": "日付接頭辞",
+				"tag": "タグ",
+				"padding": "桁数（ゼロ埋め）",
+				"prefix": "先頭に追加",
+				"suffix": "拡張子の前に追加",
+				"find": "検索",
+				"replaceWith": "置換後",
+				"removeSpace": "削除",
+				"pattern": "パターン",
+				"replacement": "置換",
+				"labelSuffix": "末尾ラベル",
+				"spaceChar": "スペース"
+			}
+		},
+		"howItWorks": {
+			"badge": "使い方",
+			"title": "3 ステップでファイル名を一括変更",
+			"step1Title": "フォルダまたはサンプルを選択",
+			"step1Desc": "ローカルフォルダをブラウザで開くかサンプルで試せます。ファイルはアップロードされません。",
+			"step2Title": "ルールを重ねて即座にプレビュー",
+			"step2Desc": "正規表現・連番・ケース変換を組み合わせて一括リネームし、重複を事前に検出します。",
+			"step3Title": "直接実行またはスクリプト出力",
+			"step3Desc": "Chrome/Edge で元に戻す機能付きで直接リネーム、または Bash/PowerShell スクリプトを出力できます。"
+		},
+		"comparison": {
+			"badge": "比較",
+			"title": "ブラウザ内ローカルで一括リネームする理由",
+			"desc": "クラウド型アップロードツールや従来のデスクトップアプリと、プライバシー・手軽さ・機能面を比較しました。",
+			"colFeature": "比較項目",
+			"colUs": "Rename.Tools",
+			"colCloud": "クラウド型ツール",
+			"colDesktop": "デスクトップアプリ",
+			"r1Feature": "ファイルプライバシー",
+			"r1Us": "100% ローカル処理・アップロード不要",
+			"r1Cloud": "サーバーへファイルを送信",
+			"r1Desktop": "端末内でローカル処理",
+			"r2Feature": "インストール",
+			"r2Us": "インストール不要ですぐ利用可能",
+			"r2Cloud": "インストール不要",
+			"r2Desktop": "OS ごとにダウンロードが必要",
+			"r3Feature": "対応 OS",
+			"r3Us": "Windows / macOS / Linux",
+			"r3Cloud": "各種ブラウザ対応",
+			"r3Desktop": "特定 OS のみの場合が多い",
+			"r4Feature": "ルール・正規表現",
+			"r4Us": "7 種類のルール、正規表現、EXIF、JS",
+			"r4Cloud": "単純な置換のみが多い",
+			"r4Desktop": "アプリごとに差があり学習コスト高",
+			"r5Feature": "プレビューと復元",
+			"r5Us": "リアルタイム差分・重複検出・元に戻す",
+			"r5Cloud": "ZIP の再ダウンロードが必要",
+			"r5Desktop": "アプリにより異なる",
+			"r6Feature": "料金・ライセンス",
+			"r6Us": "完全無料・オープンソース",
+			"r6Cloud": "件数制限や有料プランあり",
+			"r6Desktop": "有料ライセンスが多い"
+		},
+		"faq6Q": "Mac、Windows、Linux でファイル名を一括変更できますか？",
+		"faq6A": "はい。ブラウザ上で動作するため、ソフトをインストールせずに macOS、Windows、Linux で一括リネームできます。デスクトップ版 Chrome・Edge では直接リネームでき、Safari や Firefox では Bash / PowerShell スクリプトを出力できます。",
+		"faq7Q": "正規表現や EXIF 撮影日・音楽タグを使ってリネームできますか？",
+		"faq7A": "はい。キャプチャグループ対応の正規表現、連番、ケース変換に加え、写真の EXIF 撮影日やカメラ情報、音楽のアーティスト名・トラック番号などのメタデータ変数もすべてブラウザ内でローカル抽出して組み合わせられます。",
+		"faq8Q": "一括リネームで間違えた場合はどうなりますか？",
+		"faq8A": "実行前にリアルタイムの差分プレビューと重複チェックで確認できます。ブラウザで直接リネームした後は内蔵の「元に戻す」で一括復元できるほか、復元用の Bash スクリプト（.sh）も事前に出力できます。"
 	},
 	"features": {
+		"heroBadge": "全機能・ルールリファレンス",
 		"heroTitle": "すべての機能を\n詳細に紹介",
-		"heroDesc": "強力なルールチェーンからインテリジェントな自動化まで、Rename.Toolsを最も完全なブラウザベース一括名前変更ツールにするすべての機能を探索。",
-		"cta": "名前変更を開始 — 無料",
+		"heroDesc": "柔軟なルールチェーンからメタデータ抽出・スクリプト出力まで、ブラウザ完結でローカルファイルを一括リネームするための全仕様をまとめています。",
+		"specRules": "7種類の組み合わせ可能なルール",
+		"specTemplates": "11個の組み込みテンプレート",
+		"specVariables": "16個のテンプレート変数",
+		"specLocal": "100% ブラウザ内ローカル処理",
+		"cta": "無料で名前変更を開始",
+		"browseGuides": "ガイドを見る",
+		"navLabel": "機能カテゴリ",
+		"tryInApp": "ワークスペースで試す",
 		"category": {
 			"rules": "ルールシステム",
-			"preview": "プレビュー&ワークフロー",
-			"automation": "テンプレート&自動化",
-			"privacy": "プライバシー&セキュリティ"
+			"preview": "プレビューとワークフロー",
+			"automation": "テンプレートと自動化",
+			"privacy": "プライバシーと安全性"
 		},
 		"rules": {
-			"title": "7 rule types.\nCombine them freely.",
-			"desc": "Build complex rename operations by chaining multiple rules. Each rule processes in order — mix find & replace, regex, sequences, case conversion, insert, remove, and custom JavaScript in any combination."
+			"title": "7種類のルール。\n自由に組み合わせ可能。",
+			"desc": "複数のルールを順番につなげて高度な一括リネームを構築できます。検索と置換、正規表現、連番、大文字小文字変換、テキスト挿入、削除・クリーニング、カスタム JavaScript を自在に組み合わせられます。"
 		},
 		"findReplace": {
-			"title": "Find & Replace",
-			"desc": "Replace text globally or at exact positions. Supports case sensitivity toggle, replace-first or replace-all modes, and positional replacement by character index.",
+			"title": "検索と置換",
+			"desc": "テキストを一括または指定位置で置換します。大文字・小文字の区別、最初の一致のみ／すべて置換、文字位置指定の置換に対応しています。",
 			"capabilities": {
-				"c1": "Global or first-match replacement",
-				"c2": "Case-sensitive and case-insensitive modes",
-				"c3": "Positional replacement by character index",
-				"c4": "Replace from start or end of filename",
-				"c5": "Works on name, extension, or full filename"
+				"c1": "すべて置換または最初の一致のみ置換",
+				"c2": "大文字・小文字を区別／区別しないモード",
+				"c3": "文字インデックスを指定した位置置換",
+				"c4": "ファイル名の先頭または末尾からの位置指定",
+				"c5": "ファイル名のみ・拡張子のみ・フルネームに対応"
 			},
-			"before": "IMG_20240315_vacation (1).jpg",
-			"after": "vacation_20240315.jpg",
-			"bestFor": "Quick text cleanup and standardization"
+			"before": "IMG_20240315_vacation_01.jpg",
+			"after": "Photo_20240315_vacation_01.jpg",
+			"bestFor": "不要な文字列の素早い置換や表記ゆれの統一"
 		},
 		"insert": {
-			"title": "Add / Insert Text",
-			"desc": "Insert text at the beginning, end, or any character position. Supports dynamic variables like date, time, folder name, and sequence numbers.",
+			"title": "テキスト追加・挿入",
+			"desc": "ファイル名の先頭、末尾、または任意の文字位置にテキストを挿入します。日付・時刻・フォルダ名・連番などの動的変数を利用できます。",
 			"capabilities": {
-				"c1": "Insert at start, end, or specific character index",
-				"c2": "Dynamic variables: '{date}', '{time}', '{folderName}'",
-				"c3": "Combine with sequence numbers for structured naming",
-				"c4": "Metadata variables: EXIF date, camera model, audio tags",
-				"c5": "Stack with other rules for complex prefixes/suffixes"
+				"c1": "先頭・末尾・指定文字位置への挿入",
+				"c2": "動的変数：'{date}'、'{time}'、'{folderName}'",
+				"c3": "連番と組み合わせた構造化ネーミング",
+				"c4": "メタデータ変数：EXIF撮影日、カメラ機種、音声タグ",
+				"c5": "他のルールと重ねて複雑な接頭辞・接尾辞を作成"
 			},
 			"before": "report.pdf",
 			"after": "2024-03-15_report.pdf",
-			"bestFor": "Adding date prefixes, version tags, or structured naming"
+			"bestFor": "日付プレフィックス、バージョン表記、整理用タグの追加"
 		},
 		"sequence": {
-			"title": "Auto Sequence",
-			"desc": "Add sequential numbering with complete control over type, start value, step, padding, scope, and sorting. Supports numeric, alphabetic, and roman numeral sequences.",
+			"title": "自動連番",
+			"desc": "形式・開始値・増分・ゼロ埋め桁数・スコープ・並び替えを細かく制御して連番を付与します。数字・アルファベット・ローマ数字に対応しています。",
 			"capabilities": {
-				"c1": "Numeric, alphabetic (A-Z), and roman numeral sequences",
-				"c2": "Custom start value, step size, and zero-padding",
-				"c3": "Scope: global, per-folder, per-extension, or per-category",
-				"c4": "Sort by name, size, date, or extension before numbering",
-				"c5": "Hierarchical numbering (1.1, 1.2) for nested folders",
-				"c6": "Format templates with variables like '{name}'_'{n}'",
-				"c7": "Preserve original numbers from filenames"
+				"c1": "数字・アルファベット (A-Z)・ローマ数字の連番",
+				"c2": "開始値・ステップ幅・ゼロ埋め桁数のカスタマイズ",
+				"c3": "スコープ：全体、フォルダ別、拡張子別、ファイル種別",
+				"c4": "採番前に名前・サイズ・更新日時・拡張子で並び替え",
+				"c5": "入れ子フォルダ向けの階層番号 (1.1, 1.2)",
+				"c6": "'{name}'_'{n}' のような変数付き書式テンプレート",
+				"c7": "元のファイル名に含まれる番号を保持して整形"
 			},
 			"before": "photo.jpg, sunset.jpg, beach.jpg",
 			"after": "001_photo.jpg, 002_sunset.jpg, 003_beach.jpg",
-			"bestFor": "Organizing large batches with consistent numbering"
+			"bestFor": "大量ファイルの一貫した連番整理"
 		},
 		"caseStyle": {
-			"title": "Case & Style Conversion",
-			"desc": "Convert filenames between 8 case styles including developer-friendly formats. Combine case changes with separator transforms for complete naming convention overhauls.",
+			"title": "大文字・小文字とスタイル変換",
+			"desc": "開発者向け表記を含む8種類のケーススタイルに変換します。大文字・小文字の変換と区切り文字の統一を一度に実行できます。",
 			"capabilities": {
-				"c1": "UPPERCASE, lowercase, Title Case, Sentence case",
-				"c2": "Developer styles: camelCase, PascalCase, kebab-case, snake_case",
-				"c3": "Separator conversion: spaces ↔ dashes ↔ underscores",
-				"c4": "Combine case + separator in a single operation",
-				"c5": "Apply to name only, extension only, or full filename"
+				"c1": "全大文字、全小文字、タイトルケース、センテンスケース",
+				"c2": "開発向け形式：camelCase、PascalCase、kebab-case、snake_case",
+				"c3": "区切り文字変換：スペース ↔ ハイフン ↔ アンダースコア",
+				"c4": "ケース変換と区切り文字変換を1ルールで同時適用",
+				"c5": "ファイル名のみ・拡張子のみ・フルネームに適用可能"
 			},
 			"before": "My Vacation Photos.jpg",
 			"after": "my-vacation-photos.jpg",
-			"bestFor": "Standardizing naming conventions across projects"
+			"bestFor": "プロジェクト全体の命名規則を統一するとき"
 		},
 		"regex": {
-			"title": "Regex Patterns",
-			"desc": "Full regular expression support with capture groups, backreferences, and flag control. The most powerful rule type for complex pattern transformations.",
+			"title": "正規表現パターン",
+			"desc": "キャプチャグループ、後方参照、フラグ指定を備えた完全な JavaScript 正規表現に対応。複雑な構造変換に最も強力なルールです。",
 			"capabilities": {
-				"c1": "Full JavaScript regex with capture groups ($1, $2...)",
-				"c2": "Configurable flags: global (g), case-insensitive (i), multiline (m)",
-				"c3": "Backreferences for rearranging filename parts",
-				"c4": "Remove patterns: brackets, trailing numbers, special chars",
-				"c5": "Extract and restructure dates, IDs, and metadata"
+				"c1": "キャプチャグループ ($1, $2...) 付きの完全な JS 正規表現",
+				"c2": "フラグ設定：グローバル (g)、大文字小文字無視 (i)、複数行 (m)",
+				"c3": "後方参照によるファイル名要素の並び替え",
+				"c4": "括弧・末尾番号・特殊記号など特定パターンの削除",
+				"c5": "日付・ID・区切り情報の抽出と再構成"
 			},
-			"before": "2024-03-15 Trip to Paris [DRAFT].docx",
+			"before": "2024-03-15_Trip_to_Paris [DRAFT].docx",
 			"after": "Trip_to_Paris_2024-03-15.docx",
-			"bestFor": "Complex transformations needing pattern matching"
+			"bestFor": "パターン一致や要素の並び替えが必要な高度な変換"
 		},
 		"customJs": {
-			"title": "Custom JavaScript",
-			"desc": "Write your own transformation function with full access to filename, extension, index, file size, and modification time. For when built-in rules aren't enough.",
+			"title": "カスタム JavaScript",
+			"desc": "ファイル名、拡張子、インデックス、サイズ、更新日時にアクセスできる独自の変換関数を記述できます。標準ルールで足りない特殊な要件に対応します。",
 			"capabilities": {
-				"c1": "Full JavaScript function with rename(options) API",
-				"c2": "Access: filename, extension, index, size, modifiedTime",
-				"c3": "Built-in code editor with syntax highlighting",
-				"c4": "6 ready-to-use code examples included",
-				"c5": "AI prompt generator — copy to ChatGPT/Claude for code help",
-				"c6": "Sandboxed execution for safety"
+				"c1": "rename(options) API による自由な JavaScript 変換関数",
+				"c2": "取得可能な情報：ファイル名、拡張子、インデックス、サイズ、更新日時",
+				"c3": "シンタックスハイライト対応の組み込みコードエディタ",
+				"c4": "すぐに使える6種類のコードサンプルを内蔵",
+				"c5": "AI プロンプト生成機能 — ChatGPT/Claude に貼り付けてコード作成支援",
+				"c6": "安全なサンドボックス（Web Worker）内で実行"
 			},
 			"before": "DSC_0042.CR2",
-			"after": "2024-03-15_sunset_042.CR2",
-			"bestFor": "Unlimited flexibility for advanced users"
+			"after": "2024-03-15_DSC_0042.CR2",
+			"bestFor": "条件分岐や独自ロジックが必要な上級ユーザー"
 		},
 		"removeCleanup": {
-			"title": "Remove & Cleanup",
-			"desc": "Remove characters by count, range, or type. Quick-cleanup mode strips digits, symbols, spaces, Chinese, or English characters in one click.",
+			"title": "削除とクリーニング",
+			"desc": "文字数・範囲指定・文字種別に不要文字を削除します。クイッククリーニングで数字・記号・スペース・中国語・英字をワンクリック除去できます。",
 			"capabilities": {
-				"c1": "Remove N characters from start or end",
-				"c2": "Remove characters within a specific index range",
-				"c3": "Quick cleanup: strip digits, symbols, spaces, Chinese, or English",
-				"c4": "Multi-select: combine cleanup types in one pass",
-				"c5": "Scope control: apply to name, extension, or full filename"
+				"c1": "先頭または末尾から指定文字数（N文字）を削除",
+				"c2": "指定した開始〜終了インデックス範囲の削除",
+				"c3": "クイック削除：数字・記号・スペース・中国語・英字を除去",
+				"c4": "複数選択で複数の文字種を一度にクリーニング",
+				"c5": "適用スコープ：ファイル名・拡張子・フルネームを制御"
 			},
-			"before": "  [2024] report (final v3).pdf",
-			"after": "report.pdf",
-			"bestFor": "Stripping unwanted characters and file clutter"
+			"before": "[2024] report_final!!.pdf",
+			"after": "report_final.pdf",
+			"bestFor": "不要な記号やノイズ文字を手早く取り除くとき"
+		},
+		"variables": {
+			"title": "利用可能なテンプレート変数",
+			"desc": "「テキスト追加・挿入」と「自動連番」のテンプレート内で以下の動的プレースホルダーが使えます。EXIF・音声タグ変数は事前にメタデータを読み込んでから使用します。",
+			"commonLabel": "ファイル・日付・連番変数",
+			"metadataLabel": "EXIF・音声メタデータ変数"
 		},
 		"preview": {
-			"title": "See every change\nbefore it happens",
-			"desc": "No guessing, no accidents. Every rule you add updates the preview instantly. See original names, new names, and any conflicts — all in real time."
+			"title": "実行前にすべての変更を\nリアルタイム確認",
+			"desc": "推測も事故もありません。ルールを追加・編集するたびにプレビューが即時更新され、元の名前・新しい名前・競合を一目で確認できます。"
 		},
 		"previewFeatures": {
 			"livePreview": {
-				"title": "Instant Live Preview",
-				"desc": "Changes appear as you type. Every rule modification updates the entire file list immediately — no refresh button, no waiting."
+				"title": "即時リアルタイムプレビュー",
+				"desc": "入力と同時にファイル一覧全体の変更結果を更新。更新ボタンも待ち時間も不要です。"
 			},
 			"conflictDetection": {
-				"title": "Conflict Detection",
-				"desc": "Automatically detects when two files would get the same name, preventing data loss. Conflicts are highlighted in red with auto-fix available."
+				"title": "競合の自動検出",
+				"desc": "複数ファイルが同じ名前になる競合や不正文字を自動検出し、赤色で強調表示。ワンクリックの自動修正にも対応します。"
 			},
 			"filterViews": {
-				"title": "Smart Filter Views",
-				"desc": "Toggle between showing all files, only affected files, or only conflicts. Focus on what matters at each stage of your workflow."
+				"title": "スマート表示切替",
+				"desc": "「すべて表示」「変更ありのみ」「競合のみ」を切り替え可能。確認したい項目だけに集中できます。"
 			},
 			"extensionControl": {
-				"title": "Extension Scope Control",
-				"desc": "Apply rules to the filename only, the extension only, or the full filename. Fine-grained control prevents accidentally changing file types."
+				"title": "拡張子スコープ制御",
+				"desc": "ルールの適用対象を「ファイル名のみ」「拡張子のみ」「フルネーム」から選択でき、誤って拡張子を壊すのを防ぎます。"
 			},
 			"undoRedo": {
-				"title": "Undo & Redo",
-				"desc": "Built-in undo and redo support. Made a mistake after executing? Revert the entire batch with one click."
+				"title": "元に戻す・やり直し",
+				"desc": "バッチ実行後の元に戻す／やり直しを内蔵。実行後にミスへ気付いても一括で元の名前に戻せます。"
 			},
 			"oneClickExecute": {
-				"title": "One-Click Execute",
-				"desc": "When the preview looks right, execute all renames directly — files are renamed on your device via the File System Access API."
+				"title": "ワンクリック直接実行",
+				"desc": "プレビュー確認後、File System Access API を通じてデバイス上のファイルを直接リネームします。"
 			},
 			"advancedFilter": {
-				"title": "Advanced File Filtering",
-				"desc": "Filter files by name, extension, size, or modification date using conditions like contains, starts with, regex match, greater than, and more. Combine with AND/OR logic."
+				"title": "高度なファイル絞り込み",
+				"desc": "ファイル名・拡張子・サイズ・更新日時に対し、含む／先頭一致／正規表現／より大きいなどの条件を AND/OR で組み合わせられます。"
 			},
 			"sorting": {
-				"title": "Flexible Sorting",
-				"desc": "Sort files by import order, name (A-Z/Z-A), or extension before renaming. Natural sort ensures proper ordering (1, 2, 10 instead of 1, 10, 2)."
+				"title": "柔軟な並び替え",
+				"desc": "取り込み順、名前 (A-Z/Z-A)、拡張子でリネーム前に並び替え可能。自然順ソートにより 1, 10, 2 ではなく 1, 2, 10 の順に並びます。"
 			}
 		},
 		"automation": {
-			"title": "Save time with\ntemplates & automation",
-			"desc": "From one-click presets to intelligent file detection, Rename.Tools reduces repetitive work with powerful automation features."
+			"title": "テンプレートと自動化で\n繰り返し作業を短縮",
+			"desc": "ワンクリックのプリセットから自動ファイル種別判定、スクリプト出力まで、日々のリネーム作業を効率化します。"
 		},
 		"automationFeatures": {
 			"templateLibrary": {
-				"title": "11 Built-in Templates",
-				"desc": "Ready-to-use rule templates for common tasks: remove brackets, add date prefix, format TV shows, clean download names, convert camelCase to kebab-case, and more."
+				"title": "11個の組み込みテンプレート",
+				"desc": "括弧の削除、日付プレフィックス付与、ドラマ話数整形、ダウンロード名整理、camelCase→kebab-case 変換など定番ルールをすぐ適用できます。"
 			},
 			"userPresets": {
-				"title": "Custom User Presets",
-				"desc": "Save your rule chains as reusable presets with names, descriptions, tags, and categories. Pin favorites for quick access."
+				"title": "カスタムユーザープリセット",
+				"desc": "作成したルールチェーンに名前・説明・タグ・カテゴリを付けて保存。よく使う設定をピン留めして素早く呼び出せます。"
 			},
 			"presetManagement": {
-				"title": "Import, Export & Share",
-				"desc": "Export presets as JSON files, import from colleagues, and generate shareable URLs. Your workflow is fully portable."
+				"title": "インポート・エクスポート・共有",
+				"desc": "プリセットを JSON ファイルで書き出し・取り込みでき、共有URLの生成にも対応。チーム間でのワークフロー共有が簡単です。"
 			},
 			"intelligentSuggestions": {
-				"title": "Intelligent Suggestions",
-				"desc": "Automatically detects file types (photos, music, video series, documents) and suggests optimal rename rules tailored to your files."
+				"title": "スマート提案",
+				"desc": "取り込んだファイル種別（写真、音楽、動画シリーズ、ドキュメント）を自動判別し、最適なルール構成を提案します。"
 			},
 			"mediaScraper": {
-				"title": "TMDb Media Scraper",
-				"desc": "Match video files with TV show information from The Movie Database. Auto-detect show names, seasons, and episode titles for perfect media library naming."
+				"title": "TMDb メディアスクレーパー",
+				"desc": "動画ファイルを The Movie Database の番組情報と照合し、作品名・シーズン・エピソードタイトルを自動取得して整形します。"
 			},
 			"metadataExtraction": {
-				"title": "Metadata Extraction",
-				"desc": "Read EXIF data from photos (date, camera, resolution) and audio tags from music files (artist, album, track). Use metadata variables in rename templates."
+				"title": "メタデータ抽出",
+				"desc": "写真の EXIF（撮影日・カメラ機種）や音楽ファイルの音声タグ（アーティスト・アルバム・トラック番号）を読み取り、変数として利用できます。"
 			},
 			"scriptExport": {
-				"title": "Script Export",
-				"desc": "Export your entire rename operation as Bash, PowerShell, or CSV. Generate undo scripts to reverse any operation. Perfect for CI/CD pipelines or remote servers."
+				"title": "スクリプト・計画エクスポート",
+				"desc": "リネーム計画を Bash (.sh)、PowerShell (.ps1)、JSON、CSV で出力可能。変更を戻すための Bash 元に戻すスクリプト (.sh) も生成でき、Firefox/Safari や CI/CD、リモートサーバーでも活用できます。"
 			}
 		},
 		"privacy": {
-			"title": "Your files never leave\nyour browser",
-			"desc": "ファイル名の変更とメタデータ抽出は、ファイルをアップロードせずブラウザ内で実行します。任意の TMDb 検索では検索語を TMDb に送信します。サイトのアクセス解析はファイル処理とは別です。"
+			"title": "ファイルはブラウザの外へ\n一切送信されません",
+			"desc": "リネーム処理とメタデータ抽出はすべてブラウザ内のローカル環境で完結します。任意の TMDb 検索時のみ検索語を TMDb へ送信します。アクセス解析はファイル処理と分離されています。"
 		},
 		"privacyFeatures": {
 			"localProcessing": {
-				"title": "100% Local Processing",
-				"desc": "All file operations run as client-side JavaScript in your browser. No backend, no API calls for file operations, no server-side processing."
+				"title": "100% ローカル処理",
+				"desc": "すべてのファイル操作はブラウザ上のクライアントサイド JavaScript として実行され、サーバー側でのファイル処理は一切行いません。"
 			},
 			"noUpload": {
-				"title": "Zero Upload Architecture",
-				"desc": "Your files are never uploaded anywhere. We use the File System Access API to read and rename files directly on your device."
+				"title": "ゼロアップロード設計",
+				"desc": "ファイル本体はどこにもアップロードされません。File System Access API を使ってお使いの端末上で直接読み取り・名前変更します。"
 			},
 			"noRetention": {
-				"title": "ローカルのファイル状態",
-				"desc": "ファイル一覧とプレビューはブラウザのメモリに保持します。言語、テーマ、保存したプリセット、任意の TMDb 認証情報はローカルに保存される場合があります。ブラウザで削除できますが、解析サービスが処理済みのデータは削除されません。"
+				"title": "ローカル完結の状態管理",
+				"desc": "ファイル一覧やプレビューはブラウザメモリ内にのみ保持されます。言語・テーマ・保存プリセット・任意の TMDb キーは端末内に保存され、いつでも消去できます。"
 			},
 			"offlineReady": {
-				"title": "Works Offline",
-				"desc": "名前の変更はネットワーク接続なしでローカルに実行されます。ツールと必要な追加機能を一度オンラインで開き、リソースをキャッシュしてからオフラインでご利用ください。"
+				"title": "オフライン動作に対応",
+				"desc": "一度オンラインでツールと必要な機能を開いてキャッシュしておけば、ネットワーク接続なしでもローカルでリネームを実行できます。"
 			},
 			"openSource": {
-				"title": "Fully Open Source",
-				"desc": "AGPL-3.0 のソースコードを GitHub で公開しています。ローカルのファイル処理と、別途行うアクセス解析の実装を確認できます。"
+				"title": "完全オープンソース",
+				"desc": "ソースコードは AGPL-3.0 ライセンスで GitHub に公開されており、ローカル処理と独立したアクセス解析の実装を誰でも検証できます。"
 			},
 			"freeForever": {
-				"title": "Free Forever",
-				"desc": "No trials, no premium tiers, no paywalls. Every feature is available to everyone. No sign-up required."
+				"title": "永久無料",
+				"desc": "試用期間、有料プラン、機能制限、アカウント登録は一切ありません。すべての機能を誰でも無料で利用できます。"
 			}
 		},
 		"ctaTitle": "よりスマートに名前変更する準備はできましたか？",
-		"ctaDesc": "次のファイル名変更をプレビュー。無料のオープンソースツールで、ブラウザ内で処理します。",
+		"ctaDesc": "まずはブラウザ内で変更プレビューを確認。無料・オープンソース・完全ローカル処理。",
 		"ctaButton": "今すぐ名前変更を開始",
-		"ctaSubtext": "永久無料 • サインアップ不要 • オフラインで動作",
+		"ctaSubtext": "永久無料 • 登録不要 • オフライン対応",
 		"bestFor": "最適な用途",
-		"capabilities": "主要機能",
+		"capabilities": "主な機能",
 		"example": "例",
 		"before": "変更前",
 		"after": "変更後"
@@ -418,32 +543,32 @@
 			"scanningFiles": "ファイルをスキャン中..."
 		},
 		"filter": {
-			"title": "File Filter",
-			"fieldName": "File Name",
-			"fieldExtension": "Extension",
-			"fieldSize": "File Size",
-			"fieldModified": "Modified Time",
-			"opContains": "Contains",
-			"opNotContains": "Not Contains",
-			"opEquals": "Equals",
-			"opNotEquals": "Not Equals",
-			"opStartsWith": "Starts With",
-			"opEndsWith": "Ends With",
-			"opRegex": "Regex Match",
-			"opGreaterThan": "Greater Than",
-			"opLessThan": "Less Than",
+			"title": "ファイル絞り込み",
+			"fieldName": "ファイル名",
+			"fieldExtension": "拡張子",
+			"fieldSize": "ファイルサイズ",
+			"fieldModified": "更新日時",
+			"opContains": "次を含む",
+			"opNotContains": "次を含まない",
+			"opEquals": "次と一致",
+			"opNotEquals": "次と一致しない",
+			"opStartsWith": "次で始まる",
+			"opEndsWith": "次で終わる",
+			"opRegex": "正規表現に一致",
+			"opGreaterThan": "より大きい",
+			"opLessThan": "より小さい",
 			"logicAnd": "AND",
 			"logicOr": "OR",
-			"caseSensitive": "Case Sensitive",
+			"caseSensitive": "大文字・小文字を区別",
 			"valuePlaceholder": "Enter value...",
-			"placeholderName": "Enter file name...",
-			"placeholderExtension": "e.g. jpg, png, pdf",
-			"placeholderSize": "e.g. 100KB, 5MB, 1GB",
-			"placeholderModified": "Select date",
+			"placeholderName": "ファイル名を入力...",
+			"placeholderExtension": "例: jpg, png, pdf",
+			"placeholderSize": "例: 100KB, 5MB, 1GB",
+			"placeholderModified": "日付を選択",
 			"where": "Where",
-			"addCondition": "Add Condition",
-			"noConditions": "No filter conditions. Click to add",
-			"clearAll": "Clear All"
+			"addCondition": "条件を追加",
+			"noConditions": "絞り込み条件がありません。クリックして追加",
+			"clearAll": "すべてクリア"
 		},
 		"rules": {
 			"title": "ルールチェーン",
@@ -513,7 +638,10 @@
 				"sortDesc": "降順",
 				"naturalSort": "自然順ソート (1, 2, 10 ではなく 1, 10, 2)",
 				"preserveOriginal": "元の番号を保持",
-				"preservePattern": "パターンを抽出（正規表現）"
+				"preservePattern": "パターンを抽出（正規表現）",
+				"preservePatternHint": "キャプチャグループで数字を抽出します（例: (\\d+)）",
+				"hierarchical": "階層番号（例: 1.1, 1.2）",
+				"hierarchySeparator": "区切り文字"
 			},
 			"caseStyle": {
 				"mode": "モード",
@@ -525,15 +653,8 @@
 				"sentencecase": "文ケース",
 				"camelCase": "キャメルケース",
 				"PascalCase": "パスカルケース",
-				"kebabCase": "ケバブケース",
-				"snakeCase": "スネークケース",
-				"delimiter": "区切り文字変換",
-				"spaceToHyphen": "スペース → ハイフン",
 				"spaceToUnderscore": "スペース → アンダースコア",
-				"hyphenToSpace": "ハイフン → スペース",
-				"hyphenToUnderscore": "ハイフン → アンダースコア",
 				"underscoreToSpace": "アンダースコア → スペース",
-				"underscoreToHyphen": "アンダースコア → ハイフン",
 				"kebab-case": "ケバブケース",
 				"snake_case": "スネークケース",
 				"style": "スタイル変換",
@@ -545,16 +666,10 @@
 				"pattern": "パターン",
 				"replacement": "置換文字列",
 				"flags": "フラグ",
-				"global": "グローバル (g)",
-				"caseInsensitive": "大文字小文字を区別しない (i)",
-				"multiline": "複数行 (m)",
-				"patternPlaceholder": "例: \\d+ または [a-z]+",
-				"replacementPlaceholder": "キャプチャグループには $1, $2 を使用"
+				"flagsHint": "例: g, i, m"
 			},
 			"customJs": {
 				"code": "JavaScriptコード",
-				"codePlaceholder": "function rename(options) {\n  // options: { name, ext, index, size, modified }\n  return options.name;\n}",
-				"edit": "コードを編集",
 				"insertExample": "例を挿入",
 				"cancel": "キャンセル",
 				"confirm": "確認",
@@ -570,7 +685,8 @@
 					"cleanupName": "名前をクリーンアップ",
 					"conditionalPrefix": "条件付きプレフィックス",
 					"useModifiedTime": "更新時刻を使用"
-				}
+				},
+				"hint": "rename(options) 関数を定義し、新しいファイル名を返します"
 			},
 			"removeCleanup": {
 				"mode": "モード",
@@ -727,7 +843,8 @@
 			"delete": "プリセットを削除",
 			"pin": "プリセットを固定",
 			"unpin": "固定を解除",
-			"shareHint": "このリンクをコピーしてルールを共有できます。プリセットのテキストは含まれますが、選択したファイルは含まれません。"
+			"shareHint": "このリンクをコピーしてルールを共有できます。プリセットのテキストは含まれますが、選択したファイルは含まれません。",
+			"ruleCount": "{count} 個のルール"
 		},
 		"preview": {
 			"title": "プレビュー",
@@ -944,7 +1061,7 @@
 		}
 	},
 	"about": {
-		"title": "このプロジェクトについて",
+		"title": "Rename.Tools について",
 		"description": "ブラウザ内でファイル名の一括変更をプレビューして実行できるオープンソースのツールです。",
 		"techStack": "技術スタック",
 		"items": {
@@ -977,21 +1094,22 @@
 		"text": "読み込み中..."
 	},
 	"footer": {
-		"tagline": "強力なブラウザベースの一括リネームツール。正規表現、ルールチェーン、ライブプレビューをサポート — すべての処理はローカルで完全なプライバシー保護。",
+		"tagline": "ブラウザで完結する無料・オープンソースの一括リネームツール。正規表現、ルールチェーン、リアルタイムプレビューに対応し、ファイルは端末外へ送信されません。",
 		"privacyBadge": "ローカル処理 · ファイルのアップロード不要",
 		"legalTitle": "法的情報",
 		"resourcesTitle": "リソース",
 		"languagesTitle": "言語",
 		"features": "すべての機能",
-		"guides": "Guides",
+		"guides": "ガイド",
 		"terms": "利用規約",
 		"privacyPolicy": "プライバシーポリシー",
 		"disclaimer": "免責事項",
 		"reportIssue": "問題を報告",
 		"changelog": "変更履歴",
 		"allRightsReserved": "All rights reserved.",
-		"madeWith": "Made with",
-		"madeIn": "by developers"
+		"madeWith": "心を込めて",
+		"madeIn": "開発",
+		"renamePdf": "PDF リネーム"
 	},
 	"legal": {
 		"backToHome": "ホームに戻る",
@@ -1067,6 +1185,8 @@
 		"media": "音楽・動画の命名ガイド",
 		"regex": "正規表現ガイド",
 		"sequence": "連番ガイド",
-		"english": "英語"
+		"english": "英語",
+		"prefixSuffix": "接頭辞・接尾辞の追加ガイド",
+		"spaces": "スペース・区切り文字の置換ガイド"
 	}
 }

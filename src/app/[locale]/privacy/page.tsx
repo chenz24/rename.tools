@@ -10,7 +10,11 @@ type Props = {
 
 export async function generateMetadata({ params }: Props) {
 	const { locale } = await params;
-	return generatePageMetadata({ locale, path: "/privacy", namespace: "metadata.privacy" });
+	return generatePageMetadata({
+		locale,
+		path: "/privacy",
+		namespace: "metadata.privacy",
+	});
 }
 
 export default async function PrivacyPage({ params }: Props) {

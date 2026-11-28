@@ -1,18 +1,18 @@
 {
 	"metadata": {
-		"title": "Rename.Tools - 무료 온라인 일괄 파일 이름 변경 도구 | 업로드 없음, 개인정보 우선, 로컬 처리",
+		"title": "온라인 일괄 파일 이름 변경, 100% 로컬 처리 — Rename.Tools",
 		"description": "정규식, 일련번호와 미리보기로 파일 이름을 일괄 변경하세요. 무료로 브라우저에서 처리하며 파일 업로드가 필요 없습니다.",
 		"app": {
-			"title": "Rename.Tools | 온라인 일괄 파일 이름 변경 도구 - 무료, 빠름 & 안전",
-			"description": "정규식, 시퀀스, 규칙 체인으로 브라우저에서 수천 개의 파일을 즉시 이름 변경. 실시간 미리보기, 실행 취소/다시 실행 지원, 메타데이터 추출. 100% 로컬 처리 - 파일이 기기를 떠나지 않습니다. 영원히 무료."
+			"title": "워크벤치 — Rename.Tools",
+			"description": "브라우저에서 규칙 체인, 실시간 미리보기, 실행 취소/다시 실행, 스크립트 내보내기로 로컬 파일 이름을 일괄 변경하는 워크벤치입니다."
 		},
 		"about": {
 			"title": "소개 - Rename.Tools",
 			"description": "브라우저에서 파일 이름 일괄 변경을 미리 보고 실행하는 오픈 소스 도구입니다."
 		},
 		"features": {
-			"title": "기능 - Rename.Tools",
-			"description": "모든 기능 살펴보기: 정규식 패턴, 시퀀스, 대소문자 변환, 사용자 정의 JavaScript, 메타데이터 추출 등."
+			"title": "전체 기능 및 규칙 가이드 — Rename.Tools",
+			"description": "Rename.Tools의 전체 기능과 규칙 명세: 7가지 이름 변경 규칙, 16가지 템플릿 변수, 실시간 미리보기, 충돌 자동 수정, EXIF/오디오 메타데이터, TMDb 스크래퍼, Bash/PowerShell/JSON/CSV 내보내기."
 		},
 		"privacy": {
 			"title": "개인정보 보호정책 - Rename.Tools",
@@ -25,16 +25,25 @@
 		"disclaimer": {
 			"title": "면책 조항 - Rename.Tools",
 			"description": "Rename.Tools 사용자를 위한 중요한 면책 조항 및 책임 정보."
+		},
+		"guides": {
+			"title": "파일 이름 변경 가이드 | Rename.Tools",
+			"description": "일괄 이름 변경 실전 가이드: 정규식, 순번, 사진 정리, 음악·영상 라이브러리, 접두사와 공백 정리."
 		}
 	},
 	"header": {
 		"home": "홈",
 		"app": "앱",
 		"features": "기능",
-		"guides": "Guides",
+		"guides": "가이드",
 		"about": "소개",
 		"theme": "테마 전환",
-		"language": "언어"
+		"language": "언어",
+		"openApp": "앱 열기",
+		"menu": "탐색 메뉴",
+		"themeLight": "라이트",
+		"themeDark": "다크",
+		"themeSystem": "시스템"
 	},
 	"home": {
 		"heroTitle": "수천 개의 파일 이름을 변경하세요.\n브라우저에서 바로.",
@@ -47,8 +56,8 @@
 		"githubStars": "오픈소스",
 		"onGithub": "GitHub에서",
 		"highlightBadge": "Rename.Tools를 선택하는 이유",
-		"highlightTitle": "필요한 모든 것,\n불필요한 것은 없이",
-		"highlightDesc": "일괄 이름 변경을 빠르고 안전하며 예측 가능하게 만들기 위해 설계된 집중된 기능 세트.",
+		"highlightTitle": "파일 이름 일괄 변경에\n꼭 필요한 핵심 기능",
+		"highlightDesc": "빠르고 안전하며 예측 가능한 일괄 이름 변경을 위해 설계된 도구입니다.",
 		"hl1Title": "규칙 체인",
 		"hl1Desc": "7가지 규칙 유형 — 찾기 및 바꾸기, 정규식, 시퀀스, 대소문자 변환, 삽입, 제거, 사용자 정의 JS — 를 원하는 순서로 결합",
 		"hl2Title": "실시간 미리보기",
@@ -56,17 +65,17 @@
 		"hl3Title": "충돌 감지",
 		"hl3Desc": "이름 변경 전에 중복된 파일 이름을 자동으로 감지하여 우발적인 덮어쓰기 방지",
 		"hl4Title": "100% 로컬 & 프라이빗",
-		"hl4Desc": "파일 이름 변경과 메타데이터 추출은 파일 업로드 없이 브라우저에서 처리합니다. 선택 기능인 TMDb 조회는 검색어를 TMDb로 전송합니다. 웹사이트 방문 통계는 파일 처리와 별개입니다.",
+		"hl4Desc": "파일 이름 변경과 메타데이터 추출이 브라우저 안에서 직접 실행됩니다. 파일은 기기를 벗어나지 않으며 서버에 저장되지 않습니다.",
 		"hl5Title": "실행 취소 및 스크립트 내보내기",
 		"hl5Desc": "내장된 실행 취소/다시 실행 지원, 또한 오프라인 실행 또는 롤백을 위해 Bash 또는 PowerShell 스크립트로 내보내기",
 		"hl6Title": "무료 및 오픈소스",
 		"hl6Desc": "가입 없음, 평가판 없음, 유료화 없음. GitHub에서 완전히 투명한 코드, 커뮤니티 주도",
-		"ctaTitle": "파일 이름을 하나씩 변경하는 것을 멈추세요.",
-		"ctaDesc": "Rename.Tools는 정확하고 확신을 가지고 수천 개의 파일 이름을 변경할 수 있는 힘을 제공합니다. 가입 없음, 다운로드 없음, 업로드 없음.",
+		"ctaTitle": "하나씩 바꾸지 말고 몇 초 만에 파일 이름을 일괄 변경하세요.",
+		"ctaDesc": "Rename.Tools로 브라우저에서 수천 개의 파일 이름을 로컬로 일괄 변경하세요. 무료, 설치 불필요, 업로드 없음.",
 		"ctaButton": "지금 이름 변경 시작",
 		"ctaSubtext": "영원히 무료 • 가입 불필요 • 오프라인 작동",
-		"faqTitle": "자주 묻는 질문",
-		"faqSubtitle": "Rename.Tools에 대해 알아야 할 모든 것과 대규모 파일 이름 관리에 도움이 되는 방법.",
+		"faqTitle": "파일 이름 일괄 변경 자주 묻는 질문",
+		"faqSubtitle": "브라우저에서 안전하게 파일 이름을 일괄 변경하는 방법에 대한 안내입니다.",
 		"faq1Q": "Rename.Tools는 정말 무료인가요?",
 		"faq1A": "네, 완전히 무료이며 오픈소스입니다. 프리미엄 등급, 평가판, 숨겨진 비용이 없습니다. 전체 소스 코드는 AGPL-3.0 라이선스 하에 GitHub에서 사용할 수 있습니다.",
 		"faq2Q": "내 파일이 서버에 업로드되나요?",
@@ -79,8 +88,8 @@
 		"faq5A": "Rename.Tools는 한 번에 수천 개의 파일을 처리할 수 있습니다. 대용량 파일 세트에서도 실시간으로 미리보기가 업데이트됩니다. 성능은 브라우저 및 기기 기능에 따라 다릅니다.",
 		"useCases": {
 			"badge": "사용 사례",
-			"title": "모든 워크플로우에 완벽",
-			"desc": "사진 정리, 미디어 라이브러리 관리, 프로젝트 파일 정리 등 — Rename.Tools는 귀하의 요구에 맞게 조정됩니다.",
+			"title": "모든 워크플로를 위한 파일 이름 일괄 변경",
+			"desc": "사진, 동영상, 음악 라이브러리부터 프로젝트 문서까지 어떤 파일도 깔끔하게 일괄 변경합니다.",
 			"ruleChainLabel": "규칙 체인",
 			"previewLabel": "미리보기",
 			"originalLabel": "원본",
@@ -115,13 +124,115 @@
 			},
 			"archives": {
 				"tab": "문서 아카이브",
-				"title": "문서 혼란을 정리",
+				"title": "뒤섞인 문서 파일명을 깔끔하게",
 				"desc": "날짜 접두사를 추가하거나, 버전 접미사를 제거하거나, 부서 간 명명을 표준화하거나, 보관용 파일을 준비하세요."
-			}
+			},
+			"tryWorkflow": "앱에서 열기",
+			"insertPrefixLabel": "앞에 {text} 삽입"
 		},
 		"browserNote": "지원되는 데스크톱 Chrome 및 Edge에서 직접 이름을 변경할 수 있습니다. 다른 브라우저에서는 이름 변경 스크립트를 내보낼 수 있습니다.",
 		"examplesTitle": "결과를 확인하고 예제로 체험하세요",
-		"examplesDescription": "작업을 선택하고 규칙과 변경 결과를 미리 확인하세요. 파일이나 가입이 필요하지 않습니다. 예제와 가이드는 영어로 제공됩니다."
+		"examplesDescription": "작업을 선택하고 규칙과 변경 결과를 미리 확인하세요. 파일이나 가입이 필요하지 않습니다. 예제와 가이드는 영어로 제공됩니다.",
+		"heroBadge": "100% 로컬 처리 · 무료 오픈소스",
+		"exploreFeatures": "모든 기능 보기",
+		"screenshotAlt": "파일 목록, 규칙 체인, 실시간 미리보기를 표시하는 Rename.Tools 작업 공간",
+		"workbench": {
+			"interactiveBadge": "실시간 인터랙티브 미리보기",
+			"rulesHeading": "규칙 체인",
+			"previewHeading": "실시간 미리보기",
+			"toggleHint": "규칙을 켜고 끄며 결과를 바로 비교해 보세요",
+			"filesChanged": "{changed}/{total}개 변경",
+			"noConflicts": "충돌 0건",
+			"unchanged": "변경 없음",
+			"tryInApp": "앱에서 사용해 보기",
+			"readGuide": "가이드 읽기",
+			"ruleLabels": {
+				"photoDateSeq": "템플릿 2026-05-22_'{n}'_tokyo · 001, 002…",
+				"insertPrefix": "앞에 접두사 \"client-a_\" 추가",
+				"insertSuffix": "확장자 앞에 \"_review\" 추가",
+				"replaceSpaces": "공백 \" \"을 \"_\"로 바꾸기",
+				"regexMoveDate": "맨 앞 YYYY-MM-DD 날짜를 끝으로 이동",
+				"preserveNumber": "기존 숫자를 유지하고 3자리로 채우기"
+			},
+			"tabs": {
+				"photo-date-sequence": "사진 순번",
+				"prefix-suffix": "접두·접미사",
+				"spaces-to-underscores": "공백 정리",
+				"regex-date": "정규식 이동",
+				"sequence-preserve": "번호 자릿수",
+				"pdf-scan-sequence": "스캔 PDF 순번",
+				"pdf-invoice-prefix": "청구서 태그"
+			},
+			"reset": "초기화",
+			"filterAll": "전체",
+			"filterAffected": "변경됨",
+			"filterConflicts": "충돌",
+			"scopeLabel": "적용 범위",
+			"scopeName": "파일명만",
+			"fields": {
+				"datePrefix": "날짜 접두사",
+				"tag": "태그",
+				"padding": "자릿수(0 채우기)",
+				"prefix": "앞에 추가",
+				"suffix": "확장자 앞에 추가",
+				"find": "찾기",
+				"replaceWith": "바꾸기",
+				"removeSpace": "삭제",
+				"pattern": "패턴",
+				"replacement": "치환",
+				"labelSuffix": "뒤에 붙일 이름",
+				"spaceChar": "공백"
+			}
+		},
+		"howItWorks": {
+			"badge": "사용 방법",
+			"title": "3단계로 파일 이름 일괄 변경하기",
+			"step1Title": "로컬 파일 또는 샘플 선택",
+			"step1Desc": "브라우저에서 로컬 폴더를 열거나 샘플 파일로 테스트하세요. 파일은 업로드되지 않습니다.",
+			"step2Title": "규칙 조합 및 실시간 미리보기",
+			"step2Desc": "정규식, 순번, 대소문자 규칙을 조합해 파일 이름을 일괄 변경하고 충돌을 미리 확인합니다.",
+			"step3Title": "바로 실행 또는 스크립트 내보내기",
+			"step3Desc": "Chrome/Edge에서 실행 취소와 함께 직접 이름을 바꾸거나 Bash/PowerShell 스크립트를 내보내세요."
+		},
+		"comparison": {
+			"badge": "비교",
+			"title": "왜 브라우저에서 로컬로 파일 이름을 일괄 변경할까요?",
+			"desc": "클라우드 업로드 도구 및 기존 데스크톱 프로그램과 개인정보 보호, 설치 편의성, 기능을 비교해 보세요.",
+			"colFeature": "비교 항목",
+			"colUs": "Rename.Tools",
+			"colCloud": "클라우드 업로드 도구",
+			"colDesktop": "데스크톱 앱",
+			"r1Feature": "파일 개인정보",
+			"r1Us": "100% 로컬 처리, 업로드 없음",
+			"r1Cloud": "원격 서버로 파일 업로드",
+			"r1Desktop": "기기 내부에서 로컬 처리",
+			"r2Feature": "설치 및 시작",
+			"r2Us": "설치 없이 브라우저에서 즉시 실행",
+			"r2Cloud": "설치 불필요",
+			"r2Desktop": "OS별 다운로드 및 설치 필요",
+			"r3Feature": "운영체제 지원",
+			"r3Us": "Windows · macOS · Linux",
+			"r3Cloud": "모든 브라우저",
+			"r3Desktop": "특정 OS 전용인 경우 많음",
+			"r4Feature": "규칙 체인 & 정규식",
+			"r4Us": "7가지 규칙, 정규식, EXIF, JS",
+			"r4Cloud": "단순 텍스트 치환 위주",
+			"r4Desktop": "앱마다 다르며 설정이 복잡함",
+			"r5Feature": "미리보기 & 복구",
+			"r5Us": "실시간 diff, 충돌 감지 및 실행 취소",
+			"r5Cloud": "처리 후 ZIP 재다운로드 필요",
+			"r5Desktop": "앱에 따라 상이",
+			"r6Feature": "가격 및 라이선스",
+			"r6Us": "영구 무료 · 오픈소스",
+			"r6Cloud": "파일 수 제한 또는 유료 플랜",
+			"r6Desktop": "유료 라이선스인 경우 많음"
+		},
+		"faq6Q": "Mac, Windows, Linux에서 모두 파일 이름을 일괄 변경할 수 있나요?",
+		"faq6A": "네. 브라우저에서 바로 실행되므로 별도 설치 없이 macOS, Windows, Linux에서 사용할 수 있습니다. 데스크톱 Chrome과 Edge에서는 로컬 폴더를 직접 변경하며, Safari나 Firefox에서는 Bash 또는 PowerShell 스크립트를 내보낼 수 있습니다.",
+		"faq7Q": "정규식, EXIF 촬영 날짜 또는 음악 메타데이터로 이름을 바꿀 수 있나요?",
+		"faq7A": "네. 캡처 그룹을 지원하는 정규식, 일련번호, 대소문자 변환은 물론 사진 EXIF 날짜, 카메라 모델, 오디오 아티스트·트랙 태그까지 모두 파일을 업로드하지 않고 브라우저 로컬에서 추출해 활용할 수 있습니다.",
+		"faq8Q": "일괄 이름 변경 중 실수하면 어떻게 복구하나요?",
+		"faq8A": "실행 전 실시간 차이점 미리보기와 자동 충돌 감지로 변경 사항을 확인할 수 있습니다. 브라우저에서 직접 변경한 뒤에는 내장 실행 취소로 되돌리거나, 복원용 Bash 스크립트(.sh)를 미리 내보낼 수 있습니다."
 	},
 	"features": {
 		"heroTitle": "모든 기능,\n완전한 세부 정보",
@@ -147,8 +258,8 @@
 				"c4": "파일 이름의 시작 또는 끝에서 바꾸기",
 				"c5": "이름, 확장자 또는 전체 파일 이름에 작동"
 			},
-			"before": "IMG_20240315_vacation (1).jpg",
-			"after": "vacation_20240315.jpg",
+			"before": "IMG_20240315_vacation_01.jpg",
+			"after": "Photo_20240315_vacation_01.jpg",
 			"bestFor": "빠른 텍스트 정리 및 표준화"
 		},
 		"insert": {
@@ -205,7 +316,7 @@
 				"c4": "패턴 제거: 괄호, 후행 숫자, 특수 문자",
 				"c5": "날짜, ID, 메타데이터 추출 및 재구성"
 			},
-			"before": "2024-03-15 Trip to Paris [DRAFT].docx",
+			"before": "2024-03-15_Trip_to_Paris [DRAFT].docx",
 			"after": "Trip_to_Paris_2024-03-15.docx",
 			"bestFor": "패턴 매칭이 필요한 복잡한 변환"
 		},
@@ -221,7 +332,7 @@
 				"c6": "안전을 위한 샌드박스 실행"
 			},
 			"before": "DSC_0042.CR2",
-			"after": "2024-03-15_sunset_042.CR2",
+			"after": "2024-03-15_DSC_0042.CR2",
 			"bestFor": "고급 사용자를 위한 무제한한 유연성"
 		},
 		"removeCleanup": {
@@ -234,8 +345,8 @@
 				"c4": "다중 선택: 한 번에 정리 유형 결합",
 				"c5": "범위 제어: 이름, 확장자 또는 전체 파일 이름에 적용"
 			},
-			"before": "  [2024] report (final v3).pdf",
-			"after": "report.pdf",
+			"before": "[2024] report_final!!.pdf",
+			"after": "report_final.pdf",
 			"bestFor": "원치 않는 문자 및 파일 잡동 제거"
 		},
 		"preview": {
@@ -307,7 +418,7 @@
 			},
 			"scriptExport": {
 				"title": "스크립트 내보내기",
-				"desc": "전체 이름 변경 작업을 Bash, PowerShell 또는 CSV로 내보내세요. 모든 작업을 되돌리기 위한 실행 취소 스크립트를 생성하세요. CI/CD 파이프라인 또는 원격 서버에 완벽합니다."
+				"desc": "이름 변경 계획을 Bash(.sh), PowerShell(.ps1), JSON 또는 CSV로 내보내고, 작업을 되돌리는 Bash 실행 취소 스크립트(.sh)도 생성합니다. Firefox/Safari, CI/CD 또는 원격 서버에 적합합니다."
 			}
 		},
 		"privacy": {
@@ -348,7 +459,21 @@
 		"capabilities": "주요 기능",
 		"example": "예제",
 		"before": "이전",
-		"after": "이후"
+		"after": "이후",
+		"heroBadge": "전체 기능 및 규칙 명세",
+		"specRules": "7가지 조합 가능한 규칙",
+		"specTemplates": "11개 내장 템플릿",
+		"specVariables": "16가지 템플릿 변수",
+		"specLocal": "100% 브라우저 로컬 처리",
+		"browseGuides": "가이드 둘러보기",
+		"navLabel": "기능 카테고리",
+		"tryInApp": "워크스페이스에서 사용해 보기",
+		"variables": {
+			"title": "지원되는 템플릿 변수",
+			"desc": "텍스트 추가/삽입 및 자동 일련번호 템플릿에서 동적 플레이스홀더를 사용할 수 있습니다. EXIF 및 오디오 태그 변수는 메타데이터를 먼저 불러온 뒤 적용됩니다.",
+			"commonLabel": "파일·날짜·순번 변수",
+			"metadataLabel": "EXIF 및 오디오 메타데이터 변수"
+		}
 	},
 	"rename": {
 		"app": {
@@ -718,7 +843,8 @@
 			"delete": "프리셋 삭제",
 			"pin": "프리셋 고정",
 			"unpin": "고정 해제",
-			"shareHint": "이 링크를 복사하여 규칙을 공유하세요. 프리셋 텍스트는 포함되지만 선택한 파일은 포함되지 않습니다."
+			"shareHint": "이 링크를 복사하여 규칙을 공유하세요. 프리셋 텍스트는 포함되지만 선택한 파일은 포함되지 않습니다.",
+			"ruleCount": "규칙 {count}개"
 		},
 		"preview": {
 			"title": "미리보기",
@@ -935,7 +1061,7 @@
 		}
 	},
 	"about": {
-		"title": "프로젝트 소개",
+		"title": "Rename.Tools 소개",
 		"description": "브라우저에서 파일 이름 일괄 변경을 미리 보고 실행하는 오픈 소스 도구입니다.",
 		"techStack": "기술 스택",
 		"items": {
@@ -968,13 +1094,13 @@
 		"text": "로드 중..."
 	},
 	"footer": {
-		"tagline": "강력한 브라우저 기반 일괄 이름 변경 도구. 정규식, 규칙 체인, 실시간 미리보기 지원 — 모든 처리는 완전한 개인정보 보호로 로컬에서 수행됩니다.",
+		"tagline": "브라우저에서 바로 실행되는 무료 오픈소스 일괄 파일 이름 변경 도구. 정규식, 규칙 체인, 실시간 미리보기를 100% 로컬에서 안전하게 처리합니다.",
 		"privacyBadge": "로컬 파일 처리 · 파일 업로드 없음",
 		"legalTitle": "법률",
 		"resourcesTitle": "리소스",
 		"languagesTitle": "언어",
 		"features": "모든 기능",
-		"guides": "Guides",
+		"guides": "가이드",
 		"terms": "서비스 약관",
 		"privacyPolicy": "개인정보 보호정책",
 		"disclaimer": "면책 조항",
@@ -982,7 +1108,8 @@
 		"changelog": "변경 로그",
 		"allRightsReserved": "모든 권리 보유.",
 		"madeWith": "만든 도구",
-		"madeIn": "개발자들에 의해"
+		"madeIn": "개발자들에 의해",
+		"renamePdf": "PDF 이름 바꾸기"
 	},
 	"legal": {
 		"backToHome": "홈으로 돌아가기",
@@ -1058,6 +1185,8 @@
 		"media": "음악 및 영상 이름 가이드",
 		"regex": "정규식 가이드",
 		"sequence": "일련번호 가이드",
-		"english": "영어"
+		"english": "영어",
+		"prefixSuffix": "접두사·접미사 추가 가이드",
+		"spaces": "공백 및 구분자 바꾸기 가이드"
 	}
 }

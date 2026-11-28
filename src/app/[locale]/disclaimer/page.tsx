@@ -10,7 +10,11 @@ type Props = {
 
 export async function generateMetadata({ params }: Props) {
 	const { locale } = await params;
-	return generatePageMetadata({ locale, path: "/disclaimer", namespace: "metadata.disclaimer" });
+	return generatePageMetadata({
+		locale,
+		path: "/disclaimer",
+		namespace: "metadata.disclaimer",
+	});
 }
 
 export default async function DisclaimerPage({ params }: Props) {

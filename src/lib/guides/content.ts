@@ -76,18 +76,18 @@ const baseGuides: BaseGuide[] = [
 		],
 		content: {
 			en: {
-				title: "Bulk file renaming basics: import, preview, execute",
+				title: "How to Use Rename.Tools: Step-by-Step Local Rename Tutorial",
 				description:
-					"Learn the safest bulk rename workflow: add files, build a rule chain, inspect the preview, resolve conflicts, and execute locally.",
+					"Learn the safest Rename.Tools workflow: test in sample mode, build a rule chain, check live diffs, resolve conflicts, and rename locally or export scripts.",
 				intro:
-					"Bulk renaming works best when you treat it like a reviewable change: import a small set, add one rule at a time, and only execute after the preview is clean.",
+					"A reliable local rename tutorial starts like a code review: import a small test set, add one rule chain step at a time, and run the local rename only after the preview is clean.",
 				categoryLabel: "Getting started",
 				sections: [
 					{
 						title: "Start in Sample Test Mode",
 						body: [
-							"Sample Test Mode is the safest way to learn the interface because it does not ask for file permissions and cannot change anything on disk. You paste or generate filenames, then test the same rules you would use on real files.",
-							"Start with IMG_0421.jpg and IMG_0422.jpg, one per line, to reproduce the screenshots and the next rule chain. Later, add documents and video filenames to check how your rules affect different names.",
+							"Sample Test Mode is the safest way to practice a local rename workflow because it never asks for file permissions and cannot touch disk. Paste or generate filenames, then test the exact rule chain you plan to run on real folders.",
+							"Start with IMG_0421.jpg and IMG_0422.jpg, one per line, to reproduce this rename tutorial and its screenshots. Later, mix in documents and video names to test how your rule chain behaves on varied inputs.",
 						],
 						image: {
 							src: "/guides/screenshots/samples-en.png",
@@ -155,10 +155,10 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Execute directly or export a script",
+						title: "Execute a local rename or export a script",
 						body: [
-							"In Chromium browsers, Rename.Tools can directly rename files selected through the File System Access API. In Firefox or Safari, or when you want a reviewable command-line workflow, export a script instead.",
-							"Script export is also useful for teams: one person can build and review the rename plan in the browser, then run the generated Bash or PowerShell script in a controlled folder.",
+							"In Chromium browsers, Rename.Tools runs a direct local rename through the File System Access API. In Firefox or Safari, or whenever you want a reviewable terminal workflow, export a rename script instead.",
+							"Script export also helps teams share a local rename plan: one person builds and reviews the rule chain in the browser, then runs the generated Bash or PowerShell script in a controlled folder.",
 						],
 						steps: [
 							"For real files, start with a small folder or a copied test folder.",
@@ -185,9 +185,9 @@ const baseGuides: BaseGuide[] = [
 				],
 			},
 			zh: {
-				title: "批量重命名入门：导入、预览、执行",
+				title: "Rename.Tools 新手教程：安全导入、预览与本地执行",
 				description:
-					"学习 Rename.Tools 最稳妥的工作流：添加文件、构建规则链、检查预览、处理冲突，并在本地执行重命名。",
+					"掌握 Rename.Tools 的标准操作流程：示例模式试跑、串联规则链、核对实时预览、化解冲突并本地执行或导出脚本。",
 				intro:
 					"批量重命名最好像代码变更一样先审查：先导入少量文件，一次添加一条规则，预览确认无误后再执行。",
 				categoryLabel: "入门",
@@ -225,10 +225,10 @@ const baseGuides: BaseGuide[] = [
 								"固定日期模板生成 2026-05-22_001.jpg 和 2026-05-22_002.jpg。滚动规则面板可查看每条规则。",
 						},
 						steps: [
-							"保持作用域为“名称”。添加查找替换：查找 IMG_，替换为空。第一步预览应为 0421.jpg。",
-							"在查找替换后添加序号：数字，起始值 1，步长 1，补零 3 位，全局作用域。本例关闭“保留原始编号”和“编号前排序”。",
-							"将序号模板设为 2026-05-22_{n}。非空模板会替换整个名称，因此移除原编号 0421；“名称”作用域会保留 .jpg。",
-							"示例日期是固定文字，方便在任何日期复现。使用 {date}_{n} 可取当前 UTC 日期；加载照片元数据后，使用 {exif.date}_{n} 可取拍摄日期。",
+							"保持作用域为「名称」。添加「查找替换」：查找 IMG_，替换留空，此时预览变为 0421.jpg。",
+							"在查找替换后添加「序号」：数字，起始值 1，步长 1，补零位数 3，全局作用域；关闭「保留原有序号」和「编号前先排序」。",
+							"将序号模板设为 2026-05-22_{n}。非空模板会替换整个名称，因此原编号 0421 会被覆盖，「名称」作用域则完整保留 .jpg。",
+							"示例日期为固定文本，方便随时复现。使用 {date}_{n} 可取当前 UTC 日期；加载照片元数据后，使用 {exif.date}_{n} 可取实际拍摄日期。",
 							"依次导入 IMG_0421.jpg、IMG_0422.jpg，确认预览结果分别为 2026-05-22_001.jpg、2026-05-22_002.jpg。",
 						],
 						examples: [
@@ -304,19 +304,19 @@ const baseGuides: BaseGuide[] = [
 		relatedSlugs: ["batch-file-rename-basics", "sequence-file-numbering"],
 		content: {
 			en: {
-				title: "Batch Rename Photos by Date & Sequence",
+				title: "Rename Photos by EXIF Capture Date & Camera Metadata",
 				description:
-					"Rename camera photos with date prefixes and padded sequence numbers so albums stay sortable and easy to scan.",
+					"Organize camera and phone photos using real EXIF capture dates, event labels, and padded counters so albums sort chronologically everywhere.",
 				intro:
-					"Camera filenames are rarely meaningful. Choose a fixed event date or read each photo’s EXIF capture date, then add sequence numbers. The runnable example below uses a fixed date, not EXIF.",
+					"Camera filenames are rarely meaningful. To rename photos cleanly, choose a fixed event date or read each image’s EXIF capture date, then add padded sequence numbers. The runnable example below uses a fixed date, not EXIF.",
 				categoryLabel: "Photos",
 				sections: [
 					{
-						title: "Choose a stable photo naming pattern",
+						title: "Choose a stable pattern to rename photos",
 						body: [
-							"A good photo filename should still make sense after it leaves Rename.Tools. Put the date first, then a padded sequence number, then an optional place, client, event, or camera label.",
-							"Use four-digit years and two-digit months and days. That keeps alphabetical sorting aligned with time order in Finder, Explorer, cloud drives, NAS folders, and media backup tools.",
-							"Decide whether the name should describe when the photo was taken, where it belongs, or both. For personal albums, date plus location is usually enough. For client work, add the project or shoot name so exported files remain recognizable.",
+							"When you rename photos for long-term storage, every name should stay readable outside Rename.Tools. Put the capture date first, then a padded sequence number, then an optional place, client, event, or camera label.",
+							"Use four-digit years and two-digit months and days so your photo rename pattern keeps alphabetical sorting aligned with chronological order in Finder, Explorer, cloud drives, NAS folders, and backup tools.",
+							"Decide whether you want to rename photos by when they were shot, where they belong, or both. For personal albums, EXIF date plus location is usually enough; for client shoots, add the project name so exports stay recognizable.",
 						],
 						examples: [
 							{
@@ -330,11 +330,11 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Build the rule chain",
+						title: "Build the EXIF date photo rename rule chain",
 						body: [
 							"To enter a template below, click Add Text, paste the complete template including braces, then press Enter or Tab to apply it. It becomes draggable text and variable blocks; check the updated preview before continuing.",
-							"Use Find & Replace or Remove to strip camera prefixes when they do not carry useful meaning. Then use Sequence with padding so every file receives a predictable number.",
-							"For the fixed-date example, keep import order. The Sequence rule can also sort by filename or modified time before numbering. EXIF date is available in a naming template, but there is currently no EXIF-date sort option.",
+							"When you rename photos from cameras, use Find & Replace or Remove to strip generic prefixes like IMG_ or DSC_, or replace the whole name using Sequence with padding so every image receives a predictable number.",
+							"For the fixed-date example, keep import order. The Sequence rule can also sort by filename or modified time before numbering. EXIF date variables work inside any photo rename template, though EXIF-date sorting is not yet a separate sort option.",
 						],
 						image: {
 							src: "/guides/screenshots/photos-en.png",
@@ -352,21 +352,21 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "When EXIF metadata helps",
+						title: "When EXIF date metadata helps rename photos",
 						body: [
 							"Choose the date source deliberately: 2026-05-22 is text you enter; {exif.date} reads DateTimeOriginal, falling back to CreateDate; {date} is the current UTC date. File modified time is a separate property and may change when files are copied.",
-							"If EXIF is missing, the preview keeps {exif.date} literally. Separate those files and enter a known date or keep their existing names. Never silently replace an unknown capture date with today’s date.",
+							"If EXIF metadata is missing, the preview keeps {exif.date} literally. Separate those files and enter a known date or keep their existing names rather than substituting today’s date.",
 							"Renaming a RAW filename does not imply RAW metadata support. GPS variables produce coordinates, not city names; tokyo in this guide is a label you enter yourself.",
-							"If the photos include EXIF dates, load metadata and prefer EXIF date variables over today's date. This is useful when files were copied, downloaded, exported from a phone, or edited after they were taken.",
-							"EXIF is not guaranteed. Screenshots, social media exports, edited images, and some HEIC conversions may have missing or changed metadata. A known event label is a useful alternative when the capture date cannot be verified.",
-							"When EXIF dates differ from file modified times, trust the value that matches your organizing goal. For a vacation album, capture date is usually better. For a delivery folder, export date may be more useful.",
+							"Whenever camera images carry EXIF date tags, load metadata and rename photos with EXIF date variables instead of today's date—especially after copying, downloading, or exporting albums from a phone.",
+							"EXIF is not guaranteed. Screenshots, social media exports, edited images, and some HEIC conversions may lack capture date metadata, so a known event label works better when the original date cannot be verified.",
+							"When EXIF date tags differ from file modified times, pick whichever matches your album goal: capture date for travel memories, or export date for client delivery folders.",
 						],
 					},
 					{
-						title: "Quality check before renaming photos",
+						title: "Quality check before you rename photos",
 						body: [
-							"Before execution, scan the first few and last few preview rows. This catches sorting mistakes, especially when filenames include numbers with different lengths.",
-							"If the preview includes non-photo files, stop and filter the list. Mixing photos, documents, and videos in one sequence can create technically valid names that are not useful later.",
+							"Before executing a photo rename batch, scan the first few and last few preview rows to catch sorting mistakes, especially when camera filenames have numbers of different lengths.",
+							"If the preview includes non-photo files, stop and filter the list before you rename photos—mixing documents and videos into one photo sequence produces valid but confusing names.",
 						],
 						steps: [
 							"Confirm every target name begins with the intended date.",
@@ -405,8 +405,9 @@ const baseGuides: BaseGuide[] = [
 				],
 			},
 			zh: {
-				title: "按日期和序号整理照片",
-				description: "用日期前缀和补零序号重命名相机照片，让相册保持可排序、易浏览、易查找。",
+				title: "按 EXIF 拍摄日期批量重命名照片（相机与相册整理）",
+				description:
+					"用照片真实的 EXIF 拍摄日期、活动标签与补零序号整理相机和手机相册，让文件在任何设备中都能按时间顺序排列。",
 				intro:
 					"相机文件名往往不够直观。先选择固定活动日期或每张照片的 EXIF 拍摄日期，再添加序号。下方可运行示例使用固定日期，不读取 EXIF。",
 				categoryLabel: "照片整理",
@@ -442,12 +443,12 @@ const baseGuides: BaseGuide[] = [
 							caption: "固定日期与 tokyo 模板替换名称，并保留 .JPG、.HEIC 扩展名。",
 						},
 						steps: [
-							"按顺序导入 DSC_0007.JPG、IMG_1842.HEIC，保持作用域为“名称”。",
-							"添加序号：数字，起始 1，步长 1，补零 3 位，全局作用域；关闭排序和“保留原始编号”。",
-							"模板设为 2026-05-22_{n}_tokyo。模板会替换整个名称，不需要再单独删除相机前缀。",
-							"预览应为 2026-05-22_001_tokyo.JPG、2026-05-22_002_tokyo.HEIC。日期和 tokyo 是固定的示例文字。",
-							"实际按拍摄日期命名时，先加载图像元数据，再将模板改为 {exif.date}_{n}_tokyo。{date} 代表当前 UTC 日期，不是拍摄日期。",
-							"缺少 EXIF 时，预览会保留字面量 {exif.date}。请将这些文件分批处理并填写已知日期，不要执行含未解析占位符的结果。",
+							"按顺序导入 DSC_0007.JPG、IMG_1842.HEIC，保持作用域为「名称」。",
+							"添加「序号」：数字，起始值 1，步长 1，补零位数 3，全局作用域；关闭「编号前先排序」和「保留原有序号」。",
+							"模板设为 2026-05-22_{n}_tokyo。模板会直接替换整个名称，不需要再单独删除相机前缀。",
+							"预览应为 2026-05-22_001_tokyo.JPG、2026-05-22_002_tokyo.HEIC。这里的日期和 tokyo 是固定示例文本。",
+							"实际按拍摄日期命名时，先加载照片元数据，再将模板改为 {exif.date}_{n}_tokyo。{date} 代表当前 UTC 日期，而非拍摄日期。",
+							"缺少 EXIF 时，预览会原样保留 {exif.date}。请将这些文件分批处理并填写已知日期，不要执行含未解析占位符的结果。",
 						],
 					},
 					{
@@ -497,7 +498,7 @@ const baseGuides: BaseGuide[] = [
 							{
 								before: "Edits/final_export_3.jpg",
 								after: "Edits/client-a_2026-05-22_v03.jpg",
-								note: "使用独立预设：名称作用域；序号补零 2 位，开启保留原始编号，提取模式 (\\d+)，模板 client-a_2026-05-22_v{n}。Edits 文件夹不变。",
+								note: "使用独立预设：名称作用域；序号补零 2 位，开启「保留原有序号」，提取模式 (\\d+)，模板 client-a_2026-05-22_v{n}。Edits 文件夹路径不变。",
 							},
 						],
 					},
@@ -514,19 +515,19 @@ const baseGuides: BaseGuide[] = [
 		relatedSlugs: ["batch-file-rename-basics", "sequence-file-numbering"],
 		content: {
 			en: {
-				title: "Bulk Rename Files with Regex: Examples & Patterns",
+				title: "Regex File Renamer Guide: Capture Groups & Pattern Examples",
 				description:
-					"Learn practical regex bulk rename patterns for removing clutter, rearranging dates, and extracting useful filename parts.",
+					"Practical JavaScript regex patterns with capture groups ($1, $2) and flags for stripping brackets, reordering dates, and restructuring complex filenames.",
 				intro:
-					"Regex is the most powerful rename rule when filenames share a pattern. Use it when simple find and replace cannot describe the change precisely.",
+					"A regex file renamer gives you surgical control when filenames share a repeating structure. Use regex rename rules whenever simple find and replace cannot express the transformation precisely.",
 				categoryLabel: "Patterns",
 				sections: [
 					{
-						title: "Start with one clear pattern",
+						title: "Start with one clear regex rename pattern",
 						body: [
-							"Regex works best when filenames are consistent. Match only the part you intend to change, and keep the replacement readable. A narrow pattern is easier to review than a clever pattern that tries to solve every filename at once.",
-							"Use capture groups when you need to keep useful parts and rearrange them in a new order. In Rename.Tools, the replacement can use $1, $2, and later groups to put captured pieces back into the new name.",
-							"Before writing the regex, describe the filename in plain language: where is the date, where is the title, where is the episode code, and which parts should be deleted. That description often becomes the pattern.",
+							"Regex rename rules work best when filenames follow a consistent structure. Match only the part you intend to change and keep the replacement readable—a narrow regex pattern is far easier to review than one trying to solve every filename at once.",
+							"Use capture groups in your regex file renamer rule to keep useful pieces and rearrange them in a new order. In Rename.Tools, replacements reference $1, $2, and later capture groups to rebuild each filename cleanly.",
+							"Before writing a regex rename pattern, describe the filename in plain language: where is the date, where is the title, where is the episode code, and which parts should be deleted. That outline directly translates into capture groups.",
 						],
 						examples: [
 							{
@@ -542,10 +543,10 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Useful regex rename patterns",
+						title: "Useful regex rename patterns & capture groups",
 						body: [
-							"These patterns are good starting points. Preview them on a small file set before applying them to a folder with thousands of files. If one pattern feels fragile, split the workflow into a regex rule plus a simple Find & Replace cleanup rule.",
-							"Keep the Flags field intentional. Use i for case-insensitive matching, g when you want every occurrence replaced, and avoid m unless you are working with multi-line text pasted into filenames.",
+							"These regex rename patterns are practical starting points for any regex file renamer workflow. Preview them on a small set before applying them to thousands of files, and split fragile rules into a regex rule plus a simple Find & Replace step.",
+							"Keep regex flags intentional: use i for case-insensitive matching, g when you want every match replaced, and avoid m unless you are handling multi-line text.",
 						],
 						image: {
 							src: "/guides/screenshots/regex-en.png",
@@ -563,18 +564,18 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Keep regex safe",
+						title: "Keep regex rename rules safe",
 						body: [
-							"Avoid overly broad patterns like .* unless you really mean to replace everything. If a replacement produces empty names, duplicate names, or removes more text than expected, stop and narrow the match.",
-							"When the regex rule is hard to reason about, split the workflow into two or three simpler rules. The preview will be easier to audit, and future you will understand the preset more quickly.",
-							"Regex does not need to be the first rule. Often the clearest workflow is to clean obvious text with Find & Replace, use regex for the structural transformation, then apply Case/Style or Sequence as the final polish.",
+							"Avoid overly broad regex rename patterns like .* unless you truly mean to replace everything. If a replacement produces empty names, duplicate names, or deletes too much text, stop and narrow the match.",
+							"When a regex file renamer rule feels hard to reason about, split the job into two or three simpler steps so the live preview stays easy to audit and reuse.",
+							"Regex rename does not need to come first: often the clearest chain cleans obvious text with Find & Replace, uses capture groups for the structural move, and finishes with Case/Style or Sequence.",
 						],
 					},
 					{
-						title: "Debug a pattern with the preview",
+						title: "Debug regex capture groups with the live preview",
 						body: [
-							"When a regex does not work, do not immediately make it more complex. First check whether the pattern is matching the right text at all. A good debugging trick is to replace with a visible marker such as MATCH_$1 so you can see what was captured.",
-							"Then restore the real replacement once the captured groups are correct. This workflow is slower for one filename, but much faster for a folder with hundreds of files.",
+							"When a regex rename rule does not match as expected, do not make it more complex right away. Replace with a visible marker like MATCH_$1 first so the regex file renamer preview shows exactly what each capture group matched.",
+							"Restore the real replacement once the capture groups look right. Testing with markers takes seconds on a few sample names and prevents errors across hundreds of files.",
 						],
 						steps: [
 							"Test the regex on three to five representative filenames first.",
@@ -614,9 +615,9 @@ const baseGuides: BaseGuide[] = [
 				],
 			},
 			zh: {
-				title: "用正则表达式批量重命名",
+				title: "正则表达式批量重命名文件名：捕获组与常用规则示例",
 				description:
-					"学习实用的正则重命名模式，用于清理杂乱字符、重排日期、提取文件名中的关键信息。",
+					"实用 JavaScript 正则重命名模式与捕获组 ($1, $2) 示例：清除括号备注、调整日期顺序、提取关键片段并重构复杂文件名。",
 				intro:
 					"当文件名具有共同模式时，正则是最强大的重命名规则。简单查找替换无法精确描述变更时，就适合使用正则。",
 				categoryLabel: "模式规则",
@@ -653,12 +654,12 @@ const baseGuides: BaseGuide[] = [
 							caption: "日期捕获组加空格清理，生成 invoice_client-a_2026-05-22.pdf。",
 						},
 						steps: [
-							"保持作用域为“名称”。添加正则替换，模式两侧不加 /。以下配方分别使用，不是依次叠加的规则链。",
-							"移除方括号备注：模式 \\s*\\[[^\\]]+\\]，替换为空，标志 g。",
-							"把开头日期移到末尾：模式 ^(\\d{4}-\\d{2}-\\d{2})\\s+(.+)$，替换为 $2_$1，标志留空。如需全部使用下划线，再用查找替换处理空格。",
+							"保持作用域为「名称」。添加「正则替换」，模式两侧不要加 /。以下各条规则分别独立使用，无需叠加。",
+							"移除方括号备注：模式 \\s*\\[[^\\]]+\\]，替换留空，标志 g。",
+							"把开头日期移到末尾：模式 ^(\\d{4}-\\d{2}-\\d{2})\\s+(.+)$，替换为 $2_$1，标志留空。如需全部使用下划线，再加一条「查找替换」处理空格。",
 							"统一剧集大小写：模式 s(\\d+)e(\\d+)，替换为 S$1E$2，标志 gi。",
-							"压缩重复空白：模式 \\s+，替换为一个真实空格，标志 g。",
-							"预览匹配及不匹配的文件名，再将规则用于真实文件夹。",
+							"合并连续空白：模式 \\s+，替换为一个普通空格，标志 g。",
+							"先用匹配和不匹配的文件名一起预览，确认无误后再应用到真实文件夹。",
 						],
 					},
 					{
@@ -706,7 +707,7 @@ const baseGuides: BaseGuide[] = [
 							{
 								before: "My Vacation Photos.jpg",
 								after: "my-vacation-photos.jpg",
-								note: "这是大小写/风格转换任务，不需要正则。",
+								note: "这是「大小写/样式」转换任务，不需要写正则。",
 							},
 						],
 					},
@@ -723,20 +724,20 @@ const baseGuides: BaseGuide[] = [
 		relatedSlugs: ["organize-photos-by-date-sequence", "batch-file-rename-basics"],
 		content: {
 			en: {
-				title: "Create stable filenames with sequence numbering",
+				title: "Add Sequential Numbers & Zero Padding to Filenames (001, 002)",
 				description:
-					"Use padded sequence numbers, sorting, and per-folder numbering to create filenames that stay organized everywhere.",
+					"Create sortable numbered filenames with zero padding, natural sorting, per-folder counters, and original number preservation.",
 				intro:
-					"Sequence numbers are simple, but the setup matters. Padding, sort order, and scope determine whether names stay stable after export, upload, or archive.",
+					"Sequential numbering looks simple, yet zero padding, sort order, and scope decide whether your numbered filenames stay properly ordered after export, upload, or archiving.",
 				categoryLabel: "Numbering",
 				sections: [
 					{
-						title: "Use padding for reliable sorting",
+						title: "Use zero padding for sortable numbered filenames",
 						body: [
 							"To enter a template below, click Add Text, paste the complete template including braces, then press Enter or Tab to apply it. It becomes draggable text and variable blocks; check the updated preview before continuing.",
-							"Without padding, file managers may sort 10 before 2. Padding fixes that by making every number the same width, so alphabetical sorting matches numeric order.",
-							"Use 2 digits for small albums, 3 digits for hundreds of files, and 4 digits when the folder may grow over time. Choosing one extra digit is usually harmless; choosing too few can create a messy rename later.",
-							"Padding is especially important when files will be uploaded to cloud drives, shared with clients, imported into editing software, or archived in systems that use simple alphabetical ordering.",
+							"Without zero padding, many file managers sort 10 before 2. Zero padding gives every counter in your sequential numbering the same digit width so alphabetical sorting matches true numeric order.",
+							"Choose 2-digit zero padding for small folders, 3 digits (001, 002) for hundreds of files, and 4 digits for archives that keep growing. One extra digit rarely hurts; too few forces another file numbering pass later.",
+							"Consistent zero padding matters most when numbered filenames are uploaded to cloud drives, delivered to clients, imported into video editors, or stored on systems that sort alphabetically.",
 						],
 						image: {
 							src: "/guides/screenshots/sequence-en.png",
@@ -752,10 +753,10 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Choose the right sequence scope",
+						title: "Choose the right file numbering scope",
 						body: [
-							"Global numbering is best when the full batch should be one ordered set. Per-folder numbering is better for albums, chapters, exports, or client folders that should each start at 001.",
-							"Per-extension and per-category scopes are useful when one folder contains different file types. For example, screenshots and videos can each get their own numbering without being mixed into the same sequence.",
+							"Global sequential numbering treats the entire batch as one ordered list. Per-folder file numbering resets each album, chapter, or client folder cleanly back to 001.",
+							"Per-extension and per-category scopes keep mixed folders clean—images, videos, and documents each receive independent numbered filenames instead of sharing one counter.",
 						],
 						steps: [
 							"Use global scope for one album or one export batch.",
@@ -766,10 +767,10 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Combine sequences with templates",
+						title: "Combine sequential numbering with naming templates",
 						body: [
-							"A sequence rule can do more than add a number. Combine {n}, {name}, dates, folder names, or metadata variables to create names that are structured but still readable.",
-							"Templates are strongest when the stable sorting part comes first. A pattern like {date}_{n}_{name} sorts by date first, then by sequence. A pattern like {name}_{n}_{date} may be more readable, but it will group by original name instead.",
+							"File numbering can do more than append digits: combine {n}, {name}, dates, folder names, or metadata variables to generate structured, readable numbered filenames.",
+							"Templates sort cleanest when the stable key comes first. A pattern like {date}_{n}_{name} sorts by date and sequential numbering first, whereas {name}_{n}_{date} groups by the original name.",
 						],
 						examples: [
 							{
@@ -780,10 +781,10 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Preserve numbers when the original order matters",
+						title: "Preserve existing numbers with zero padding",
 						body: [
-							"Some files already contain useful numbers: scanned pages, exported frames, chapter files, or camera burst shots. In those cases, you may not want to generate a new sequence from import order.",
-							"Use Preserve original numbers when the number inside the filename is already the source of truth. Rename.Tools can extract that number, pad it consistently, and keep the relationship between old and new names clear.",
+							"Scanned pages, exported frames, chapters, and burst photos already contain meaningful numbers. In those cases, overwrite-style sequential numbering from import order can break the original sequence.",
+							"Turn on Preserve original numbers when existing digits are the source of truth: Rename.Tools extracts each number and applies uniform zero padding so your numbered filenames stay traceable.",
 						],
 						steps: [
 							"Enable Preserve original numbers in the Sequence rule.",
@@ -801,10 +802,10 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Decide the order before you number",
+						title: "Choose sort order before sequential numbering",
 						body: [
-							"Sequence numbering is only as good as the order behind it. Import order can be convenient, but it is not always stable across browsers, folders, or operating systems.",
-							"For predictable results, choose the sort order intentionally before numbering. Name sorting works well for camera files, modified time can work for documents, and extension sorting is useful when you are numbering each file type separately.",
+							"File numbering is only as reliable as the sort order behind it. Raw import order varies across browsers, folders, and operating systems.",
+							"Set the sort order deliberately before sequential numbering: natural name sorting fits camera sets, modified time fits sequential document exports, and extension sorting helps when numbering each type separately.",
 						],
 						steps: [
 							"Use Sort before numbering when imported order is not meaningful.",
@@ -823,8 +824,9 @@ const baseGuides: BaseGuide[] = [
 				],
 			},
 			zh: {
-				title: "用序号规则生成稳定文件名",
-				description: "使用补零序号、排序和按文件夹编号，生成在任何地方都能保持有序的文件名。",
+				title: "文件名批量加序号与补零编号（001、002 自然排序）",
+				description:
+					"通过补零位数、自然排序、按文件夹独立编号和保留原有序号，生成跨平台都不会乱序的稳定编号文件名。",
 				intro:
 					"序号看似简单，但设置很关键。补零、排序和作用域会决定文件导出、上传或归档后是否依然稳定。",
 				categoryLabel: "序号编号",
@@ -846,7 +848,7 @@ const baseGuides: BaseGuide[] = [
 							{
 								before: "photo 1.jpg, photo 2.jpg, photo 10.jpg",
 								after: "001_photo.jpg, 002_photo.jpg, 010_photo.jpg",
-								note: "名称作用域；序号补零 3 位，开启保留原始编号，模式 (\\d+)，模板 {n}_photo。这里保留原编号 10，而不是给第三个文件重新编号。",
+								note: "名称作用域；序号补零 3 位，开启「保留原有序号」，提取模式 (\\d+)，模板 {n}_photo。这样会保留原编号 10，而不是把第三个文件重编为 003。",
 							},
 						],
 					},
@@ -874,7 +876,7 @@ const baseGuides: BaseGuide[] = [
 							{
 								before: "scan.jpg",
 								after: "archive_2026_001_scan.jpg",
-								note: "名称作用域；数字序号，起始 1，步长 1，补零 3 位，模板 archive_2026_{n}_{name}，关闭保留原始编号。",
+								note: "名称作用域；数字序号，起始值 1，步长 1，补零 3 位，模板 archive_2026_{n}_{name}，关闭「保留原有序号」。",
 							},
 						],
 					},
@@ -882,14 +884,14 @@ const baseGuides: BaseGuide[] = [
 						title: "原始编号有意义时不要重排",
 						body: [
 							"有些文件本来就带有重要编号：扫描页、导出帧、章节文件或连拍照片。这种情况下，不一定要按导入顺序重新生成序号。",
-							"当文件名里的数字就是顺序来源时，可以使用“保留原始编号”。Rename.Tools 会提取原编号，统一补零，并保持新旧文件名之间的关系清晰。",
+							"当文件名里的数字本身就是顺序依据时，请开启「保留原有序号」。Rename.Tools 会提取原编号并统一补零，让新旧文件名一一对应。",
 						],
 						steps: [
-							"在序号规则中开启“保留原始编号”。",
-							"简单文件名可以保留提取模式 (\\d+)。",
-							"如果文件名里有多个数字，使用更具体的模式，例如 page-(\\d+)。",
-							"下例补零设为 3 位，模板设为 page_{n}_scan，作用域保持为“名称”。",
-							"预览提取失败的文件；它们会回退到普通序号逻辑。",
+							"在序号规则中开启「保留原有序号」。",
+							"文件名里只有一个数字时，保留默认提取模式 (\\d+) 即可。",
+							"如果文件名包含多个数字，请写更具体的提取模式，例如 page-(\\d+)。",
+							"下例将补零设为 3 位、模板设为 page_{n}_scan，作用域保持为「名称」。",
+							"预览未能提取到数字的文件；它们会自动回退到普通递增序号。",
 						],
 						examples: [
 							{
@@ -906,16 +908,16 @@ const baseGuides: BaseGuide[] = [
 							"为了结果可预测，编号前应明确选择排序方式。相机文件通常适合按名称排序，文档批次可以按修改时间排序，按扩展名排序则适合不同文件类型分别编号。",
 						],
 						steps: [
-							"当导入顺序没有意义时，开启“编号前排序”。",
-							"相机类文件名通常选择按文件名排序。",
-							"按创建或导出顺序整理文档时，可选择修改时间。",
-							"检查预览中的第一个和最后一个编号，确认顺序正确。",
+							"当导入顺序不可靠时，开启「编号前先排序」。",
+							"相机类文件名通常适合按文件名排序。",
+							"按创建或导出顺序整理文档时，可按修改时间排序。",
+							"核对预览中的首尾编号，确认顺序符合预期。",
 						],
 						examples: [
 							{
 								before: "scan10.jpg, scan2.jpg, scan1.jpg",
 								after: "003_scan10.jpg, 002_scan2.jpg, 001_scan1.jpg",
-								note: "名称作用域；起始 1，步长 1，补零 3 位，模板 {n}_{name}，关闭保留原始编号；开启编号前排序，选择文件名、升序、自然排序。结果按原输入顺序列出，scan10 得到 003，而不是 010。",
+								note: "名称作用域；起始值 1，步长 1，补零 3 位，模板 {n}_{name}，关闭「保留原有序号」；开启「编号前先排序」，选择文件名、升序、自然排序。列表仍按原输入顺序显示，scan10 排在第 3 位因此得到 003。",
 							},
 						],
 					},
@@ -932,19 +934,19 @@ const baseGuides: BaseGuide[] = [
 		relatedSlugs: ["regex-batch-rename", "sequence-file-numbering"],
 		content: {
 			en: {
-				title: "Organize music libraries and video episode filenames",
+				title: "Rename TV Episodes (S01E01) & MP3 Music Files by Audio Tags",
 				description:
-					"Clean up music files and video episodes with metadata variables, sequence rules, regex patterns, and TMDb-assisted matching.",
+					"Format music libraries with audio metadata tags (artist, track, title) and standardize TV show episodes for media servers using regex or TMDb.",
 				intro:
-					"Media files often arrive with noisy release names. Rename.Tools can turn them into predictable names for players, media servers, and shared folders.",
+					"Downloaded music files and TV episodes often carry messy release tags. Use audio tags, regex, or TMDb matching to rename TV episodes and organize MP3/FLAC libraries cleanly for players and media servers.",
 				categoryLabel: "Media",
 				sections: [
 					{
-						title: "Music library naming",
+						title: "Rename MP3 and FLAC music files by audio tags",
 						body: [
-							"For albums, filenames should preserve track order and remain readable outside the music player. If tags are available, load metadata and use artist, title, album, or track variables.",
-							"A practical music pattern is track number first, then artist, then title. It sorts correctly in folders and still makes sense when files are copied to a USB drive, phone, DJ library, or media server.",
-							"If your files do not have reliable tags, start with the existing filename and use Sequence for track order. You can still clean separators and casing without depending on metadata.",
+							"Well-named music files preserve album track order and stay readable outside any player. When your MP3 or FLAC files have clean audio tags, load metadata and build names from artist, title, album, and track variables.",
+							"A dependable pattern for music files puts track number first, followed by artist and song title—keeping albums sorted properly on USB drives, phones, DJ folders, and media servers.",
+							"If your music files lack reliable audio tags, keep the existing name and pair Sequence numbering with separator and case cleanup instead of relying on metadata.",
 						],
 						steps: [
 							"Import one album at a time when track order matters.",
@@ -968,11 +970,11 @@ const baseGuides: BaseGuide[] = [
 						],
 					},
 					{
-						title: "Video and episode cleanup",
+						title: "Rename TV episodes (S01E01) for Plex & Jellyfin",
 						body: [
-							"Video files often include dots, quality tags, release group names, and inconsistent episode casing. Use regex to extract the show and episode code, then clean separators with find and replace.",
-							"When you have a TMDb API key, use the media scraper to match episodes and bring in better titles before generating final names. If you do not want to use TMDb, you can still standardize S01E03-style filenames with regex alone.",
-							"For media servers, consistency matters more than clever wording. Choose one pattern for a library and reuse it across seasons.",
+							"TV episodes often arrive with dots, resolution tags, release groups, and inconsistent casing. Use regex to extract the show title and S01E03 episode code, then clean dots with Find & Replace.",
+							"With a TMDb API key, you can match TV episodes and pull official episode titles automatically; without TMDb, a regex chain alone still lets you rename TV episodes into clean S01E01 filenames.",
+							"Media servers like Plex, Emby, and Jellyfin value consistency above all: pick one pattern to rename TV episodes and reuse it across every season.",
 						],
 						image: {
 							src: "/guides/screenshots/media-en.png",
@@ -982,9 +984,9 @@ const baseGuides: BaseGuide[] = [
 						},
 						steps: [
 							"Keep Scope on Name. Add Regex Replace: ^(.+)\\.s(\\d+)e(\\d+).*$, replacement $1 S$2E$3, flags i.",
-							"Add Find & Replace: find a literal dot, replace with a space, Match all on. The .mkv extension is unchanged because Scope is Name.",
+							"Add Find & Replace: find a literal dot, replace with a space, Replace all on. The .mkv extension is unchanged because Scope is Name.",
 							"Add Case/Style: Title Case, style None. This makes the show name readable while preserving S01E03.",
-							"This recipe expects a dot before the episode code. Files with different separators need their own pattern; preview unmatched files.",
+							"This rule chain expects a dot before the episode code. Files with different separators need their own pattern; preview unmatched files.",
 							"Preview the full season before executing.",
 						],
 						examples: [
@@ -998,15 +1000,15 @@ const baseGuides: BaseGuide[] = [
 						title: "Keep media server compatibility",
 						body: [
 							"Use consistent separators and avoid changing extensions unless you are intentionally converting files elsewhere. Rename.Tools changes names, not media formats.",
-							"For shared libraries, prefer predictable patterns over clever names. A boring format that sorts correctly is easier to maintain and easier for other tools to parse.",
+							"For shared libraries, prefer predictable patterns over clever wording. A consistent format that sorts cleanly is easier to maintain and easier for media servers to parse.",
 							"Before renaming a large library, test one album or one season. Media libraries often contain edge cases: bonus tracks, specials, trailers, commentary files, subtitles, and multi-part episodes.",
 						],
 					},
 					{
-						title: "Handle subtitles and extras separately",
+						title: "Handle TV episode subtitles and extras separately",
 						body: [
-							"Subtitle files need to keep the same base name as the video file so players can auto-detect them. Do not run a video-only cleanup on .srt or .ass files unless the resulting base names still match.",
-							"Extras such as trailers, interviews, samples, and behind-the-scenes clips should usually be filtered into a separate batch. They often do not follow the same S01E03 pattern as episodes.",
+							"Subtitle files (.srt, .ass) must keep the exact base name as their matching TV episodes so players auto-load them. Only run matching rename rules on subtitles when the output base names stay aligned.",
+							"Extras such as trailers, interviews, and behind-the-scenes clips rarely follow S01E03 episode numbering, so filter them into a separate batch before you rename TV episodes.",
 						],
 						steps: [
 							"Filter video files and subtitle files separately when their naming rules differ.",
@@ -1025,9 +1027,9 @@ const baseGuides: BaseGuide[] = [
 				],
 			},
 			zh: {
-				title: "整理音乐库与剧集文件名",
+				title: "影视剧集（S01E01）与音乐文件（MP3 标签）批量命名指南",
 				description:
-					"用元数据变量、序号规则、正则模式和 TMDb 辅助匹配，清理音乐文件和视频剧集文件名。",
+					"利用音频标签变量（歌手、曲目、标题）、正则表达式与 TMDb 刮削，批量规范音乐库和 Plex/Emby 剧集文件名。",
 				intro:
 					"媒体文件常常带着杂乱的发布信息。Rename.Tools 可以把它们整理成适合播放器、媒体服务器和共享文件夹的稳定名称。",
 				categoryLabel: "媒体整理",
@@ -1063,22 +1065,22 @@ const baseGuides: BaseGuide[] = [
 					{
 						title: "视频与剧集清理",
 						body: [
-							"视频文件常包含点号、清晰度标签、发布组名称和不统一的集数大小写。可以用正则提取剧名和集数代码，再用查找替换清理分隔符。",
-							"如果你有 TMDb API Key，可以使用媒体刮削功能匹配剧集，并在生成最终名称前引入更准确的标题。如果不想使用 TMDb，也可以只用正则统一 S01E03 这类剧集格式。",
-							"对媒体服务器来说，一致性比聪明的命名更重要。给一个媒体库选择一种格式，并跨季复用。",
+							"视频文件常包含点号、清晰度标签、发布组名称和不统一的集数大小写。可以先用正则提取剧名和集数编号，再用查找替换把点号换成空格。",
+							"如果你配置了 TMDb API Key，可以用影视刮削功能匹配剧集并自动补全官方单集标题；不想使用 TMDb 时，单靠正则也能把 S01E03 这类剧集名整理得整整齐齐。",
+							"对媒体服务器而言，规范统一比花哨的命名更重要。选定一套格式后，跨季、跨剧集保持一致即可。",
 						],
 						image: {
 							src: "/guides/screenshots/media-zh.png",
-							alt: "正则、分隔符清理和标题式大小写生成 Show Name S01E03.mkv。滚动规则面板可查看全部三条规则。",
+							alt: "依次通过正则替换、点号转空格和首字母大写，生成 Show Name S01E03.mkv。滚动规则面板可查看全部三条规则。",
 							caption:
-								"正则、分隔符清理和标题式大小写生成 Show Name S01E03.mkv。滚动规则面板可查看全部三条规则。",
+								"依次通过正则替换、点号转空格和首字母大写，生成 Show Name S01E03.mkv。滚动规则面板可查看全部三条规则。",
 						},
 						steps: [
-							"保持作用域为“名称”。添加正则替换：模式 ^(.+)\\.s(\\d+)e(\\d+).*$，替换为 $1 S$2E$3，标志 i。",
-							"添加查找替换：查找一个点号，替换为一个空格，开启全部匹配。“名称”作用域会保留 .mkv 扩展名。",
-							"添加大小写/风格：标题式，风格选无。这样规范剧名并保留 S01E03。",
-							"该配方要求剧集编号前是点号；其他分隔符需要调整模式，请检查未匹配的文件。",
-							"执行前预览整季文件。",
+							"保持作用域为「名称」。添加「正则替换」：模式 ^(.+)\\.s(\\d+)e(\\d+).*$，替换为 $1 S$2E$3，标志 i。",
+							"添加「查找替换」：查找 .（英文点号），替换为一个空格，勾选「全部替换」。「名称」作用域会完整保留 .mkv 扩展名。",
+							"添加「大小写/样式」：模式选「首字母大写」，样式转换选「无」，既让剧名更整齐，又保留 S01E03。",
+							"这组规则默认集数编号前是点号；若原文件名使用其他分隔符，请相应调整正则并检查未匹配的文件。",
+							"正式执行前先完整预览整季文件。",
 						],
 						examples: [
 							{
@@ -1090,28 +1092,28 @@ const baseGuides: BaseGuide[] = [
 					{
 						title: "保持媒体服务器兼容",
 						body: [
-							"使用统一分隔符，除非你在其他工具里真正转换了格式，否则不要修改扩展名。Rename.Tools 只改文件名，不转换媒体格式。",
-							"共享媒体库更适合可预测的格式，而不是过于聪明的命名。能正确排序、容易被其他工具解析的普通格式，更适合长期维护。",
-							"大规模重命名前，先测试一个专辑或一季。媒体库经常有特殊情况：bonus track、特别篇、预告片、花絮、字幕、多段剧集等。",
+							"保持分隔符一致，不要随意改动扩展名——Rename.Tools 只修改文件名，不会转换媒体编码格式。",
+							"共享媒体库更看重稳定、可预测的命名规范，而不是花哨的写法。能正确排序、容易被播放器与媒体服务器解析的格式，长期维护最省心。",
+							"大规模整理前，先拿一张专辑或一季剧集试跑。媒体库中常见附赠曲目（Bonus Track）、特别篇、预告片、花絮、外挂字幕和多段剧集等特殊文件，提前预览最稳妥。",
 						],
 					},
 					{
 						title: "字幕和花絮要分开处理",
 						body: [
-							"字幕文件需要和视频文件保持相同基础名称，播放器才能自动识别。不要把只适合视频的清理规则直接套到 .srt 或 .ass 文件上，除非结果仍然和视频名称匹配。",
-							"预告片、访谈、sample、幕后花絮等 extras 通常不符合 S01E03 规则，建议筛选成单独批次处理。",
+							"外挂字幕必须与视频保持相同的基础名称，播放器才能自动挂载。不要把只针对视频的规则直接套用到 .srt 或 .ass 文件上，除非改完后名称仍与视频严格一致。",
+							"预告片、访谈、样片与幕后花絮等附赠视频通常不符合 S01E03 规则，建议筛选出来单独分批处理。",
 						],
 						steps: [
 							"视频和字幕规则不同时，分别筛选处理。",
 							"重命名剧集后，检查字幕基础名称是否仍和视频一致。",
-							"花絮文件可以放入单独文件夹，或添加 extras、trailer 等清晰后缀。",
-							"处理混合媒体文件夹前，先导出方案审查。",
+							"花絮文件可放入单独文件夹，或加上 extras、trailer 等清晰后缀。",
+							"处理混合媒体文件夹前，先导出方案核对。",
 						],
 						examples: [
 							{
 								before: "show.name.s01e03.1080p.en.srt",
 								after: "Show Name S01E03.en.srt",
-								note: "字幕使用独立规则链：名称作用域；正则 ^(.+)\\.s(\\d+)e(\\d+).*\\.([a-z]{2})$，替换为 $1 S$2E$3，标志 i；点号替换为空格；标题式；最后为这批英文字幕在末尾插入 .en。",
+								note: "字幕使用独立规则链：名称作用域；正则 ^(.+)\\.s(\\d+)e(\\d+).*\\.([a-z]{2})$，替换为 $1 S$2E$3，标志 i；点号替换为空格；首字母大写；最后在末尾插入 .en。",
 							},
 						],
 					},

@@ -1,18 +1,18 @@
 {
 	"metadata": {
-		"title": "Rename.Tools - Renombrador de Archivos por Lotes Gratis | Sin Subida, Privacidad Primero, Procesamiento Local",
+		"title": "Renombrar archivos por lotes, 100% local — Rename.Tools",
 		"description": "Renombra archivos por lotes con expresiones regulares, secuencias y vista previa. Gratis, en tu navegador y sin subir archivos.",
 		"app": {
-			"title": "Rename.Tools | Renombrador de Archivos por Lotes en Línea - Gratis, Rápido, Privado",
-			"description": "Renombre miles de archivos al instante en su navegador con regex, secuencias y cadenas de reglas. Vista previa en tiempo real, soporte para deshacer/rehacer, extracción de metadatos. 100% procesamiento local - los archivos nunca salen de su dispositivo. Gratis para siempre."
+			"title": "Panel de trabajo — Rename.Tools",
+			"description": "Panel en el navegador para previsualizar y ejecutar renombrados locales por lotes con cadenas de reglas, deshacer/rehacer y exportación de scripts."
 		},
 		"about": {
 			"title": "Acerca de - Rename.Tools",
 			"description": "Una herramienta de código abierto para previsualizar y aplicar cambios de nombre por lotes en tu navegador."
 		},
 		"features": {
-			"title": "Características - Rename.Tools",
-			"description": "Explore todas las características: patrones regex, secuencias, conversión de mayúsculas/minúsculas, JavaScript personalizado, extracción de metadatos y más."
+			"title": "Funciones y referencia de reglas — Rename.Tools",
+			"description": "Referencia completa de Rename.Tools: 7 tipos de reglas, 16 variables dinámicas, vista previa en vivo, corrección de conflictos, metadatos EXIF/audio, TMDb y exportación a Bash/PowerShell/JSON/CSV."
 		},
 		"privacy": {
 			"title": "Política de Privacidad - Rename.Tools",
@@ -25,19 +25,28 @@
 		"disclaimer": {
 			"title": "Descargo de Responsabilidad - Rename.Tools",
 			"description": "Información importante de descargo de responsabilidad y responsabilidad para usuarios de Rename.Tools."
+		},
+		"guides": {
+			"title": "Guías para renombrar archivos | Rename.Tools",
+			"description": "Guías prácticas de renombrado por lotes: regex, numeración, fotos, música, vídeos, prefijos y espacios."
 		}
 	},
 	"header": {
 		"home": "Inicio",
 		"app": "App",
 		"features": "Características",
-		"guides": "Guides",
+		"guides": "Guías",
 		"about": "Acerca de",
 		"theme": "Cambiar tema",
-		"language": "Idioma"
+		"language": "Idioma",
+		"openApp": "Abrir app",
+		"menu": "Menú de navegación",
+		"themeLight": "Claro",
+		"themeDark": "Oscuro",
+		"themeSystem": "Sistema"
 	},
 	"home": {
-		"heroTitle": "Renombre miles de archivos.\nDirectamente en su navegador.",
+		"heroTitle": "Renombra miles de archivos.\nDirectamente en tu navegador.",
 		"heroFeature1": "7 Tipos de Reglas",
 		"heroFeature2": "Vista Previa en Vivo",
 		"heroFeature3": "Cero Subidas",
@@ -47,8 +56,8 @@
 		"githubStars": "Código Abierto",
 		"onGithub": "en GitHub",
 		"highlightBadge": "Por Qué Rename.Tools",
-		"highlightTitle": "Todo lo que necesita,\nnada que no necesite",
-		"highlightDesc": "Un conjunto enfocado de capacidades diseñadas para hacer el renombrado por lotes rápido, seguro y predecible.",
+		"highlightTitle": "Todo lo necesario para\nrenombrar archivos por lotes",
+		"highlightDesc": "Un renombrador por lotes diseñado para renombrar archivos de forma rápida, segura y predecible.",
 		"hl1Title": "Cadenas de Reglas",
 		"hl1Desc": "Combine 7 tipos de reglas — buscar y reemplazar, regex, secuencias, conversión de mayúsculas/minúsculas, insertar, eliminar y JS personalizado — en cualquier orden",
 		"hl2Title": "Vista Previa en Vivo",
@@ -56,17 +65,17 @@
 		"hl3Title": "Detección de Conflictos",
 		"hl3Desc": "Detecta automáticamente nombres de archivo duplicados antes de renombrar, evitando sobrescrituras accidentales",
 		"hl4Title": "100% Local y Privado",
-		"hl4Desc": "El cambio de nombres y la extracción de metadatos se realizan en tu navegador sin subir archivos. Las consultas opcionales a TMDb envían términos de búsqueda a TMDb. Las estadísticas del sitio son independientes del procesamiento de archivos.",
+		"hl4Desc": "El renombrado y la extracción de metadatos se ejecutan directamente en tu navegador. Tus archivos nunca salen de tu dispositivo.",
 		"hl5Title": "Deshacer y Exportar Script",
 		"hl5Desc": "Soporte integrado para deshacer/rehacer, además de exportar como scripts Bash o PowerShell para ejecución offline o reversión",
 		"hl6Title": "Gratis y Código Abierto",
 		"hl6Desc": "Sin registro, sin pruebas, sin muros de pago. Código completamente transparente en GitHub, impulsado por la comunidad",
-		"ctaTitle": "Deje de renombrar archivos uno por uno.",
-		"ctaDesc": "Rename.Tools le da el poder de renombrar miles de archivos con precisión y confianza. Sin registro, sin descargas, sin subidas.",
+		"ctaTitle": "Renombra archivos por lotes en segundos.",
+		"ctaDesc": "Usa Rename.Tools para renombrar miles de archivos localmente en tu navegador. Gratis, sin descargas ni subidas.",
 		"ctaButton": "Comenzar a Renombrar Ahora",
 		"ctaSubtext": "Gratis para siempre • Sin registro • Funciona sin conexión",
-		"faqTitle": "Preguntas frecuentes",
-		"faqSubtitle": "Todo lo que necesita saber sobre Rename.Tools y cómo le ayuda a gestionar nombres de archivos a gran escala.",
+		"faqTitle": "Preguntas frecuentes sobre renombrado por lotes",
+		"faqSubtitle": "Respuestas sobre cómo renombrar archivos por lotes de forma segura en tu navegador.",
 		"faq1Q": "¿Rename.Tools es realmente gratis?",
 		"faq1A": "Sí, completamente gratis y de código abierto. No hay niveles premium, ni pruebas, ni tarifas ocultas. El código fuente completo está disponible en GitHub bajo la licencia AGPL-3.0.",
 		"faq2Q": "¿Se suben mis archivos a un servidor?",
@@ -79,8 +88,8 @@
 		"faq5A": "Rename.Tools puede manejar miles de archivos en un solo lote. La vista previa en vivo se actualiza en tiempo real incluso con grandes conjuntos de archivos. El rendimiento depende de las capacidades de su navegador y dispositivo.",
 		"useCases": {
 			"badge": "Casos de Uso",
-			"title": "Perfecto para cualquier flujo de trabajo",
-			"desc": "Ya sea que esté organizando fotos, gestionando bibliotecas multimedia o limpiando archivos de proyectos — Rename.Tools se adapta a sus necesidades.",
+			"title": "Renombra archivos por lotes en cualquier flujo",
+			"desc": "Ya sea para renombrar fotos, videos, música o documentos de proyectos, Rename.Tools se adapta a tu flujo.",
 			"ruleChainLabel": "Cadena de Reglas",
 			"previewLabel": "Vista Previa",
 			"originalLabel": "Original",
@@ -115,240 +124,356 @@
 			},
 			"archives": {
 				"tab": "Archivos de Documentos",
-				"title": "Domine el caos de sus documentos",
+				"title": "Ordena documentos desorganizados",
 				"desc": "Agregue prefijos de fecha a informes, estandarice la nomenclatura de facturas u organice documentos escaneados con patrones consistentes."
+			},
+			"tryWorkflow": "Abrir en la app",
+			"insertPrefixLabel": "Insertar {text} al inicio"
+		},
+		"browserNote": "Renombrado directo en Chrome y Edge de escritorio. Otros navegadores pueden exportar scripts de renombrado.",
+		"examplesTitle": "Mira el resultado y prueba un ejemplo",
+		"examplesDescription": "Elige una tarea, revisa las reglas y previsualiza los cambios. Sin archivos ni registro. Los ejemplos y las guías están en inglés.",
+		"heroBadge": "100% local · Gratis y código abierto",
+		"exploreFeatures": "Explorar todas las funciones",
+		"screenshotAlt": "Espacio de trabajo de Rename.Tools con lista de archivos, cadena de reglas y vista previa en vivo",
+		"workbench": {
+			"interactiveBadge": "Vista previa interactiva",
+			"rulesHeading": "Cadena de reglas",
+			"previewHeading": "Vista previa en vivo",
+			"toggleHint": "Activa o desactiva reglas para ver el cambio al instante",
+			"filesChanged": "{changed}/{total} renombrados",
+			"noConflicts": "0 conflictos",
+			"unchanged": "Sin cambios",
+			"tryInApp": "Probar en la app",
+			"readGuide": "Leer guía",
+			"ruleLabels": {
+				"photoDateSeq": "Plantilla 2026-05-22_'{n}'_tokyo · 001, 002…",
+				"insertPrefix": "Prefijo \"client-a_\" al inicio",
+				"insertSuffix": "Sufijo \"_review\" antes de la extensión",
+				"replaceSpaces": "Reemplazar \" \" por \"_\"",
+				"regexMoveDate": "Mover fecha YYYY-MM-DD inicial al final",
+				"preserveNumber": "Conservar número original y rellenar a 3 dígitos"
+			},
+			"tabs": {
+				"photo-date-sequence": "Fotos y fecha",
+				"prefix-suffix": "Prefijo / sufijo",
+				"spaces-to-underscores": "Espacios",
+				"regex-date": "Mover con Regex",
+				"sequence-preserve": "Rellenar ceros",
+				"pdf-scan-sequence": "PDF escaneados",
+				"pdf-invoice-prefix": "Etiquetas PDF"
+			},
+			"reset": "Restablecer",
+			"filterAll": "Todos",
+			"filterAffected": "Cambiados",
+			"filterConflicts": "Conflictos",
+			"scopeLabel": "Alcance",
+			"scopeName": "Nombre",
+			"fields": {
+				"datePrefix": "Prefijo de fecha",
+				"tag": "Etiqueta",
+				"padding": "Ceros",
+				"prefix": "Prefijo (inicio)",
+				"suffix": "Sufijo (antes ext.)",
+				"find": "Buscar",
+				"replaceWith": "Reemplazar por",
+				"removeSpace": "Eliminar",
+				"pattern": "Patrón",
+				"replacement": "Reemplazo",
+				"labelSuffix": "Sufijo",
+				"spaceChar": "Espacio"
 			}
 		},
-		"browserNote": "Renombrado directo en versiones de escritorio compatibles de Chrome y Edge. Otros navegadores permiten exportar scripts.",
-		"examplesTitle": "Mira el resultado y prueba un ejemplo",
-		"examplesDescription": "Elige una tarea, revisa las reglas y previsualiza los cambios. Sin archivos ni registro. Los ejemplos y las guías están en inglés."
+		"howItWorks": {
+			"badge": "Cómo funciona",
+			"title": "Cómo renombrar archivos por lotes en tres pasos",
+			"step1Title": "Elige archivos o usa ejemplos",
+			"step1Desc": "Abre una carpeta local en tu navegador o prueba con ejemplos. No se sube ningún archivo.",
+			"step2Title": "Combina reglas y revisa cambios",
+			"step2Desc": "Combina regex, secuencias y formatos para renombrar archivos por lotes evitando conflictos.",
+			"step3Title": "Renombra o exporta un script",
+			"step3Desc": "Renombra archivos directamente en Chrome/Edge con deshacer, o exporta un script Bash/PowerShell."
+		},
+		"comparison": {
+			"badge": "Comparación",
+			"title": "¿Por qué renombrar archivos por lotes localmente en tu navegador?",
+			"desc": "Compara Rename.Tools frente a herramientas en la nube y programas de escritorio en privacidad, rapidez y control.",
+			"colFeature": "Característica",
+			"colUs": "Rename.Tools",
+			"colCloud": "Herramientas en la nube",
+			"colDesktop": "Apps de escritorio",
+			"r1Feature": "Privacidad",
+			"r1Us": "100% local, cero subidas",
+			"r1Cloud": "Sube archivos a servidores remotos",
+			"r1Desktop": "Local en tu equipo",
+			"r2Feature": "Instalación",
+			"r2Us": "Sin instalar, abre al instante",
+			"r2Cloud": "Sin instalación",
+			"r2Desktop": "Descargar e instalar por SO",
+			"r3Feature": "Compatibilidad",
+			"r3Us": "Windows, macOS y Linux",
+			"r3Cloud": "Cualquier navegador",
+			"r3Desktop": "Suele limitarse a un SO",
+			"r4Feature": "Reglas y regex",
+			"r4Us": "7 reglas, regex, EXIF y JS",
+			"r4Cloud": "Suele ofrecer cambios básicos",
+			"r4Desktop": "Varía según el programa",
+			"r5Feature": "Vista previa y deshacer",
+			"r5Us": "Diff en vivo, conflictos y deshacer",
+			"r5Cloud": "Volver a descargar archivos ZIP",
+			"r5Desktop": "Depende de la aplicación",
+			"r6Feature": "Precio y licencia",
+			"r6Us": "Gratis para siempre, código abierto",
+			"r6Cloud": "Límites de archivos o planes de pago",
+			"r6Desktop": "A menudo de pago o freemium"
+		},
+		"faq6Q": "¿Puedo renombrar archivos por lotes en Mac, Windows y Linux?",
+		"faq6A": "Sí. Como Rename.Tools se ejecuta en el navegador, funciona en macOS, Windows y Linux sin instalar software nativo. Chrome y Edge de escritorio renombran carpetas directamente, y en Safari o Firefox puedes exportar scripts Bash o PowerShell.",
+		"faq7Q": "¿Puedo usar expresiones regulares, fechas EXIF o etiquetas de música?",
+		"faq7A": "Sí. Puedes encadenar regex con grupos de captura, numeración secuencial, estilos de mayúsculas y metadatos como fechas EXIF de fotos o artista y pista de audio, todo extraído localmente en tu navegador sin subir archivos.",
+		"faq8Q": "¿Qué pasa si cometo un error al renombrar archivos por lotes?",
+		"faq8A": "Cada cambio aparece en una vista previa con detección automática de duplicados antes de aplicarse. Tras renombrar directamente en el navegador, puedes usar Deshacer o exportar previamente un script inverso de Bash (.sh) para restaurar los nombres originales."
 	},
 	"features": {
-		"heroTitle": "Cada característica,\nen detalle completo",
-		"heroDesc": "Desde poderosas cadenas de reglas hasta automatización inteligente, explore cada capacidad que hace de Rename.Tools la herramienta de renombrado por lotes basada en navegador más completa.",
-		"cta": "Comenzar a Renombrar — Gratis",
+		"heroBadge": "Referencia completa de funciones y reglas",
+		"heroTitle": "Cada función,\nen todo detalle",
+		"heroDesc": "Desde cadenas de reglas combinables hasta extracción de metadatos y exportación de scripts: explora todas las especificaciones de Rename.Tools para renombrar archivos localmente en el navegador.",
+		"specRules": "7 tipos de reglas combinables",
+		"specTemplates": "11 plantillas integradas",
+		"specVariables": "16 variables dinámicas",
+		"specLocal": "100 % local en el navegador",
+		"cta": "Comenzar a renombrar — Gratis",
+		"browseGuides": "Ver guías",
+		"navLabel": "Categorías de funciones",
+		"tryInApp": "Probar en el espacio de trabajo",
 		"category": {
-			"rules": "Sistema de Reglas",
-			"preview": "Vista Previa y Flujo de Trabajo",
-			"automation": "Plantillas y Automatización",
-			"privacy": "Privacidad y Seguridad"
+			"rules": "Sistema de reglas",
+			"preview": "Vista previa y flujo de trabajo",
+			"automation": "Plantillas y automatización",
+			"privacy": "Privacidad y seguridad"
 		},
 		"rules": {
-			"title": "7 tipos de reglas.\nCombínelas libremente.",
-			"desc": "Construya operaciones de renombrado complejas encadenando múltiples reglas. Cada regla se procesa en orden — mezcle buscar y reemplazar, regex, secuencias, conversión de mayúsculas/minúsculas, insertar, eliminar y JavaScript personalizado en cualquier combinación."
+			"title": "7 tipos de reglas.\nCombínalas libremente.",
+			"desc": "Construye operaciones complejas encadenando varias reglas. Cada regla se ejecuta en orden: combina buscar y reemplazar, regex, secuencias, mayúsculas/minúsculas, inserción, limpieza y JavaScript personalizado."
 		},
 		"findReplace": {
-			"title": "Find & Replace",
-			"desc": "Replace text globally or at exact positions. Supports case sensitivity toggle, replace-first or replace-all modes, and positional replacement by character index.",
+			"title": "Buscar y reemplazar",
+			"desc": "Reemplaza texto de forma global o en posiciones exactas. Incluye sensibilidad a mayúsculas, reemplazo único o global y sustitución por índice de carácter.",
 			"capabilities": {
-				"c1": "Global or first-match replacement",
-				"c2": "Case-sensitive and case-insensitive modes",
-				"c3": "Positional replacement by character index",
-				"c4": "Replace from start or end of filename",
-				"c5": "Works on name, extension, or full filename"
+				"c1": "Reemplazo global o solo de la primera coincidencia",
+				"c2": "Modo sensible o insensible a mayúsculas y minúsculas",
+				"c3": "Reemplazo posicional por índice de carácter",
+				"c4": "Conteo desde el inicio o el final del nombre",
+				"c5": "Aplicable solo al nombre, solo a la extensión o al nombre completo"
 			},
-			"before": "IMG_20240315_vacation (1).jpg",
-			"after": "vacation_20240315.jpg",
-			"bestFor": "Quick text cleanup and standardization"
+			"before": "IMG_20240315_vacation_01.jpg",
+			"after": "Photo_20240315_vacation_01.jpg",
+			"bestFor": "Limpieza rápida de texto y estandarización"
 		},
 		"insert": {
-			"title": "Add / Insert Text",
-			"desc": "Insert text at the beginning, end, or any character position. Supports dynamic variables like date, time, folder name, and sequence numbers.",
+			"title": "Añadir / Insertar texto",
+			"desc": "Inserta texto al principio, al final o en cualquier posición del nombre. Admite variables dinámicas como fecha, hora, carpeta y números de secuencia.",
 			"capabilities": {
-				"c1": "Insert at start, end, or specific character index",
-				"c2": "Dynamic variables: '{date}', '{time}', '{folderName}'",
-				"c3": "Combine with sequence numbers for structured naming",
-				"c4": "Metadata variables: EXIF date, camera model, audio tags",
-				"c5": "Stack with other rules for complex prefixes/suffixes"
+				"c1": "Inserción al inicio, al final o en un índice específico",
+				"c2": "Variables dinámicas: '{date}', '{time}', '{folderName}'",
+				"c3": "Combinación con secuencias para nombres estructurados",
+				"c4": "Variables de metadatos: fecha EXIF, cámara y etiquetas de audio",
+				"c5": "Apilable con otras reglas para prefijos y sufijos complejos"
 			},
 			"before": "report.pdf",
 			"after": "2024-03-15_report.pdf",
-			"bestFor": "Adding date prefixes, version tags, or structured naming"
+			"bestFor": "Añadir prefijos de fecha, etiquetas de versión o nombres estructurados"
 		},
 		"sequence": {
-			"title": "Auto Sequence",
-			"desc": "Add sequential numbering with complete control over type, start value, step, padding, scope, and sorting. Supports numeric, alphabetic, and roman numeral sequences.",
+			"title": "Secuencia automática",
+			"desc": "Añade numeración secuencial con control total sobre tipo, valor inicial, incremento, relleno con ceros, alcance y ordenación. Soporta números, letras y números romanos.",
 			"capabilities": {
-				"c1": "Numeric, alphabetic (A-Z), and roman numeral sequences",
-				"c2": "Custom start value, step size, and zero-padding",
-				"c3": "Scope: global, per-folder, per-extension, or per-category",
-				"c4": "Sort by name, size, date, or extension before numbering",
-				"c5": "Hierarchical numbering (1.1, 1.2) for nested folders",
-				"c6": "Format templates with variables like '{name}'_'{n}'",
-				"c7": "Preserve original numbers from filenames"
+				"c1": "Secuencias numéricas, alfabéticas (A-Z) y en números romanos",
+				"c2": "Valor inicial, paso y relleno con ceros configurables",
+				"c3": "Alcance: global, por carpeta, por extensión o por categoría",
+				"c4": "Ordenar por nombre, tamaño, fecha o extensión antes de numerar",
+				"c5": "Numeración jerárquica (1.1, 1.2) para carpetas anidadas",
+				"c6": "Plantillas de formato con variables como '{name}'_'{n}'",
+				"c7": "Conservación y reformateo de números originales del nombre"
 			},
 			"before": "photo.jpg, sunset.jpg, beach.jpg",
 			"after": "001_photo.jpg, 002_sunset.jpg, 003_beach.jpg",
-			"bestFor": "Organizing large batches with consistent numbering"
+			"bestFor": "Organizar grandes lotes con numeración uniforme"
 		},
 		"caseStyle": {
-			"title": "Case & Style Conversion",
-			"desc": "Convert filenames between 8 case styles including developer-friendly formats. Combine case changes with separator transforms for complete naming convention overhauls.",
+			"title": "Conversión de mayúsculas y estilo",
+			"desc": "Convierte nombres entre 8 estilos de capitalización, incluidos formatos para desarrolladores. Combina cambios de formato con reemplazo de separadores en un solo paso.",
 			"capabilities": {
-				"c1": "UPPERCASE, lowercase, Title Case, Sentence case",
-				"c2": "Developer styles: camelCase, PascalCase, kebab-case, snake_case",
-				"c3": "Separator conversion: spaces ↔ dashes ↔ underscores",
-				"c4": "Combine case + separator in a single operation",
-				"c5": "Apply to name only, extension only, or full filename"
+				"c1": "MAYÚSCULAS, minúsculas, Tipo Título y Tipo oración",
+				"c2": "Estilos de código: camelCase, PascalCase, kebab-case y snake_case",
+				"c3": "Conversión de separadores: espacios ↔ guiones ↔ guiones bajos",
+				"c4": "Combina capitalización y separadores en una sola regla",
+				"c5": "Aplicable solo al nombre, solo a la extensión o al nombre completo"
 			},
 			"before": "My Vacation Photos.jpg",
 			"after": "my-vacation-photos.jpg",
-			"bestFor": "Standardizing naming conventions across projects"
+			"bestFor": "Unificar convenciones de nombres entre proyectos"
 		},
 		"regex": {
-			"title": "Regex Patterns",
-			"desc": "Full regular expression support with capture groups, backreferences, and flag control. The most powerful rule type for complex pattern transformations.",
+			"title": "Expresiones regulares (Regex)",
+			"desc": "Soporte completo de expresiones regulares de JavaScript con grupos de captura, referencias inversas y banderas. La regla más potente para reestructurar nombres complejos.",
 			"capabilities": {
-				"c1": "Full JavaScript regex with capture groups ($1, $2...)",
-				"c2": "Configurable flags: global (g), case-insensitive (i), multiline (m)",
-				"c3": "Backreferences for rearranging filename parts",
-				"c4": "Remove patterns: brackets, trailing numbers, special chars",
-				"c5": "Extract and restructure dates, IDs, and metadata"
+				"c1": "Regex completo de JavaScript con grupos de captura ($1, $2...)",
+				"c2": "Banderas configurables: global (g), insensible a mayúsculas (i), multilínea (m)",
+				"c3": "Referencias inversas para reordenar partes del nombre",
+				"c4": "Eliminación de patrones: corchetes, sufijos numéricos y símbolos",
+				"c5": "Extracción y reestructuración de fechas, códigos e identificadores"
 			},
-			"before": "2024-03-15 Trip to Paris [DRAFT].docx",
+			"before": "2024-03-15_Trip_to_Paris [DRAFT].docx",
 			"after": "Trip_to_Paris_2024-03-15.docx",
-			"bestFor": "Complex transformations needing pattern matching"
+			"bestFor": "Transformaciones complejas basadas en patrones"
 		},
 		"customJs": {
-			"title": "Custom JavaScript",
-			"desc": "Write your own transformation function with full access to filename, extension, index, file size, and modification time. For when built-in rules aren't enough.",
+			"title": "JavaScript personalizado",
+			"desc": "Escribe tu propia función de transformación con acceso a nombre, extensión, índice, tamaño y fecha de modificación cuando las reglas integradas no basten.",
 			"capabilities": {
-				"c1": "Full JavaScript function with rename(options) API",
-				"c2": "Access: filename, extension, index, size, modifiedTime",
-				"c3": "Built-in code editor with syntax highlighting",
-				"c4": "6 ready-to-use code examples included",
-				"c5": "AI prompt generator — copy to ChatGPT/Claude for code help",
-				"c6": "Sandboxed execution for safety"
+				"c1": "Función JavaScript completa con la API rename(options)",
+				"c2": "Acceso a nombre, extensión, índice, tamaño y modifiedTime",
+				"c3": "Editor de código integrado con resaltado de sintaxis",
+				"c4": "Incluye 6 ejemplos de código listos para usar",
+				"c5": "Generador de prompts de IA para copiar en ChatGPT o Claude",
+				"c6": "Ejecución aislada en sandbox (Web Worker) por seguridad"
 			},
 			"before": "DSC_0042.CR2",
-			"after": "2024-03-15_sunset_042.CR2",
-			"bestFor": "Unlimited flexibility for advanced users"
+			"after": "2024-03-15_DSC_0042.CR2",
+			"bestFor": "Máxima flexibilidad y lógica a medida para usuarios avanzados"
 		},
 		"removeCleanup": {
-			"title": "Remove & Cleanup",
-			"desc": "Remove characters by count, range, or type. Quick-cleanup mode strips digits, symbols, spaces, Chinese, or English characters in one click.",
+			"title": "Eliminar y limpiar",
+			"desc": "Elimina caracteres por cantidad, rango o tipo. El modo de limpieza rápida quita dígitos, símbolos, espacios, caracteres chinos o letras inglesas con un clic.",
 			"capabilities": {
-				"c1": "Remove N characters from start or end",
-				"c2": "Remove characters within a specific index range",
-				"c3": "Quick cleanup: strip digits, symbols, spaces, Chinese, or English",
-				"c4": "Multi-select: combine cleanup types in one pass",
-				"c5": "Scope control: apply to name, extension, or full filename"
+				"c1": "Eliminar N caracteres desde el inicio o el final",
+				"c2": "Eliminar caracteres dentro de un rango de índices",
+				"c3": "Limpieza rápida: quitar dígitos, símbolos, espacios, chino o inglés",
+				"c4": "Selección múltiple para combinar limpiezas en una pasada",
+				"c5": "Control de alcance: solo nombre, solo extensión o nombre completo"
 			},
-			"before": "  [2024] report (final v3).pdf",
-			"after": "report.pdf",
-			"bestFor": "Stripping unwanted characters and file clutter"
+			"before": "[2024] report_final!!.pdf",
+			"after": "report_final.pdf",
+			"bestFor": "Quitar caracteres sobrantes y ruido en nombres de archivo"
+		},
+		"variables": {
+			"title": "Variables de plantilla admitidas",
+			"desc": "Usa estos marcadores dinámicos dentro de Añadir / Insertar texto y Secuencia automática. Carga primero los metadatos de fotos o audio para resolver etiquetas EXIF y multimedia.",
+			"commonLabel": "Variables de archivo, fecha y secuencia",
+			"metadataLabel": "Variables de metadatos EXIF y audio"
 		},
 		"preview": {
-			"title": "See every change\nbefore it happens",
-			"desc": "No guessing, no accidents. Every rule you add updates the preview instantly. See original names, new names, and any conflicts — all in real time."
+			"title": "Revisa cada cambio\nantes de aplicarlo",
+			"desc": "Sin sorpresas ni accidentes. Cada regla actualiza la vista previa al instante para ver nombres originales, nuevos nombres y conflictos en tiempo real."
 		},
 		"previewFeatures": {
 			"livePreview": {
-				"title": "Instant Live Preview",
-				"desc": "Changes appear as you type. Every rule modification updates the entire file list immediately — no refresh button, no waiting."
+				"title": "Vista previa en tiempo real",
+				"desc": "Los cambios aparecen mientras escribes. Cada ajuste actualiza toda la lista al instante, sin recargas ni esperas."
 			},
 			"conflictDetection": {
-				"title": "Conflict Detection",
-				"desc": "Automatically detects when two files would get the same name, preventing data loss. Conflicts are highlighted in red with auto-fix available."
+				"title": "Detección de conflictos",
+				"desc": "Detecta automáticamente cuando dos archivos obtendrían el mismo nombre o caracteres inválidos, resaltándolos en rojo con corrección automática."
 			},
 			"filterViews": {
-				"title": "Smart Filter Views",
-				"desc": "Toggle between showing all files, only affected files, or only conflicts. Focus on what matters at each stage of your workflow."
+				"title": "Vistas de filtro inteligentes",
+				"desc": "Alterna entre ver todos los archivos, solo los afectados o solo los conflictos para enfocarte en cada paso de la revisión."
 			},
 			"extensionControl": {
-				"title": "Extension Scope Control",
-				"desc": "Apply rules to the filename only, the extension only, or the full filename. Fine-grained control prevents accidentally changing file types."
+				"title": "Control de alcance de extensión",
+				"desc": "Aplica reglas solo al nombre, solo a la extensión o al nombre completo para evitar alterar tipos de archivo por error."
 			},
 			"undoRedo": {
-				"title": "Undo & Redo",
-				"desc": "Built-in undo and redo support. Made a mistake after executing? Revert the entire batch with one click."
+				"title": "Deshacer y rehacer",
+				"desc": "Soporte integrado de deshacer y rehacer. ¿Notaste un error tras ejecutar? Revierte el lote completo con un clic."
 			},
 			"oneClickExecute": {
-				"title": "One-Click Execute",
-				"desc": "When the preview looks right, execute all renames directly — files are renamed on your device via the File System Access API."
+				"title": "Ejecución en un clic",
+				"desc": "Cuando la vista previa esté lista, aplica todos los cambios directamente en tu dispositivo mediante File System Access API."
 			},
 			"advancedFilter": {
-				"title": "Advanced File Filtering",
-				"desc": "Filter files by name, extension, size, or modification date using conditions like contains, starts with, regex match, greater than, and more. Combine with AND/OR logic."
+				"title": "Filtrado avanzado de archivos",
+				"desc": "Filtra por nombre, extensión, tamaño o fecha con condiciones como contiene, empieza por, regex o mayor que, combinadas con lógica AND/OR."
 			},
 			"sorting": {
-				"title": "Flexible Sorting",
-				"desc": "Sort files by import order, name (A-Z/Z-A), or extension before renaming. Natural sort ensures proper ordering (1, 2, 10 instead of 1, 10, 2)."
+				"title": "Ordenación flexible",
+				"desc": "Ordena por orden de importación, nombre (A-Z/Z-A) o extensión antes de renombrar. La ordenación natural mantiene 1, 2, 10 en lugar de 1, 10, 2."
 			}
 		},
 		"automation": {
-			"title": "Save time with\ntemplates & automation",
-			"desc": "From one-click presets to intelligent file detection, Rename.Tools reduces repetitive work with powerful automation features."
+			"title": "Ahorra tiempo con\nplantillas y automatización",
+			"desc": "Desde preajustes en un clic hasta detección inteligente de archivos y exportación de scripts para reducir tareas repetitivas."
 		},
 		"automationFeatures": {
 			"templateLibrary": {
-				"title": "11 Built-in Templates",
-				"desc": "Ready-to-use rule templates for common tasks: remove brackets, add date prefix, format TV shows, clean download names, convert camelCase to kebab-case, and more."
+				"title": "11 plantillas integradas",
+				"desc": "Plantillas listas para tareas comunes: quitar paréntesis, añadir fecha, formatear series, limpiar descargas, pasar de camelCase a kebab-case y más."
 			},
 			"userPresets": {
-				"title": "Custom User Presets",
-				"desc": "Save your rule chains as reusable presets with names, descriptions, tags, and categories. Pin favorites for quick access."
+				"title": "Preajustes personalizados",
+				"desc": "Guarda tus cadenas de reglas con nombre, descripción, etiquetas y categoría. Fija tus favoritos para acceder al instante."
 			},
 			"presetManagement": {
-				"title": "Import, Export & Share",
-				"desc": "Export presets as JSON files, import from colleagues, and generate shareable URLs. Your workflow is fully portable."
+				"title": "Importar, exportar y compartir",
+				"desc": "Exporta preajustes en JSON, impórtalos de tu equipo y genera enlaces compartibles para llevar tu flujo de trabajo a cualquier parte."
 			},
 			"intelligentSuggestions": {
-				"title": "Intelligent Suggestions",
-				"desc": "Automatically detects file types (photos, music, video series, documents) and suggests optimal rename rules tailored to your files."
+				"title": "Sugerencias inteligentes",
+				"desc": "Detecta automáticamente el tipo de archivos (fotos, música, series, documentos) y recomienda las reglas más adecuadas."
 			},
 			"mediaScraper": {
-				"title": "TMDb Media Scraper",
-				"desc": "Match video files with TV show information from The Movie Database. Auto-detect show names, seasons, and episode titles for perfect media library naming."
+				"title": "Scraper multimedia TMDb",
+				"desc": "Empareja archivos de vídeo con episodios de The Movie Database para completar título de serie, temporada y nombre del episodio."
 			},
 			"metadataExtraction": {
-				"title": "Metadata Extraction",
-				"desc": "Read EXIF data from photos (date, camera, resolution) and audio tags from music files (artist, album, track). Use metadata variables in rename templates."
+				"title": "Extracción de metadatos",
+				"desc": "Lee datos EXIF de fotos (fecha, cámara) y etiquetas de audio (artista, álbum, pista) para usarlos como variables en tus plantillas."
 			},
 			"scriptExport": {
-				"title": "Script Export",
-				"desc": "Export your entire rename operation as Bash, PowerShell, or CSV. Generate undo scripts to reverse any operation. Perfect for CI/CD pipelines or remote servers."
+				"title": "Exportación de scripts y planes",
+				"desc": "Exporta el plan de renombrado como Bash (.sh), PowerShell (.ps1), JSON o CSV, además de un script Bash de deshacer (.sh). Ideal para Firefox/Safari, CI/CD o servidores remotos."
 			}
 		},
 		"privacy": {
-			"title": "Your files never leave\nyour browser",
-			"desc": "El cambio de nombres y la extracción de metadatos se realizan en tu navegador sin subir archivos. Las consultas opcionales a TMDb envían términos de búsqueda a TMDb. Las estadísticas del sitio son independientes del procesamiento de archivos."
+			"title": "Tus archivos nunca salen\nde tu navegador",
+			"desc": "El renombrado y la extracción de metadatos se ejecutan localmente sin subir archivos. Las consultas opcionales a TMDb solo envían términos de búsqueda. La analítica del sitio es independiente del procesamiento local."
 		},
 		"privacyFeatures": {
 			"localProcessing": {
-				"title": "100% Local Processing",
-				"desc": "All file operations run as client-side JavaScript in your browser. No backend, no API calls for file operations, no server-side processing."
+				"title": "Procesamiento 100 % local",
+				"desc": "Todas las operaciones se ejecutan en JavaScript dentro de tu navegador: sin backend de archivos, sin llamadas API de subida ni procesamiento en servidor."
 			},
 			"noUpload": {
-				"title": "Zero Upload Architecture",
-				"desc": "Your files are never uploaded anywhere. We use the File System Access API to read and rename files directly on your device."
+				"title": "Arquitectura sin subidas",
+				"desc": "Tus archivos nunca se suben a ningún servidor. Usamos File System Access API para leerlos y renombrarlos directamente en tu equipo."
 			},
 			"noRetention": {
 				"title": "Estado local de archivos",
-				"desc": "Las listas y vistas previas se mantienen en la memoria del navegador. Las preferencias, los ajustes guardados y la credencial opcional de TMDb pueden almacenarse localmente. Borrar estos datos no elimina los ya procesados por los proveedores de analítica."
+				"desc": "La lista de archivos y la vista previa permanecen solo en memoria. Idioma, tema, preajustes guardados y la clave opcional de TMDb se guardan localmente y puedes borrarlos cuando quieras."
 			},
 			"offlineReady": {
-				"title": "Works Offline",
-				"desc": "El cambio de nombre se realiza localmente, sin conexión. Abre la herramienta y las funciones opcionales que necesites una vez con conexión para guardar sus recursos y usarlas después sin conexión."
+				"title": "Funciona sin conexión",
+				"desc": "El renombrado funciona localmente sin internet. Abre la herramienta en línea una vez para almacenar en caché sus recursos y usarla sin conexión."
 			},
 			"openSource": {
-				"title": "Fully Open Source",
-				"desc": "El código está disponible en GitHub bajo AGPL-3.0. Puedes revisar el procesamiento local y las integraciones de analítica del sitio por separado."
+				"title": "Código abierto",
+				"desc": "El código fuente está disponible en GitHub bajo licencia AGPL-3.0 para auditar el procesamiento local y la analítica separada del sitio."
 			},
 			"freeForever": {
-				"title": "Free Forever",
-				"desc": "No trials, no premium tiers, no paywalls. Every feature is available to everyone. No sign-up required."
+				"title": "Gratis para siempre",
+				"desc": "Sin pruebas limitadas, sin planes de pago ni muros. Todas las funciones están disponibles para cualquiera y sin registro."
 			}
 		},
-		"ctaTitle": "Ready to rename smarter?",
-		"ctaDesc": "Previsualiza el próximo lote de cambios. Gratis, de código abierto y con procesamiento local.",
-		"ctaButton": "Start Renaming Now",
-		"ctaSubtext": "Free forever • No sign-up • Works offline",
-		"bestFor": "Best for",
-		"capabilities": "Key capabilities",
-		"example": "Example",
-		"before": "Before",
-		"after": "After"
+		"ctaTitle": "¿Listo para renombrar de forma más inteligente?",
+		"ctaDesc": "Previsualiza tu próximo lote de cambios en el navegador. Gratis, de código abierto y 100 % local.",
+		"ctaButton": "Comenzar a renombrar ahora",
+		"ctaSubtext": "Gratis para siempre • Sin registro • Funciona sin conexión",
+		"bestFor": "Ideal para",
+		"capabilities": "Capacidades clave",
+		"example": "Ejemplo",
+		"before": "Antes",
+		"after": "Después"
 	},
 	"rename": {
 		"app": {
@@ -440,7 +565,10 @@
 			"placeholderExtension": "ej. jpg, png, pdf",
 			"placeholderSize": "ej. 100KB, 5MB, 1GB",
 			"placeholderModified": "Seleccione fecha",
-			"where": "Donde"
+			"where": "Donde",
+			"addCondition": "Añadir condición",
+			"noConditions": "Sin condiciones de filtro. Haz clic para añadir",
+			"clearAll": "Borrar todo"
 		},
 		"rules": {
 			"title": "Cadena de Reglas",
@@ -715,7 +843,8 @@
 			"delete": "Eliminar plantilla",
 			"pin": "Fijar plantilla",
 			"unpin": "Desfijar plantilla",
-			"shareHint": "Copia este enlace para compartir las reglas. Incluye el texto de la plantilla, pero no los archivos seleccionados."
+			"shareHint": "Copia este enlace para compartir las reglas. Incluye el texto de la plantilla, pero no los archivos seleccionados.",
+			"ruleCount": "{count, plural, one {# regla} other {# reglas}}"
 		},
 		"preview": {
 			"title": "Vista Previa",
@@ -778,8 +907,8 @@
 			}
 		},
 		"scraper": {
-			"title": "Media Scraper",
-			"description": "Match video files with TV show information from TMDb",
+			"title": "Scraper multimedia",
+			"description": "Empareja archivos de vídeo con episodios de The Movie Database (TMDb)",
 			"cancel": "Cancelar",
 			"apply": "Aplicar",
 			"startSearch": "Buscar en TMDb",
@@ -932,11 +1061,11 @@
 		}
 	},
 	"about": {
-		"title": "Acerca de Este Proyecto",
+		"title": "Acerca de Rename.Tools",
 		"description": "Una herramienta de código abierto para previsualizar y aplicar cambios de nombre por lotes en tu navegador.",
 		"techStack": "Stack Tecnológico",
 		"items": {
-			"framework": "Framework: Next.js 16 with App Router",
+			"framework": "Framework: Next.js 16 con App Router",
 			"styling": "Estilos: Tailwind CSS 4",
 			"components": "Componentes: shadcn/ui",
 			"i18n": "Internacionalización: next-intl",
@@ -965,13 +1094,13 @@
 		"text": "Cargando..."
 	},
 	"footer": {
-		"tagline": "Una potente herramienta de renombrado por lotes basada en navegador. Soporta regex, cadenas de reglas, vista previa en vivo — todo el procesamiento se realiza localmente con total privacidad.",
+		"tagline": "Herramienta gratuita y de código abierto para renombrar archivos por lotes en el navegador. Regex, cadenas de reglas y vista previa en vivo, 100 % local.",
 		"privacyBadge": "Procesamiento local · Sin subir archivos",
 		"legalTitle": "Legal",
 		"resourcesTitle": "Recursos",
 		"languagesTitle": "Idiomas",
 		"features": "Todas las Funciones",
-		"guides": "Guides",
+		"guides": "Guías",
 		"terms": "Términos de Servicio",
 		"privacyPolicy": "Política de Privacidad",
 		"disclaimer": "Descargo de Responsabilidad",
@@ -979,7 +1108,8 @@
 		"changelog": "Registro de Cambios",
 		"allRightsReserved": "Todos los derechos reservados.",
 		"madeWith": "Hecho con",
-		"madeIn": "por desarrolladores"
+		"madeIn": "por desarrolladores",
+		"renamePdf": "Renombrar PDF"
 	},
 	"legal": {
 		"backToHome": "Volver al Inicio",
@@ -1055,6 +1185,8 @@
 		"media": "Guía de nombres para música y vídeos",
 		"regex": "Guía de expresiones regulares",
 		"sequence": "Guía de numeración",
-		"english": "en inglés"
+		"english": "en inglés",
+		"prefixSuffix": "Guía de prefijos y sufijos",
+		"spaces": "Guía de espacios y separadores"
 	}
 }

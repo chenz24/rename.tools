@@ -13,7 +13,11 @@ type Props = {
 
 export async function generateMetadata({ params }: Omit<Props, "children">) {
 	const { locale } = await params;
-	return generatePageMetadata({ locale, path: "/app", namespace: "metadata.app" });
+	return generatePageMetadata({
+		locale,
+		path: "/app",
+		namespace: "metadata.app",
+	});
 }
 
 export default async function AppLayout({ children, params }: Props) {

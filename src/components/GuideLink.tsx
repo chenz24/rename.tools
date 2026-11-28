@@ -9,9 +9,12 @@ const TOPICS: Record<string, { slug: string; label: string }> = {
 	mediaScraper: { slug: "organize-music-video-files", label: "media" },
 	regex: { slug: "regex-batch-rename", label: "regex" },
 	sequence: { slug: "sequence-file-numbering", label: "sequence" },
+	insert: { slug: "add-prefix-suffix-to-filenames", label: "prefixSuffix" },
+	findReplace: { slug: "replace-spaces-in-filenames", label: "spaces" },
+	caseStyle: { slug: "replace-spaces-in-filenames", label: "spaces" },
 };
 
-export function GuideLink({ topic }: { topic: string }) {
+export function GuideLink({ topic, className }: { topic: string; className?: string }) {
 	const locale = useLocale();
 	const t = useTranslations("guideLinks");
 	const guide = TOPICS[topic] ?? { slug: "batch-file-rename-basics", label: "basics" };
@@ -23,7 +26,10 @@ export function GuideLink({ topic }: { topic: string }) {
 			href={`/guides/${guide.slug}`}
 			locale={guideLocale}
 			hrefLang={guideLocale}
-			className="mt-3 inline-block text-sm font-medium underline underline-offset-4 hover:text-primary"
+			className={
+				className ??
+				"mt-3 inline-block text-sm font-medium underline underline-offset-4 hover:text-primary"
+			}
 		>
 			{t(guide.label)}
 		</Link>

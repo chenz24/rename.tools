@@ -1,5 +1,5 @@
 import { ChevronDown, Maximize2, Sparkles } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import React from "react";
 import { JsCodeEditor } from "@/components/rename/JsCodeEditor";
 import { Button } from "@/components/ui/button";
@@ -142,6 +142,7 @@ function ExpandedJsEditor({ ruleId }: { ruleId: string }) {
 
 export function CustomJsEditor({ ruleId, config, onChange }: CustomJsEditorProps) {
 	const t = useTranslations("rename.rules.customJs");
+	const locale = useLocale();
 	const [error, setError] = React.useState<string | null>(config.lastError ?? null);
 	const [isExpanded, setIsExpanded] = React.useState(false);
 	const onChangeRef = React.useRef(onChange);
@@ -215,12 +216,14 @@ export function CustomJsEditor({ ruleId, config, onChange }: CustomJsEditorProps
 		[isExpanded, ruleId],
 	);
 
-	const aiPromptTemplate = `我正在使用 javascript 进行文件的批量重命名工作，请按照需求补充完成重命名函数。
+	const aiPromptTemplate =
+		locale === "zh"
+			? `我正在使用 JavaScript 进行文件批量重命名，请根据以下需求补全 rename 函数。
 
 需求：<准确描述你的需求>
 参考案例：<将 abc.txt 修改为 001_abc.txt>
 
-需要填充的模板函数：
+函数模板：
 
 function rename(options) {
   const { name, ext, fullName, index, size, modifiedTime } = options;
@@ -228,15 +231,37 @@ function rename(options) {
   return name;
 }
 
-参数说明:
-- name: 文件名 (不含扩展名)
-- ext: 扩展名 (不含点, 如 "jpg")
+参数说明：
+- name: 文件名（不含扩展名）
+- ext: 扩展名（不含点，如 "jpg"）
 - fullName: 完整文件名
-- index: 文件序号 (从0开始)
-- size: 文件大小 (字节)
-- modifiedTime: 文件修改时间戳
+- index: 文件序号（从 0 开始）
+- size: 文件大小（字节）
+- modifiedTime: 修改时间戳
 
-返回值：新文件名 (字符串类型)`;
+返回值：新文件名（字符串类型）`
+			: `I am bulk renaming files with JavaScript. Please complete the rename function below based on my requirements.
+
+Goal: <describe what you want to rename>
+Example: <turn abc.txt into 001_abc.txt>
+
+Template function:
+
+function rename(options) {
+  const { name, ext, fullName, index, size, modifiedTime } = options;
+  // your code here
+  return name;
+}
+
+Parameters:
+- name: filename without extension
+- ext: extension without dot (e.g. "jpg")
+- fullName: full filename with extension
+- index: zero-based file index
+- size: file size in bytes
+- modifiedTime: last modified timestamp (ms)
+
+Return: new filename (string)`;
 
 	return (
 		<>
